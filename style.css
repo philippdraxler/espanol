@@ -1,5 +1,5 @@
 /* Español de bolsillo — Gestaltung „Rueda“
-   Farben aus der Carreta (bemaltes Ochsenkarrenrad, Costa Rica): Añil, Bermellón, Azafrán, Selva. Grund: dunkel = Holz, hell = Sand.
+   Farben aus der Carreta (bemaltes Ochsenkarrenrad, Costa Rica): Añil, Bermellón, Azafrán, Selva. Grund: dunkel = Blaugrau, hell = Sand.
    --gold = Safran als Textfarbe (genug Kontrast), --saf = Safran als Fläche. Schrift: Bricolage Grotesque, variabel
    (Breite 75 % für Überschriften und Verben, 100 % für Text); bei Änderung der Datei in sw.js CACHE hochzählen. */
 @font-face{
@@ -15,12 +15,12 @@
   --shadow:0 6px 22px rgba(38,36,31,.07); --wood:#A8866A;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#231813; --card:#33241B; --ink:#F3EBE3; --soft:#BBAA9C; --rule:#503C30;
-        --pri:#A9B9F7; --gold:#F2B83B; --saf:#E5A823; --on-saf:#231813; --alert:#F2745C; --ok:#5CC98F; --track:#6A5242; --saf-g:#E5A823;
-        --shadow:none; --wood:#8A6A52;}
+  :root{--bg:#1F2E31; --card:#2A3B3F; --ink:#E9EFED; --soft:#A3B5B5; --rule:#40565A;
+        --pri:#7CC4C9; --gold:#F2B83B; --saf:#E5A823; --on-saf:#1A2426; --alert:#F2745C; --ok:#4FC98B; --track:#4F676B; --saf-g:#E5A823;
+        --shadow:none; --wood:#9A7A5C;}
 }
 html[data-theme=light]{--bg:#F4F1EA;--card:#FFFDF9;--ink:#26241F;--soft:#6B665B;--rule:#DDD8CC;--pri:#1F5C63;--gold:#8A5F00;--saf:#E5A823;--on-saf:#26241F;--alert:#C2361F;--ok:#1F7A4D;--track:#C9C1B0;--saf-g:#B07A0C;--shadow:0 6px 22px rgba(38,36,31,.07);--wood:#A8866A}
-html[data-theme=dark]{--bg:#231813;--card:#33241B;--ink:#F3EBE3;--soft:#BBAA9C;--rule:#503C30;--pri:#A9B9F7;--gold:#F2B83B;--saf:#E5A823;--on-saf:#231813;--alert:#F2745C;--ok:#5CC98F;--track:#6A5242;--saf-g:#E5A823;--shadow:none;--wood:#8A6A52}
+html[data-theme=dark]{--bg:#1F2E31;--card:#2A3B3F;--ink:#E9EFED;--soft:#A3B5B5;--rule:#40565A;--pri:#7CC4C9;--gold:#F2B83B;--saf:#E5A823;--on-saf:#1A2426;--alert:#F2745C;--ok:#4FC98B;--track:#4F676B;--saf-g:#E5A823;--shadow:none;--wood:#9A7A5C}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
