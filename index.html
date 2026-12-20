@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Español">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,7 +20,7 @@
     <div class="brandrow">
       <span class="mark" id="brandmark"></span>
       <div class="brand">Español <span>de bolsillo</span></div>
-      <button class="iconbtn" id="theme" aria-label="Hell/Dunkel umschalten">◐</button>
+      <button class="iconbtn" id="theme" aria-label="Hell/Dunkel umschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
     </div>
     <div class="searchrow">
       <input type="search" id="q" placeholder="Suchen — deutsch oder spanisch" autocomplete="off" autocorrect="off" spellcheck="false">
@@ -44,6 +45,7 @@
         <button class="today" id="todayBtn"></button>
         <div class="goal"><div class="track"><div class="fill" id="goalFill"></div></div><span id="goalTxt"></span></div>
         <p class="plannote" id="planNote" hidden></p>
+        <p class="pathinfo" id="pathInfo" hidden></p>
       </div>
       <div class="levels" id="levels"></div>
       <div class="lvhint" id="lvhint" hidden><span id="lvhintT"></span><button id="lvhintB"></button></div>
@@ -56,7 +58,12 @@
         <div class="btnrow"><button class="act" id="whoAdd">+ Profil</button><button class="act" id="whoRen">Umbenennen</button><button class="act warn" id="whoDel">Löschen</button></div>
         <p class="shint">Jedes Profil hat eigenen Lernstand, eigene Serie und eigene Einstellungen. Grammatik, Wortschatz und Verbtabellen sind für alle gleich.</p>
       </div>
-      <div class="ov">
+      <div id="weakslot"></div>
+      <div class="kindseg" id="kindseg"></div>
+      <div id="decklist"></div>
+      <details class="statsd" id="stats">
+        <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Lernstatistik</summary>
+        <div class="sover">
         <div class="sbar" id="ovbar"></div>
         <div class="legend2">
           <span><i class="s0"></i>Neu</span>
@@ -67,9 +74,7 @@
         </div>
         <div class="week" id="week"></div>
         <div class="forecast"><span>Morgen fällig: <b id="fc1">0</b></span><span>Nächste 7 Tage: <b id="fc7">0</b></span></div>
-      </div>
-      <details class="statsd" id="stats">
-        <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Lernstatistik</summary>
+        </div>
         <div class="sbody" id="statsBody"></div>
       </details>
       <details class="settings">
@@ -81,6 +86,9 @@
         <div class="setrow"><span class="seglabel">Neue Karten höchstens</span>
           <div class="seg" id="segnew"><button data-n="0">0</button><button data-n="5">5</button><button data-n="10">10</button><button data-n="20">20</button></div></div>
         <p class="shint" id="planHint"></p>
+        <div class="setrow"><span class="seglabel">Reihenfolge Neues</span>
+          <div class="seg" id="segord"><button data-o="path">Lernpfad</button><button data-o="mix">Gemischt</button></div></div>
+        <p class="shint" id="ordHint"></p>
         <div class="setrow"><span class="seglabel">Zielretention</span>
           <div class="seg" id="segret"><button data-r="0.85">85%</button><button data-r="0.9">90%</button><button data-r="0.95">95%</button></div></div>
         <p class="shint" id="retHint"></p>
@@ -146,14 +154,11 @@
           <p class="bkmsg" id="bkMsg" hidden></p>
         </div>
       </details>
-      <div id="weakslot"></div>
-      <div class="kindseg" id="kindseg"></div>
-      <div id="decklist"></div>
     </section>
 
     <section class="screen" id="play" hidden>
       <div class="playtop">
-        <button class="back" id="back">‹ Themen</button>
+        <button class="back" id="back">Themen</button>
         <div class="pdeck" id="pdeck"></div>
       </div>
       <div class="qtop">
@@ -170,7 +175,7 @@
         </div>
         <div class="qprompt" id="qprompt"></div>
         <div class="qex qcloze" id="qpex" hidden></div>
-        <div class="qtap" id="qtap">Tippen zum Aufdecken</div>
+        <button type="button" class="qtap" id="qtap">Tippen zum Aufdecken</button>
         <form class="qtip" id="qtip" hidden autocomplete="off">
           <div class="vtkeys" id="qtipkeys"><button type="button" data-ch="á">á</button><button type="button" data-ch="é">é</button><button type="button" data-ch="í">í</button><button type="button" data-ch="ó">ó</button><button type="button" data-ch="ú">ú</button><button type="button" data-ch="ñ">ñ</button><button type="button" data-ch="ü">ü</button></div>
           <input id="qtipin" type="text" lang="es" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Spanische Übersetzung">
@@ -188,7 +193,7 @@
     </section>
 
     <section class="screen" id="empty" hidden>
-      <div class="playtop"><button class="back" id="back2">‹ Themen</button><div class="pdeck" id="edeck"></div></div>
+      <div class="playtop"><button class="back" id="back2">Themen</button><div class="pdeck" id="edeck"></div></div>
       <div class="emptybox"><b id="etitle"></b><p id="etext"></p></div>
       <div class="stack">
         <button class="act pri" id="extra">Zusatzrunde: weitere Wiederholungen</button>
@@ -230,12 +235,12 @@
   </div>
 </div>
 
-<nav>
-  <button data-tab="gram" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7h8M8 11h6"/></svg>Grammatik</button>
-  <button data-tab="voc" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 20 8.5 5h1L15 20"/><path d="M5.2 14.5h7.6"/><path d="M15 10h6M18 7v3M16 17c2-1.5 3.5-3.5 4-6"/><path d="M17 13.5c.8 1.3 2 2.5 4 3.5"/></svg>Wortschatz</button>
-  <button data-tab="verb" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11"/></svg>Verben</button>
-  <button data-tab="quiz" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="13" height="17" rx="2"/><path d="M4 7v13a2 2 0 0 0 2 2h10"/><path d="M10.5 9.5a2 2 0 1 1 2.6 1.9c-.6.2-1.1.7-1.1 1.4v.4M12 16h.01"/></svg>Abfrage</button>
-  <button data-tab="vt" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h6"/><path d="m15 15 2 2 4-4"/></svg>Konjugieren</button>
+<nav role="tablist" aria-label="Bereiche">
+  <button role="tab" data-tab="gram" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7h8M8 11h6"/></svg>Grammatik</button>
+  <button role="tab" data-tab="voc" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 8.5 5h1L15 20"/><path d="M5.2 14.5h7.6"/><path d="M15 10h6M18 7v3M16 17c2-1.5 3.5-3.5 4-6"/><path d="M17 13.5c.8 1.3 2 2.5 4 3.5"/></svg>Wortschatz</button>
+  <button role="tab" data-tab="verb" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11"/></svg>Verben</button>
+  <button role="tab" data-tab="quiz" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="13" height="17" rx="2"/><path d="M4 7v13a2 2 0 0 0 2 2h10"/><path d="M10.5 9.5a2 2 0 1 1 2.6 1.9c-.6.2-1.1.7-1.1 1.4v.4M12 16h.01"/></svg>Abfrage</button>
+  <button role="tab" data-tab="vt" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"/><path d="m15 15 2 2 4-4"/></svg>Konjugieren</button>
 </nav>
 
 <script src="content.js"></script>

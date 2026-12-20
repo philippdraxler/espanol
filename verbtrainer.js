@@ -97,7 +97,7 @@ function vtShow(){
   if(!e){ vtFinish(); return; }
   const c=e.card, done=VTR.total-VTR.queue.filter(x=>!x.redo).length;
   vtEl().innerHTML=
-    '<div class="vtbox"><div class="vttop"><button class="back" id="vtleave">‹ Zurück</button><span class="vtcount">'+Math.min(done+1,VTR.total)+' / '+VTR.total+'</span></div>'+
+    '<div class="vtbox"><div class="vttop"><button class="back" id="vtleave">Zurück</button><span class="vtcount">'+Math.min(done+1,VTR.total)+' / '+VTR.total+'</span></div>'+
     '<div class="qcard vtcard"><div class="chips"><span class="qchip vtform">'+VT_FORMS.find(f=>f.id===c.form).label+'</span>'+
     '<span class="qchip stagechip">'+ruedaSvg((SRS.c[c.key]||{}).b||0,MAX,{classes:RUEDA_BUNT})+((SRS.c[c.key]||{}).b?'Stufe '+SRS.c[c.key].b:'Neu')+'</span>'+
     (e.redo?'<span class="qchip redo">Wiederholung</span>':'')+'</div>'+
