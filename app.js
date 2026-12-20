@@ -24,7 +24,7 @@ document.getElementById('theme').onclick=()=>{
   const cur=html.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
   const next=cur==='dark'?'light':'dark';
   html.dataset.theme=next; store.set('theme',next);
-  document.querySelector('meta[name=theme-color]').content=next==='dark'?'#231813':'#E7EBF3';
+  document.querySelector('meta[name=theme-color]').content=next==='dark'?'#231813':'#F4F1EA';
 };
 
 /* ===================== Aufbau ===================== */
@@ -195,11 +195,25 @@ const $=id=>document.getElementById(id);
 /* Rueda: Rad mit n Speichen (Blütenblättern); die ersten `filled` sind gefüllt. classes[i] färbt einzelne Blätter (ok/bad).
    Ohne label ist das Rad Schmuck (aria-hidden); mit label liest der Screenreader es vor. */
 function ruedaSvg(filled,total,o={}){
-  const pet=Array.from({length:total},(_,i)=>'<path class="p'+(i<filled?' '+(o.classes&&o.classes[i]||'on'):'')+'" style="--i:'+i+'" transform="rotate('+(i*360/total).toFixed(1)+')" d="M0 -6C7 -12 7 -24 0 -31C-7 -24 -7 -12 0 -6Z"/>').join('');
-  return '<svg class="rueda'+(o.cls?' '+o.cls:'')+'" viewBox="-36 -36 72 72"'+(o.label?' role="img" aria-label="'+o.label+'"':' aria-hidden="true"')+'><circle class="rim" r="34"/>'+pet+'<circle class="hub" r="4"/></svg>';
+  const w=Math.min(7,60/total).toFixed(1), d='M0 -6C'+w+' -12 '+w+' -24 0 -31C-'+w+' -24 -'+w+' -12 0 -6Z';   // mehr Blätter → schmaler
+  const pet=Array.from({length:total},(_,i)=>'<path class="p'+(o.pet?(o.pet[i]?' '+o.pet[i]:''):i<filled?' '+(o.classes&&o.classes[i]||'on'):'')+'" style="--i:'+i+'" transform="rotate('+(i*360/total).toFixed(1)+')" d="'+d+'"/>').join('');
+  return '<svg class="rueda'+(o.cls?' '+o.cls:'')+'" viewBox="-36 -36 72 72"'+(o.label?' role="img" aria-label="'+o.label+'"':' aria-hidden="true"')+'><circle class="rim" r="34"/>'+(o.lamp?'<circle class="lamp" r="38"/>':'')+pet+'<circle class="hub" r="4"/></svg>';
 }
 const RUEDA_BUNT=['c0','c1','c2','c3','c0','c1','c2','c3'];   // Blattfarben wie im App-Symbol
 $('brandmark').innerHTML=ruedaSvg(8,8,{classes:RUEDA_BUNT});
+$('kFlame').innerHTML=ruedaSvg(8,8,{classes:RUEDA_BUNT});          // Serien-Symbol: das ganze Rad, grau bis heute gelernt ist
+/* Tagesrad: Zustand je Blatt: open (Holz mit Umriss) · gap (Holz, wartet auf Wiederholung) · ok (gemalt) · fix (nachgebessert, Bermellón) */
+const CYC=['c0','c1','c3'];                                          // Añil, Safran, Selva; Bermellón gehört der Nachbesserung
+const petClass=(s,i)=>s==='ok'?CYC[i%3]:s==='fix'?'c2':s==='gap'?'gap':'';
+const capPet=(a,max=24)=>a.length<=max?a:Array.from({length:max},(_,i)=>{ const g=a.slice(Math.floor(i*a.length/max),Math.floor((i+1)*a.length/max));
+  return g.includes('open')?'open':g.includes('gap')?'gap':g.includes('fix')?'fix':'ok'; });
+/* Dialog: innen das Rad der Runde, außen ein Ring aus den letzten 7 Tagen (letzter Tag = heute) */
+function dayWheelSvg(st,wk,lit){
+  const n=st.length, w=Math.min(7,60/n).toFixed(1), d='M0 -6C'+w+' -12 '+w+' -24 0 -31C-'+w+' -24 -'+w+' -12 0 -6Z', rd='M0 -45C11 -52 11 -64 0 -72C-11 -64 -11 -52 0 -45Z';
+  const inner=st.map((x,i)=>'<path class="p '+petClass(x,i)+'" style="--i:'+i+'" transform="rotate('+(i*360/n).toFixed(1)+') scale(1.12)" d="'+d+'"/>').join('');
+  const ring=wk.map((on,i)=>'<path class="p'+(on?(i===6?' c1':' '+CYC[i%3]+' past'):'')+(i===6?'':' still')+'" style="--i:'+(n+3)+'" transform="rotate('+(i*360/7).toFixed(1)+')" d="'+rd+'"/>').join('');
+  return '<svg class="rueda spin'+(lit?' lit':'')+'" style="--n:'+n+'" viewBox="-80 -80 160 160" role="img" aria-label="Tagesrad und letzte 7 Tage: '+wk.filter(Boolean).length+' von 7 gelernt"><circle class="rim" r="41"/><circle class="lamp" r="46"/>'+inner+ring+'<circle class="hub" r="4.5"/></svg>';
+}
 /* Kopf- und Tableistenhöhe als CSS-Variablen: Tastenleiste, Hinweise und Seitenrand richten sich danach */
 { const bars=()=>{ const r=html.style; r.setProperty('--hdr',document.querySelector('header').offsetHeight+'px'); r.setProperty('--nav',document.querySelector('nav').offsetHeight+'px'); };
   bars(); if(window.ResizeObserver){ const ro=new ResizeObserver(bars); ro.observe(document.querySelector('header')); ro.observe(document.querySelector('nav')); } else addEventListener('resize',bars); }
@@ -821,11 +835,14 @@ function renderStats(){
   let h='<div class="st-k">'+kp(streak(),'Serie aktuell','gold')+kp(best,'Längste Serie','gold')+kp(days.length,'Lerntage')
     +kp(tot,'Karten')+kp(Math.round(tot/days.length),'Ø pro Lerntag')+kp(bestDay,'Bester Tag')+'</div>'
     +'<p class="st-note">Karten und Lerntage zählen die letzten 365 Tage.</p>';
-  // Lernkalender: 16 Wochen, Spalten = Wochen (Montag oben)
+  // Lernkalender: 16 Wochen als Ringe, innen die älteste, außen die aktuelle; Montag oben, im Uhrzeigersinn bis Sonntag
   const start=t-wdMon(t)-15*7, vmax=Math.max(1,...days.map(d=>H[d]));
-  let cells=''; for(let i=0;i<16*7;i++){ const d=start+i, v=H[d]||0;
-    cells+='<i class="'+(d>t?'f':v?'l'+Math.min(4,1+Math.floor(v/vmax*3.999)):'')+'" title="'+v+' Karten"></i>'; }
-  h+='<h4>Lernkalender<small>16 Wochen · dunkler = mehr Karten</small></h4><div class="st-heat">'+cells+'</div>';
+  const pt=(r,a)=>(r*Math.sin(a)).toFixed(1)+' '+(-r*Math.cos(a)).toFixed(1), HW=22*Math.PI/180;
+  let ring='', nd=0; for(let i=0;i<16*7;i++){ const d=start+i; if(d>t) break; const v=H[d]||0, k=Math.floor(i/7), a=(i%7)*2*Math.PI/7, r0=15+k*5.2, r1=r0+4.4;
+    const lv=v?Math.min(4,1+Math.floor(v/vmax*3.999)):0; if(v) nd++;
+    ring+='<path class="d'+(v?' '+CYC[k%3]+' l'+lv:'')+(d===t?' now':'')+'" d="M'+pt(r1,a-HW)+'A'+r1.toFixed(1)+' '+r1.toFixed(1)+' 0 0 1 '+pt(r1,a+HW)+'L'+pt(r0,a+HW)+'A'+r0.toFixed(1)+' '+r0.toFixed(1)+' 0 0 0 '+pt(r0,a-HW)+'z"><title>'+v+' Karten</title></path>'; }
+  h+='<h4>Lernkalender<small>16 Wochen · kräftiger = mehr Karten</small></h4><div class="st-ring"><svg viewBox="-104 -104 208 208" role="img" aria-label="Lernkalender: '+nd+' Lerntage in 16 Wochen">'+ring+'<circle class="hub" r="8"/><text y="-99" text-anchor="middle">Mo</text></svg></div>'
+    +'<p class="st-note">Jeder Ring ist eine Woche, innen die älteste, außen die aktuelle. Montag liegt oben, die Tage laufen im Uhrzeigersinn.</p>';
   // Wissensstand je Stufe
   h+='<h4>Wissensstand</h4>';
   const uniq=f=>{const seen=new Set();return allCards().filter(c=>f(c)&&!seen.has(c.key)&&seen.add(c.key))};
@@ -908,6 +925,8 @@ function renderPick(){
     T.onclick=()=>startRound('Zusatzrunde · '+levelName(),scopeCards,'extra'); }
   else { T.innerHTML='<b>Für heute erledigt ✓</b><span>'+levelName()+' — mehr Neues über die Stapel unten</span>'; T.disabled=true; }
   const gp=target?Math.min(100,Math.round(d0.n/target*100)):100;
+  { const N=Math.min(24,target), lit=!todo&&d0.n>0, pn=target?Math.round(Math.min(d0.n,target)/target*N):0;
+    $('dayRad').innerHTML=N?ruedaSvg(0,N,{pet:Array.from({length:N},(_,i)=>i<pn?CYC[i%3]:''),cls:lit?'lit':'',lamp:true,label:'Tagesrad: '+Math.min(d0.n,target)+' von '+target+' Karten'}):''; }
   $('goalFill').style.width=gp+'%'; document.querySelector('.goal').classList.toggle('done',!todo);
   $('goalTxt').textContent=todo?d0.n+' / '+target+' Karten':'Tagesziel '+d0.n+' ✓';
   const full = !P.newOk && P.fresh.length && P.cap>0 && P.reviews && P.reviews>=P.left;
@@ -1071,7 +1090,7 @@ let R=null;
 function startRound(name,getCards,mode){
   const cards=getCards();
   const list = mode==='cram' ? cramRound(cards) : buildRound(cards, mode);
-  R={name,getCards,mode,queue:list.map(c=>({...c,redo:0})),total:list.length,first:0,missed:[]};
+  R={name,getCards,mode,queue:list.map(c=>({...c,redo:0})),total:list.length,first:0,missed:[],pet:list.map(c=>({k:c.key,s:'open'}))};
   if(!list.length) return showEmpty(name,cards);
   $('pdeck').textContent=name+(mode==='cram'?' · freies Üben':mode==='extra'?' · Zusatzrunde':'');
   show('play'); nextCard();
@@ -1089,6 +1108,11 @@ function showEmpty(name,cards){
   $('moreNew').onclick=()=>startRound(name,R.getCards,'more');
   $('cram').onclick=()=>startRound(name,R.getCards,'cram');
   show('empty');
+}
+function drawRw(){
+  const v=R.pet.filter(q=>!q.skip), st=capPet(v.map(q=>q.s)), fi=v.length===st.length?v.findIndex(q=>q.k===R.fresh):-1; R.fresh=null;
+  const done=v.filter(q=>q.s==='ok'||q.s==='fix').length;
+  $('rw').innerHTML=st.length?ruedaSvg(0,st.length,{pet:st.map((x,i)=>petClass(x,i)+(i===fi?' fresh':'')),label:'Rad der Runde: '+done+' von '+v.length+' Karten gemalt'}):'';
 }
 function nextCard(){
   if(!R.queue.length) return finish();
@@ -1144,7 +1168,7 @@ function nextCard(){
   [0,1,2].forEach(g=>$('iv'+g).textContent=fmtIvl(nextIvl(c,g)));
   const card=$('card'); card.classList.remove('enter'); void card.offsetWidth; card.classList.add('enter');
   const done=R.total-R.queue.filter(q=>!q.redo).length;
-  $('fill').style.width=Math.round(done/R.total*100)+'%';
+  $('fill').style.width=Math.round(done/R.total*100)+'%'; drawRw();
   $('qcount').textContent=Math.min(done+1,R.total)+' / '+R.total;
 }
 function nextIvl(c,g){                    // spiegelt die Logik in grade()
@@ -1202,6 +1226,7 @@ function grade(g){
     if(sec>=1.5 && sec<=90) SRS.pace=+(.85*(SRS.pace||PACE_DEF)+.15*Math.min(40,Math.max(3,sec))).toFixed(2);
   }
   logReview(c.key,t,g+1,wasB>0?t-lastRev(x):-1,c.redo?1:R.mode==='cram'?2:R.mode==='extra'?3:0,R.toEs,ms);
+  { const pt=R.pet.find(q=>q.k===c.key); if(pt){ pt.s=firstTry?(g>0?'ok':'gap'):(g>0?'fix':pt.s); R.fresh=c.key; } }     // Blatt der Runde malen
   if(firstTry){ d.n++; if(g>0) d.ok++; if(x.b===0) d.nw++; if(g>0) R.first++;
     SRS.hist[t]=(SRS.hist[t]||0)+1; SRS.ok[t]=(SRS.ok[t]||0)+(g>0?1:0);
     if(wasB>0 && R.mode!=='cram'){                      // Trefferquote nur über echte Wiederholungen
@@ -1235,14 +1260,15 @@ function grade(g){
 let skipUndo=null;
 function skipCard(){
   if(!R || !R.queue.length || $('play').hidden) return;
-  const c=R.queue[0], prev=SRS.c[c.key], removed=R.queue.filter(q=>q.key===c.key);
-  R.queue=R.queue.filter(q=>q.key!==c.key);
+  const c=R.queue[0], prev=SRS.c[c.key], removed=R.queue.filter(q=>q.key===c.key), pt=R.pet.find(q=>q.k===c.key);
+  R.queue=R.queue.filter(q=>q.key!==c.key); if(pt) pt.skip=true;
   const counted=!c.redo;                                   // noch nicht beantwortet → zählt nicht mehr zur Runde
   if(counted) R.total=Math.max(0,R.total-1);
   SRS.c[c.key]={...st(c.key),x:1,u:Date.now()}; saveQ(); scheduleSync();
   showSkipToast(c,()=>{                                    // Rückgängig
     if(prev) SRS.c[c.key]={...prev,u:Date.now()}; else delete SRS.c[c.key];
     saveQ(); scheduleSync();
+    if(pt) pt.skip=false;
     if(R && !$('play').hidden){ R.queue.unshift(...removed); if(counted) R.total++; nextCard(); }
   });
   if(!R.queue.length && R.total===0){ show('pick'); renderPick(); return; }   // Runde bestand nur aus dieser Karte
@@ -1299,11 +1325,10 @@ function maybeFlame(){
   $('fnum').classList.remove('up');
   $('flbl').textContent=n===1?'Tag in Folge':'Tage in Folge';
   $('fmsg').textContent=flameMsg(n);
-  const WD=['So','Mo','Di','Mi','Do','Fr','Sa'], mini=$('kFlame').innerHTML.replace(/kf(\d)/g,'wf$1');
-  $('fweek').innerHTML=[...Array(7)].map((_,i)=>{const x=t-6+i,on=!!SRS.hist[x];
-    return '<div class="'+(x===t?'now':'')+'"><span>'+WD[new Date(x*864e5).getUTCDay()]+'</span><i class="'+(on?'on':'')+'">'+(on?mini:'')+'</i></div>'}).join('');
+  const wk=[...Array(7)].map((_,i)=>!!SRS.hist[t-6+i]), pst=capPet(R&&R.pet?R.pet.filter(q=>!q.skip).map(q=>q.s):['ok']);
+  $('fbig').innerHTML=dayWheelSvg(pst,wk,!pst.includes('gap')&&!pst.includes('open'));
   $('flame').hidden=false;
-  setTimeout(()=>$('fnum').classList.add('up'),650);
+  setTimeout(()=>$('fnum').classList.add('up'),pst.length*110+900);
 }
 $('fok').onclick=()=>{$('flame').hidden=true};
 
@@ -1506,7 +1531,7 @@ async function finishConnect(){
   await syncNow();
 }
 $('syNow').onclick=()=>syncNow();
-const APP_VERSION='2026-12-20 · 40';
+const APP_VERSION='2026-12-20 · 41';
 function relDay(d){ if(d<0) return 'noch nie gelernt'; const n=today()-d; return n===0?'heute gelernt':n===1?'gestern gelernt':'zuletzt vor '+n+' Tagen'; }
 function renderDiag(){
   $('verInfo').textContent='App '+APP_VERSION;
