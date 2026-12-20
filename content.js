@@ -793,7 +793,88 @@ const VOC=[
 <li><span class="es">Por un lado es caro, por otro lado vale la pena.</span> <span class="gloss">Einerseits ist es teuer, andererseits lohnt es sich.</span></li>
 <li><span class="es">La verdad es que me encanta este país.</span> <span class="gloss">Ehrlich gesagt liebe ich dieses Land.</span></li>
 </ul>
-<div class="note"><span class="tag">Falle</span>Verneinte Meinung verlangt den Subjuntivo: <span class="es">creo que es caro</span>, aber <span class="es">no creo que sea caro</span>. Im Zweifel die bejahte Form wählen.</div>`}
+<div class="note"><span class="tag">Falle</span>Verneinte Meinung verlangt den Subjuntivo: <span class="es">creo que es caro</span>, aber <span class="es">no creo que sea caro</span>. Im Zweifel die bejahte Form wählen.</div>`},
+{g:"Aufbau B1 · Alltag & Welt",t:"Kleidung & Mode",h:`
+<p class="words"><b>la ropa</b> <span>Kleidung</span> · <b>la falda</b> <span>Rock</span> · <b>el suéter</b> <span>Pullover</span> · <b>el abrigo</b> <span>Mantel</span> · <b>las medias</b> <span>Socken, Strümpfe</span> · <b>la bufanda</b> <span>Schal</span> · <b>la gorra</b> <span>Kappe, Mütze</span> · <b>el cinturón</b> <span>Gürtel</span> · <b>la corbata</b> <span>Krawatte</span> · <b>el traje</b> <span>Anzug</span> · <b>las botas</b> <span>Stiefel</span> · <b>probarse</b> <span>anprobieren</span> · <b>quedar bien</b> <span>gut passen, gut stehen</span> · <b>ponerse</b> <span>anziehen</span> · <b>quitarse</b> <span>ausziehen</span> · <b>el algodón</b> <span>Baumwolle</span> · <b>la lana</b> <span>Wolle</span> · <b>de moda</b> <span>in Mode, modern</span></p>
+<ul class="phr">
+<li><span class="es">¿Tiene una talla más grande?</span> <span class="gloss">Haben Sie eine Nummer größer?</span></li>
+<li><span class="es">¿Dónde están los probadores?</span> <span class="gloss">Wo sind die Umkleidekabinen?</span></li>
+<li><span class="es">Me queda un poco apretado.</span> <span class="gloss">Es ist mir etwas zu eng.</span></li>
+<li><span class="es">Ese vestido te queda muy bien.</span> <span class="gloss">Das Kleid steht dir sehr gut.</span></li>
+</ul>
+<div class="note"><span class="tag">Falle</span><b>probar</b> heißt probieren oder kosten, erst <b>probarse</b> heißt anprobieren: <span class="es">me pruebo la camisa</span>. Ebenso <b>quedar</b>: <span class="es">me queda grande</span> = es ist mir zu groß.</div>
+<div class="note"><span class="tag">Falle</span>Socken heißen in weiten Teilen Lateinamerikas <b>medias</b>, in Spanien <i>calcetines</i>. Pullover ist in Lateinamerika meist <b>suéter</b>, in Spanien <i>jersey</i>.</div>`},
+{g:"Aufbau B1 · Alltag & Welt",t:"Schule & Studium",h:`
+<p class="words"><b>la escuela</b> <span>Grundschule, Schule</span> · <b>el colegio</b> <span>weiterführende Schule</span> · <b>el estudiante</b> <span>Student, Schüler</span> · <b>el curso</b> <span>Kurs</span> · <b>la materia</b> <span>Schulfach</span> · <b>el examen</b> <span>Prüfung</span> · <b>aprobar</b> <span>bestehen</span> · <b>reprobar</b> <span>durchfallen</span> · <b>la nota</b> <span>Note</span> · <b>la tarea</b> <span>Hausaufgabe</span> · <b>el cuaderno</b> <span>Heft</span> · <b>el lápiz</b> <span>Bleistift</span> · <b>la carrera</b> <span>Studium, Studiengang</span> · <b>el título</b> <span>Abschluss, Titel</span> · <b>aprender</b> <span>lernen</span> · <b>enseñar</b> <span>beibringen, unterrichten</span> · <b>explicar</b> <span>erklären</span> · <b>la beca</b> <span>Stipendium</span> · <b>la biblioteca</b> <span>Bibliothek</span></p>
+<ul class="phr">
+<li><span class="es">¿Qué estudias?</span> <span class="gloss">Was studierst du?</span></li>
+<li><span class="es">Mañana tengo un examen.</span> <span class="gloss">Morgen habe ich eine Prüfung.</span></li>
+<li><span class="es">Aprobé el examen.</span> <span class="gloss">Ich habe die Prüfung bestanden.</span></li>
+<li><span class="es">¿Me lo puede explicar otra vez?</span> <span class="gloss">Können Sie mir das noch einmal erklären?</span></li>
+</ul>
+<div class="note"><span class="tag">Falle</span>Für eine Prüfung „lernen" heißt <b>estudiar</b>, etwas Neues lernen <b>aprender</b>: <span class="es">estudio para el examen</span>, <span class="es">aprendo español</span>. Und <i>el colegio</i> ist die Schule, nicht das Kollegium.</div>
+<div class="note"><span class="tag">Falle</span>Durchfallen heißt in Lateinamerika <b>reprobar</b>, in Spanien <i>suspender</i>.</div>`},
+{g:"Aufbau B1 · Alltag & Welt",t:"Nachrichten & Gesellschaft",h:`
+<p class="words"><b>las noticias</b> <span>Nachrichten</span> · <b>el periódico</b> <span>Zeitung</span> · <b>el artículo</b> <span>Artikel</span> · <b>el gobierno</b> <span>Regierung</span> · <b>el presidente</b> <span>Präsident</span> · <b>las elecciones</b> <span>Wahlen</span> · <b>votar</b> <span>wählen, abstimmen</span> · <b>el partido político</b> <span>Partei</span> · <b>la ley</b> <span>Gesetz</span> · <b>la economía</b> <span>Wirtschaft</span> · <b>el desempleo</b> <span>Arbeitslosigkeit</span> · <b>la pobreza</b> <span>Armut</span> · <b>la guerra</b> <span>Krieg</span> · <b>la paz</b> <span>Frieden</span> · <b>los derechos</b> <span>Rechte</span> · <b>la huelga</b> <span>Streik</span> · <b>la manifestación</b> <span>Demonstration</span> · <b>la sociedad</b> <span>Gesellschaft</span></p>
+<ul class="phr">
+<li><span class="es">¿Viste las noticias?</span> <span class="gloss">Hast du die Nachrichten gesehen?</span></li>
+<li><span class="es">Los precios suben cada año.</span> <span class="gloss">Die Preise steigen jedes Jahr.</span></li>
+<li><span class="es">Estoy de acuerdo contigo.</span> <span class="gloss">Da stimme ich dir zu.</span></li>
+<li><span class="es">Es un tema muy polémico.</span> <span class="gloss">Das ist ein sehr umstrittenes Thema.</span></li>
+</ul>
+<div class="note"><span class="tag">Falle</span><b>el partido</b> ist das Spiel und die Partei. <b>votar</b> heißt wählen im Sinn von abstimmen, <i>elegir</i> ist aussuchen oder jemanden ins Amt wählen.</div>`},
+{g:"Aufbau B1 · Alltag & Welt",t:"Umwelt & Klima",h:`
+<p class="words"><b>el medio ambiente</b> <span>Umwelt</span> · <b>el cambio climático</b> <span>Klimawandel</span> · <b>el calentamiento global</b> <span>Erderwärmung</span> · <b>la contaminación</b> <span>Verschmutzung</span> · <b>reciclar</b> <span>recyceln</span> · <b>la energía</b> <span>Energie</span> · <b>la energía solar</b> <span>Solarenergie</span> · <b>el plástico</b> <span>Plastik</span> · <b>la sequía</b> <span>Dürre</span> · <b>la inundación</b> <span>Überschwemmung</span> · <b>el incendio forestal</b> <span>Waldbrand</span> · <b>ahorrar</b> <span>sparen</span> · <b>desperdiciar</b> <span>verschwenden</span> · <b>proteger</b> <span>schützen</span> · <b>el agua potable</b> <span>Trinkwasser</span></p>
+<ul class="phr">
+<li><span class="es">¿Dónde se recicla el vidrio?</span> <span class="gloss">Wo kann man Glas recyceln?</span></li>
+<li><span class="es">Cada vez hace más calor.</span> <span class="gloss">Es wird immer heißer.</span></li>
+<li><span class="es">No necesito bolsa, gracias.</span> <span class="gloss">Ich brauche keine Tüte, danke.</span></li>
+</ul>
+<div class="note"><span class="tag">Falle</span><b>el medio ambiente</b> wird immer mit beiden Wörtern gesagt; <i>el ambiente</i> allein ist die Stimmung.</div>`},
+{g:"Aufbau B1 · Alltag & Welt",t:"Bank, Post & Behörden",h:`
+<p class="words"><b>la cuenta bancaria</b> <span>Bankkonto</span> · <b>retirar dinero</b> <span>Geld abheben</span> · <b>la transferencia</b> <span>Überweisung</span> · <b>el préstamo</b> <span>Kredit, Darlehen</span> · <b>la deuda</b> <span>Schulden</span> · <b>el paquete</b> <span>Paket</span> · <b>el sobre</b> <span>Briefumschlag</span> · <b>la estampilla</b> <span>Briefmarke</span> · <b>enviar</b> <span>verschicken, senden</span> · <b>el formulario</b> <span>Formular</span> · <b>llenar</b> <span>ausfüllen, füllen</span> · <b>firmar</b> <span>unterschreiben</span> · <b>la firma</b> <span>Unterschrift</span> · <b>el documento</b> <span>Dokument</span> · <b>la cita</b> <span>Termin</span> · <b>la fila</b> <span>Warteschlange</span> · <b>el trámite</b> <span>Behördengang, Formalität</span> · <b>el código postal</b> <span>Postleitzahl</span> · <b>vencido</b> <span>abgelaufen</span></p>
+<ul class="phr">
+<li><span class="es">Quisiera abrir una cuenta.</span> <span class="gloss">Ich möchte ein Konto eröffnen.</span></li>
+<li><span class="es">¿Dónde tengo que firmar?</span> <span class="gloss">Wo muss ich unterschreiben?</span></li>
+<li><span class="es">¿Cuánto cuesta enviarlo a Alemania?</span> <span class="gloss">Was kostet es, das nach Deutschland zu schicken?</span></li>
+<li><span class="es">¿Qué documentos necesito?</span> <span class="gloss">Welche Unterlagen brauche ich?</span></li>
+</ul>
+<div class="note"><span class="tag">Falle</span>Briefmarke ist in Lateinamerika <b>la estampilla</b>, in Spanien <i>el sello</i>. Geld abheben sagt man in Spanien eher <i>sacar dinero</i>. <b>la cita</b> ist Termin und Date zugleich.</div>`},
+{g:"Aufbau B1 · Alltag & Welt",t:"Beziehungen & Feste",h:`
+<p class="words"><b>el novio</b> <span>fester Freund, Verlobter</span> · <b>la novia</b> <span>feste Freundin, Braut</span> · <b>enamorarse</b> <span>sich verlieben</span> · <b>casarse</b> <span>heiraten</span> · <b>separarse</b> <span>sich trennen</span> · <b>divorciarse</b> <span>sich scheiden lassen</span> · <b>conocerse</b> <span>sich kennenlernen</span> · <b>llevarse bien</b> <span>sich gut verstehen</span> · <b>pelear</b> <span>streiten</span> · <b>extrañar</b> <span>vermissen</span> · <b>el cumpleaños</b> <span>Geburtstag</span> · <b>celebrar</b> <span>feiern</span> · <b>invitar</b> <span>einladen</span> · <b>el invitado</b> <span>Gast</span> · <b>la Navidad</b> <span>Weihnachten</span> · <b>el Año Nuevo</b> <span>Neujahr</span> · <b>la Semana Santa</b> <span>Karwoche, Ostern</span> · <b>felicitar</b> <span>gratulieren</span></p>
+<ul class="phr">
+<li><span class="es">¡Feliz cumpleaños!</span> <span class="gloss">Alles Gute zum Geburtstag!</span></li>
+<li><span class="es">Nos conocimos en la universidad.</span> <span class="gloss">Wir haben uns an der Uni kennengelernt.</span></li>
+<li><span class="es">Te extraño mucho.</span> <span class="gloss">Ich vermisse dich sehr.</span></li>
+<li><span class="es">¡Feliz Navidad!</span> <span class="gloss">Frohe Weihnachten!</span></li>
+</ul>
+<div class="note"><span class="tag">Falle</span><b>el novio / la novia</b> ist je nach Lage fester Freund, Verlobter oder Bräutigam. Ein bloßer Freund ist <i>un amigo</i>. Vermissen heißt in Lateinamerika <b>extrañar</b>, in Spanien meist <i>echar de menos</i>.</div>`},
+{g:"Aufbau B1 · Alltag & Welt",t:"Kultur & Medien",h:`
+<p class="words"><b>la serie</b> <span>Serie</span> · <b>el libro</b> <span>Buch</span> · <b>la novela</b> <span>Roman</span> · <b>el autor</b> <span>Autor</span> · <b>el cuento</b> <span>Erzählung, Märchen</span> · <b>la obra de teatro</b> <span>Theaterstück</span> · <b>la exposición</b> <span>Ausstellung</span> · <b>el cuadro</b> <span>Gemälde, Bild</span> · <b>el pintor</b> <span>Maler</span> · <b>la canción</b> <span>Lied</span> · <b>el cantante</b> <span>Sänger</span> · <b>el escenario</b> <span>Bühne</span> · <b>el actor</b> <span>Schauspieler</span> · <b>el estreno</b> <span>Premiere</span> · <b>la radio</b> <span>Radio</span> · <b>recomendar</b> <span>empfehlen</span> · <b>el público</b> <span>Publikum</span></p>
+<ul class="phr">
+<li><span class="es">¿Qué película me recomiendas?</span> <span class="gloss">Welchen Film empfiehlst du mir?</span></li>
+<li><span class="es">¿Quedan entradas para esta noche?</span> <span class="gloss">Gibt es noch Karten für heute Abend?</span></li>
+<li><span class="es">No me gustó el final.</span> <span class="gloss">Das Ende hat mir nicht gefallen.</span></li>
+<li><span class="es">¿De qué se trata?</span> <span class="gloss">Worum geht es?</span></li>
+</ul>
+<div class="note"><span class="tag">Falle</span><b>la radio</b> ist das Radioprogramm; das Gerät heißt in vielen Ländern <i>el radio</i>. <b>el cuadro</b> ist ein Gemälde, ein Foto ist <i>la foto</i>.</div>`},
+{g:"Aufbau B1 · Alltag & Welt",t:"Wichtige Verben B1",h:`
+<p class="words"><b>lograr</b> <span>schaffen, erreichen</span> · <b>soler</b> <span>gewöhnlich etwas tun</span> · <b>darse cuenta</b> <span>merken, bemerken</span> · <b>volver a</b> <span>wieder tun</span> · <b>dejar de</b> <span>aufhören zu</span> · <b>tratar de</b> <span>versuchen</span> · <b>seguir</b> <span>weitermachen, weiterhin</span> · <b>convertirse en</b> <span>werden zu</span> · <b>apurarse</b> <span>sich beeilen</span> · <b>equivocarse</b> <span>sich irren</span> · <b>acordarse de</b> <span>sich erinnern an</span> · <b>olvidarse de</b> <span>etwas vergessen (reflexiv)</span> · <b>aprovechar</b> <span>nutzen, ausnutzen</span> · <b>mantener</b> <span>halten, aufrechterhalten</span> · <b>sugerir</b> <span>vorschlagen</span> · <b>cumplir</b> <span>erfüllen, einhalten</span> · <b>resolver</b> <span>lösen</span> · <b>evitar</b> <span>vermeiden</span> · <b>elegir</b> <span>wählen, aussuchen</span></p>
+<ul class="phr">
+<li><span class="es">Lo voy a volver a intentar.</span> <span class="gloss">Ich versuche es noch einmal.</span></li>
+<li><span class="es">Me di cuenta demasiado tarde.</span> <span class="gloss">Ich habe es zu spät gemerkt.</span></li>
+<li><span class="es">No te olvides de llamarme.</span> <span class="gloss">Vergiss nicht, mich anzurufen.</span></li>
+<li><span class="es">¡Lo logramos!</span> <span class="gloss">Wir haben es geschafft!</span></li>
+</ul>
+<div class="note"><span class="tag">Falle</span><b>soler</b> gibt es fast nur im Präsens und Imperfekt: <span class="es">suelo, solía</span> + Infinitiv. <b>cumplir años</b> heißt Geburtstag haben: <span class="es">cumplo cuarenta</span> = ich werde vierzig.</div>
+<div class="note"><span class="tag">Falle</span>Sich beeilen heißt in Lateinamerika <b>apurarse</b>, in Spanien <i>darse prisa</i>.</div>`},
+{g:"Aufbau B1 · Alltag & Welt",t:"Gedanken verknüpfen",h:`
+<p class="words"><b>ya que</b> <span>da, weil ja</span> · <b>en cuanto</b> <span>sobald</span> · <b>sino</b> <span>sondern</span> · <b>al final</b> <span>am Ende, schließlich</span> · <b>de todas formas</b> <span>jedenfalls, trotzdem</span> · <b>por ejemplo</b> <span>zum Beispiel</span> · <b>sobre todo</b> <span>vor allem</span> · <b>incluso</b> <span>sogar</span> · <b>hasta que</b> <span>bis (vor Nebensatz)</span> · <b>en primer lugar</b> <span>erstens, zuerst</span> · <b>por último</b> <span>zuletzt, schließlich</span> · <b>así que</b> <span>also, deshalb</span></p>
+<ul class="phr">
+<li><span class="es">Por un lado sí, por otro no.</span> <span class="gloss">Einerseits ja, andererseits nein.</span></li>
+<li><span class="es">Te aviso en cuanto sepa algo.</span> <span class="gloss">Ich sage dir Bescheid, sobald ich etwas weiß.</span></li>
+</ul>
+<div class="note"><span class="tag">Falle</span>Nach <b>en cuanto</b> und <b>hasta que</b> steht für die Zukunft der Subjuntivo: <span class="es">en cuanto llegue</span>, <span class="es">hasta que pare</span>. <b>sino</b> folgt nur auf eine Verneinung, sonst <i>pero</i>.</div>`}
 ];
 
 const VERBS=[
@@ -1501,6 +1582,7 @@ const SENT_DECKS=[
    ins Spanische steht „Auch richtig: …“. Nur Paare eintragen, deren Unterschied man NICHT lernen muss
    (also nicht con permiso/perdón, talla/número, llevar/traer, calle/carretera). Schreibweise wie die Karte (c.it[1]). */
 const SYN=[
+  ['mandar','enviar'],
   ['entonces','pues'],
   ['o sea','es decir'],
   ['brete','el trabajo'],
