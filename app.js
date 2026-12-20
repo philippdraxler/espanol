@@ -194,10 +194,20 @@ applyFilter(); renderJump();
 const $=id=>document.getElementById(id);
 /* Rueda: Rad mit n Speichen (Blütenblättern); die ersten `filled` sind gefüllt. classes[i] färbt einzelne Blätter (ok/bad).
    Ohne label ist das Rad Schmuck (aria-hidden); mit label liest der Screenreader es vor. */
+/* Blattform und Bogenstück werden fest in die Koordinaten gerechnet (kein transform-Attribut): Safari auf dem iPhone setzt gedrehte Blätter sonst manchmal falsch */
+const f1=v=>(Math.round(v*10)/10).toString();
+function petalD(i,n,w,sc=1,r0=6,r1=31,th=i*2*Math.PI/n){
+  const c=Math.cos(th), s=Math.sin(th), P=(x,y)=>f1(sc*(x*c-y*s))+' '+f1(sc*(x*s+y*c));
+  const m=r0+(r1-r0)*.28, q=r0+(r1-r0)*.72;
+  return 'M'+P(0,-r0)+'C'+P(w,-m)+' '+P(w,-q)+' '+P(0,-r1)+'C'+P(-w,-q)+' '+P(-w,-m)+' '+P(0,-r0)+'Z';
+}
+const petW=n=>Math.min(10,72/n).toFixed(1)*1;                    // Blätter berühren sich: je mehr Blätter, desto schmaler
+const arcPt=(r,a)=>f1(r*Math.sin(a))+' '+f1(-r*Math.cos(a));
+function arcSeg(r0,r1,a,hw){ return 'M'+arcPt(r1,a-hw)+'A'+r1.toFixed(1)+' '+r1.toFixed(1)+' 0 0 1 '+arcPt(r1,a+hw)+'L'+arcPt(r0,a+hw)+'A'+r0.toFixed(1)+' '+r0.toFixed(1)+' 0 0 0 '+arcPt(r0,a-hw)+'z'; }
 function ruedaSvg(filled,total,o={}){
-  const w=Math.min(7,60/total).toFixed(1), d='M0 -6C'+w+' -12 '+w+' -24 0 -31C-'+w+' -24 -'+w+' -12 0 -6Z';   // mehr Blätter → schmaler
-  const pet=Array.from({length:total},(_,i)=>'<path class="p'+(o.pet?(o.pet[i]?' '+o.pet[i]:''):i<filled?' '+(o.classes&&o.classes[i]||'on'):'')+'" style="--i:'+i+'" transform="rotate('+(i*360/total).toFixed(1)+')" d="'+d+'"/>').join('');
-  return '<svg class="rueda'+(o.cls?' '+o.cls:'')+'" viewBox="-36 -36 72 72"'+(o.label?' role="img" aria-label="'+o.label+'"':' aria-hidden="true"')+'><circle class="rim" r="34"/>'+(o.lamp?'<circle class="lamp" r="38"/>':'')+pet+'<circle class="hub" r="4"/></svg>';
+  const w=petW(total);
+  const pet=Array.from({length:total},(_,i)=>'<path class="p'+(o.pet?(o.pet[i]?' '+o.pet[i]:''):i<filled?' '+(o.classes&&o.classes[i]||'on'):'')+'" style="--i:'+i+'" d="'+petalD(i,total,w)+'"/>').join('');
+  return '<svg class="rueda'+(o.cls?' '+o.cls:'')+'" viewBox="-36 -36 72 72"'+(o.label?' role="img" aria-label="'+o.label+'"':' aria-hidden="true"')+'><circle class="rim" r="34"/>'+(o.lamp?'<circle class="lamp" r="46"/>':'')+pet+(o.lamp?'<circle class="core" r="15"/>':'')+'<circle class="hub" r="4"/></svg>';
 }
 const RUEDA_BUNT=['c0','c1','c2','c3','c0','c1','c2','c3'];   // Blattfarben wie im App-Symbol
 $('brandmark').innerHTML=ruedaSvg(8,8,{classes:RUEDA_BUNT});
@@ -209,10 +219,10 @@ const capPet=(a,max=24)=>a.length<=max?a:Array.from({length:max},(_,i)=>{ const 
   return g.includes('open')?'open':g.includes('gap')?'gap':g.includes('fix')?'fix':'ok'; });
 /* Dialog: innen das Rad der Runde, außen ein Ring aus den letzten 7 Tagen (letzter Tag = heute) */
 function dayWheelSvg(st,wk,lit){
-  const n=st.length, w=Math.min(7,60/n).toFixed(1), d='M0 -6C'+w+' -12 '+w+' -24 0 -31C-'+w+' -24 -'+w+' -12 0 -6Z', rd='M0 -45C11 -52 11 -64 0 -72C-11 -64 -11 -52 0 -45Z';
-  const inner=st.map((x,i)=>'<path class="p '+petClass(x,i)+'" style="--i:'+i+'" transform="rotate('+(i*360/n).toFixed(1)+') scale(1.12)" d="'+d+'"/>').join('');
-  const ring=wk.map((on,i)=>'<path class="p'+(on?(i===6?' c1':' '+CYC[i%3]+' past'):'')+(i===6?'':' still')+'" style="--i:'+(n+3)+'" transform="rotate('+(i*360/7).toFixed(1)+')" d="'+rd+'"/>').join('');
-  return '<svg class="rueda spin'+(lit?' lit':'')+'" style="--n:'+n+'" viewBox="-80 -80 160 160" role="img" aria-label="Tagesrad und letzte 7 Tage: '+wk.filter(Boolean).length+' von 7 gelernt"><circle class="rim" r="41"/><circle class="lamp" r="46"/>'+inner+ring+'<circle class="hub" r="4.5"/></svg>';
+  const n=st.length, w=petW(n);
+  const inner=st.map((x,i)=>'<path class="p '+petClass(x,i)+'" style="--i:'+i+'" d="'+petalD(i,n,w,1.12)+'"/>').join('');
+  const ring=wk.map((on,i)=>'<path class="p'+(on?(i===6?' c1':' '+CYC[i%3]+' past'):'')+(i===6?'':' still')+'" style="--i:'+(n+3)+'" d="'+arcSeg(46,70,i*2*Math.PI/7,22*Math.PI/180)+'"/>').join('');
+  return '<svg class="rueda spin'+(lit?' lit':'')+'" style="--n:'+n+'" viewBox="-80 -80 160 160" role="img" aria-label="Tagesrad und letzte 7 Tage: '+wk.filter(Boolean).length+' von 7 gelernt"><circle class="rim" r="41"/><circle class="lamp" r="55"/>'+inner+ring+'<circle class="core" r="20"/><circle class="hub" r="4.5"/></svg>';
 }
 /* Kopf- und Tableistenhöhe als CSS-Variablen: Tastenleiste, Hinweise und Seitenrand richten sich danach */
 { const bars=()=>{ const r=html.style; r.setProperty('--hdr',document.querySelector('header').offsetHeight+'px'); r.setProperty('--nav',document.querySelector('nav').offsetHeight+'px'); };
@@ -837,10 +847,10 @@ function renderStats(){
     +'<p class="st-note">Karten und Lerntage zählen die letzten 365 Tage.</p>';
   // Lernkalender: 16 Wochen als Ringe, innen die älteste, außen die aktuelle; Montag oben, im Uhrzeigersinn bis Sonntag
   const start=t-wdMon(t)-15*7, vmax=Math.max(1,...days.map(d=>H[d]));
-  const pt=(r,a)=>(r*Math.sin(a)).toFixed(1)+' '+(-r*Math.cos(a)).toFixed(1), HW=22*Math.PI/180;
+  const HW=22*Math.PI/180;
   let ring='', nd=0; for(let i=0;i<16*7;i++){ const d=start+i; if(d>t) break; const v=H[d]||0, k=Math.floor(i/7), a=(i%7)*2*Math.PI/7, r0=15+k*5.2, r1=r0+4.4;
     const lv=v?Math.min(4,1+Math.floor(v/vmax*3.999)):0; if(v) nd++;
-    ring+='<path class="d'+(v?' '+CYC[k%3]+' l'+lv:'')+(d===t?' now':'')+'" d="M'+pt(r1,a-HW)+'A'+r1.toFixed(1)+' '+r1.toFixed(1)+' 0 0 1 '+pt(r1,a+HW)+'L'+pt(r0,a+HW)+'A'+r0.toFixed(1)+' '+r0.toFixed(1)+' 0 0 0 '+pt(r0,a-HW)+'z"><title>'+v+' Karten</title></path>'; }
+    ring+='<path class="d'+(v?' '+CYC[k%3]+' l'+lv:'')+(d===t?' now':'')+'" d="'+arcSeg(r0,r1,a,HW)+'"><title>'+v+' Karten</title></path>'; }
   h+='<h4>Lernkalender<small>16 Wochen · kräftiger = mehr Karten</small></h4><div class="st-ring"><svg viewBox="-104 -104 208 208" role="img" aria-label="Lernkalender: '+nd+' Lerntage in 16 Wochen">'+ring+'<circle class="hub" r="8"/><text y="-99" text-anchor="middle">Mo</text></svg></div>'
     +'<p class="st-note">Jeder Ring ist eine Woche, innen die älteste, außen die aktuelle. Montag liegt oben, die Tage laufen im Uhrzeigersinn.</p>';
   // Wissensstand je Stufe
@@ -1327,6 +1337,10 @@ function maybeFlame(){
   $('fmsg').textContent=flameMsg(n);
   const wk=[...Array(7)].map((_,i)=>!!SRS.hist[t-6+i]), pst=capPet(R&&R.pet?R.pet.filter(q=>!q.skip).map(q=>q.s):['ok']);
   $('fbig').innerHTML=dayWheelSvg(pst,wk,!pst.includes('gap')&&!pst.includes('open'));
+  { const box=$('fbig'); for(let i=0;i<10;i++){ const sp=document.createElement('i'); sp.className='spark';       // Funken wie bei der Flamme, wenn das Licht angeht
+      const an=Math.PI*2*i/10+Math.random()*.4, r=100+Math.random()*28;
+      sp.style.setProperty('--dx',(Math.cos(an)*r-3)+'px'); sp.style.setProperty('--dy',(Math.sin(an)*r-3)+'px');
+      sp.style.animationDelay=((pst.length*110+350)/1000+Math.random()*.25)+'s'; box.appendChild(sp); } }
   $('flame').hidden=false;
   setTimeout(()=>$('fnum').classList.add('up'),pst.length*110+900);
 }
@@ -1531,7 +1545,7 @@ async function finishConnect(){
   await syncNow();
 }
 $('syNow').onclick=()=>syncNow();
-const APP_VERSION='2026-12-20 · 42';
+const APP_VERSION='2026-12-20 · 43';
 function relDay(d){ if(d<0) return 'noch nie gelernt'; const n=today()-d; return n===0?'heute gelernt':n===1?'gestern gelernt':'zuletzt vor '+n+' Tagen'; }
 function renderDiag(){
   $('verInfo').textContent='App '+APP_VERSION;
