@@ -76,7 +76,7 @@ function vtHome(){
     '<p class="shint" id="vthint"'+(hint?'':' hidden')+'>'+hint+'</p>'+
     '<button class="today" id="vtstart"'+(n?'':' disabled')+'>'+(n?'<b>Tagesrunde · Verben</b><span>'+n+' Karten</span>':'<b>Für heute erledigt ✓</b><span>Verben sind für heute durch</span>')+'</button>'+
     stageBar(pool)+
-    '<div class="legend2"><span><i style="background:var(--rule)"></i>Neu</span><span><i style="background:var(--saf)"></i>Lernphase</span><span><i style="background:var(--pri)"></i>Gefestigt</span><span><i style="background:var(--ok)"></i>Sicher</span></div></div>'+
+    '<div class="legend2"><span><i class="s0"></i>Neu</span><span><i class="s1"></i>Lernphase</span><span><i class="s2"></i>Gefestigt</span><span><i class="s3"></i>Sicher</span></div></div>'+
     '<details class="settings"'+(open?' open':'')+'><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Einstellungen</summary>'+
     '<div class="vtsethead">Formen</div>'+
     VT_FORMS.map(f=>'<label class="toggle"><span>'+f.label+'</span><input type="checkbox" data-form="'+f.id+'"'+(s.forms.includes(f.id)?' checked':'')+'></label>').join('')+

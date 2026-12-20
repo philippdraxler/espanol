@@ -24,7 +24,7 @@ document.getElementById('theme').onclick=()=>{
   const cur=html.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
   const next=cur==='dark'?'light':'dark';
   html.dataset.theme=next; store.set('theme',next);
-  document.querySelector('meta[name=theme-color]').content=next==='dark'?'#1F2E31':'#F4F1EA';
+  document.querySelector('meta[name=theme-color]').content=next==='dark'?'#231813':'#E7EBF3';
 };
 
 /* ===================== Aufbau ===================== */
@@ -1040,7 +1040,8 @@ function nextCard(){
   $('qredo').hidden=!c.redo;
   $('qleech').hidden=!isLeech(x);
   $('qprompt').textContent=toEs?de:es;
-  $('qprompt').className=toEs?'qprompt':'qprompt esdir';
+  const pl=(toEs?de:es).length;                               // Länge bestimmt die Schriftgröße: Wort groß, Satz kleiner
+  $('qprompt').className='qprompt'+(toEs?'':' esdir')+(pl>40?' xl':pl>14?' long':'');
   $('qans').className=toEs?'qans':'qans dedir';
   $('qanstxt').textContent=toEs?es:de;
   $('qpex').hidden=true; $('qaex').hidden=true;
@@ -1229,12 +1230,6 @@ function maybeFlame(){
   const WD=['So','Mo','Di','Mi','Do','Fr','Sa'], mini=$('kFlame').innerHTML.replace(/kf(\d)/g,'wf$1');
   $('fweek').innerHTML=[...Array(7)].map((_,i)=>{const x=t-6+i,on=!!SRS.hist[x];
     return '<div class="'+(x===t?'now':'')+'"><span>'+WD[new Date(x*864e5).getUTCDay()]+'</span><i class="'+(on?'on':'')+'">'+(on?mini:'')+'</i></div>'}).join('');
-  // Funken
-  const box=$('fbig'); box.querySelectorAll('.spark').forEach(e=>e.remove());
-  for(let i=0;i<10;i++){const sp=document.createElement('i');sp.className='spark';
-    const a=Math.PI*2*i/10, r=70+Math.random()*30;
-    sp.style.setProperty('--dx',(Math.cos(a)*r-3)+'px'); sp.style.setProperty('--dy',(Math.sin(a)*r-40)+'px');
-    sp.style.animationDelay=(.3+Math.random()*.2)+'s'; box.appendChild(sp);}
   $('flame').hidden=false;
   setTimeout(()=>$('fnum').classList.add('up'),650);
 }
@@ -1439,7 +1434,7 @@ async function finishConnect(){
   await syncNow();
 }
 $('syNow').onclick=()=>syncNow();
-const APP_VERSION='2026-11-16 · 33';
+const APP_VERSION='2026-12-20 · 35';
 function relDay(d){ if(d<0) return 'noch nie gelernt'; const n=today()-d; return n===0?'heute gelernt':n===1?'gestern gelernt':'zuletzt vor '+n+' Tagen'; }
 function renderDiag(){
   $('verInfo').textContent='App '+APP_VERSION;
