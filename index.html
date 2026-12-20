@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Español de bolsillo</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1F2E31">
+<meta name="theme-color" content="#231813">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Español">
@@ -35,6 +35,18 @@
   <div id="quiz">
 
     <section class="screen" id="pick">
+      <div class="hero">
+        <div class="said">
+          <div><b id="kDue">0</b><span>fällig</span></div>
+          <div><b id="kNew">0</b><span>neu für heute</span></div>
+        </div>
+        <div class="streakline"><span class="kflame" id="kFlame"><svg viewBox="0 0 64 80" aria-hidden="true"><path class="stk" d="M19.5 73.9 L22.9 72.3 L24.2 70.5 L24.1 68.3 L24.5 66.2 L24.9 64.2 L25.7 62.3 L25.8 60.1 L26.8 58.3 L27.2 56.3 L28.2 54.4 L28.5 52.4 L28.2 50.2 L28.9 48.3 L29.3 46.2 L30.5 44.5 L31.0 42.5 L30.9 40.3 L32.5 38.8 L32.6 36.6 L33.5 34.8 L34.8 33.2 L34.5 30.8 L35.8 29.2 L37.0 27.5 L38.3 26.0 L38.0 23.4 L38.3 21.2 L38.8 19.2 L41.4 18.4 L42.6 16.8 L43.2 14.7 L43.8 12.7 L45.6 11.4 L45.6 8.9 L44.7 2.6 L43.7 6.0 L46.1 5.3 L40.2 5.0 L38.0 6.1 L38.0 8.7 L36.3 10.1 L35.6 12.2 L33.7 13.5 L32.1 15.1 L31.3 17.1 L29.5 18.5 L29.6 21.1 L28.0 22.7 L25.7 23.9 L25.1 26.0 L23.7 27.8 L23.3 30.0 L21.8 31.7 L21.0 33.7 L20.2 35.8 L19.4 37.8 L18.0 39.6 L16.8 41.5 L15.5 43.4 L15.5 45.7 L14.4 47.7 L13.8 49.8 L12.6 51.8 L11.2 53.7 L11.2 56.1 L9.9 58.1 L9.9 60.4 L8.9 62.5 L8.2 64.7 L7.8 66.9 L8.5 69.4 L10.7 72.2z"/><path class="stk2" d="M18.3 44.6 L21.3 38.6 L24.1 32.7 L27.4 27.0 L30.7 21.3 L34.0 15.7 L37.9 10.5 M28.0 39.1 L29.9 33.5 L32.5 28.2 L35.0 22.9 L37.7 17.7 L40.7 12.6 L44.2 7.8 M29.3 30.3 L30.7 27.6 L32.2 24.9 L33.9 22.3 L35.1 19.4 L36.8 16.9 L38.5 14.3"/></svg></span><b id="kStreak">0</b> <span id="kStreakL">Tage in Folge</span></div>
+        <button class="today" id="todayBtn"></button>
+        <div class="goal"><div class="track"><div class="fill" id="goalFill"></div></div><span id="goalTxt"></span></div>
+        <p class="plannote" id="planNote" hidden></p>
+      </div>
+      <div class="levels" id="levels"></div>
+      <div class="lvhint" id="lvhint" hidden><span id="lvhintT"></span><button id="lvhintB"></button></div>
       <div class="who">
         <button class="whobtn" id="whoBtn"><span class="ava" id="whoAva"></span><span><b id="whoName"></b><small id="whoSub"></small></span></button>
         <div class="peers" id="peers"></div>
@@ -44,27 +56,13 @@
         <div class="btnrow"><button class="act" id="whoAdd">+ Profil</button><button class="act" id="whoRen">Umbenennen</button><button class="act warn" id="whoDel">Löschen</button></div>
         <p class="shint">Jedes Profil hat eigenen Lernstand, eigene Serie und eigene Einstellungen. Grammatik, Wortschatz und Verbtabellen sind für alle gleich.</p>
       </div>
-      <div class="levels" id="levels"></div>
-      <div class="lvhint" id="lvhint" hidden><span id="lvhintT"></span><button id="lvhintB"></button></div>
-      <div class="hero">
-        <div class="kpis">
-          <div class="kpi due"><b id="kDue">0</b><span>fällig</span></div>
-          <div class="kpi"><b id="kNew">0</b><span>neu für heute</span></div>
-          <div class="kpi streak"><b><span class="kflame" id="kFlame"><svg viewBox="0 0 64 80" aria-hidden="true"><defs>
-<linearGradient id="kf1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E4572E"/><stop offset=".55" stop-color="#F28C28"/><stop offset="1" stop-color="#FFC247"/></linearGradient>
-<linearGradient id="kf2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFB02E"/><stop offset="1" stop-color="#FFF1A8"/></linearGradient></defs>
-<path class="fo" fill="url(#kf1)" d="M32 2c3 12 16 20 20 33 5 16-5 38-20 43C17 73 7 58 10 43c2-10 9-15 12-24 2 7 6 10 8 12 3-10 0-19 2-29z"/>
-<path class="fi" fill="url(#kf2)" d="M32 36c2 7 10 12 11 20 2 10-4 19-11 20-7-1-13-9-11-18 1-6 6-8 7-13 2 3 3 5 4 5 1-5-1-9 0-14z"/></svg></span><span id="kStreak">0</span></b><span id="kStreakL">Tage in Folge</span></div>
-        </div>
-        <button class="today" id="todayBtn"></button>
-        <div class="goal"><div class="track"><div class="fill" id="goalFill"></div></div><span id="goalTxt"></span></div>
-        <p class="plannote" id="planNote" hidden></p>
+      <div class="ov">
         <div class="sbar" id="ovbar"></div>
         <div class="legend2">
-          <span><i style="background:var(--rule)"></i>Neu</span>
-          <span><i style="background:var(--saf)"></i>Lernphase</span>
-          <span><i style="background:var(--pri)"></i>Gefestigt</span>
-          <span><i style="background:var(--ok)"></i>Sicher</span>
+          <span><i class="s0"></i>Neu</span>
+          <span><i class="s1"></i>Lernphase</span>
+          <span><i class="s2"></i>Gefestigt</span>
+          <span><i class="s3"></i>Sicher</span>
           <span style="margin-left:auto" id="ovleft"></span>
         </div>
         <div class="week" id="week"></div>
@@ -223,11 +221,7 @@
 
 <div id="flame" hidden role="dialog" aria-label="Lernserie">
   <div class="fbox">
-    <div class="fbig" id="fbig"><svg viewBox="0 0 64 80" aria-hidden="true"><defs>
-<linearGradient id="bf1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E4572E"/><stop offset=".55" stop-color="#F28C28"/><stop offset="1" stop-color="#FFC247"/></linearGradient>
-<linearGradient id="bf2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFB02E"/><stop offset="1" stop-color="#FFF1A8"/></linearGradient></defs>
-<path class="fo" fill="url(#bf1)" d="M32 2c3 12 16 20 20 33 5 16-5 38-20 43C17 73 7 58 10 43c2-10 9-15 12-24 2 7 6 10 8 12 3-10 0-19 2-29z"/>
-<path class="fi" fill="url(#bf2)" d="M32 36c2 7 10 12 11 20 2 10-4 19-11 20-7-1-13-9-11-18 1-6 6-8 7-13 2 3 3 5 4 5 1-5-1-9 0-14z"/></svg></div>
+    <div class="fbig" id="fbig"><svg viewBox="0 0 64 80" aria-hidden="true"><path class="stk" d="M19.5 73.9 L22.9 72.3 L24.2 70.5 L24.1 68.3 L24.5 66.2 L24.9 64.2 L25.7 62.3 L25.8 60.1 L26.8 58.3 L27.2 56.3 L28.2 54.4 L28.5 52.4 L28.2 50.2 L28.9 48.3 L29.3 46.2 L30.5 44.5 L31.0 42.5 L30.9 40.3 L32.5 38.8 L32.6 36.6 L33.5 34.8 L34.8 33.2 L34.5 30.8 L35.8 29.2 L37.0 27.5 L38.3 26.0 L38.0 23.4 L38.3 21.2 L38.8 19.2 L41.4 18.4 L42.6 16.8 L43.2 14.7 L43.8 12.7 L45.6 11.4 L45.6 8.9 L44.7 2.6 L43.7 6.0 L46.1 5.3 L40.2 5.0 L38.0 6.1 L38.0 8.7 L36.3 10.1 L35.6 12.2 L33.7 13.5 L32.1 15.1 L31.3 17.1 L29.5 18.5 L29.6 21.1 L28.0 22.7 L25.7 23.9 L25.1 26.0 L23.7 27.8 L23.3 30.0 L21.8 31.7 L21.0 33.7 L20.2 35.8 L19.4 37.8 L18.0 39.6 L16.8 41.5 L15.5 43.4 L15.5 45.7 L14.4 47.7 L13.8 49.8 L12.6 51.8 L11.2 53.7 L11.2 56.1 L9.9 58.1 L9.9 60.4 L8.9 62.5 L8.2 64.7 L7.8 66.9 L8.5 69.4 L10.7 72.2z"/><path class="stk2" d="M18.3 44.6 L21.3 38.6 L24.1 32.7 L27.4 27.0 L30.7 21.3 L34.0 15.7 L37.9 10.5 M28.0 39.1 L29.9 33.5 L32.5 28.2 L35.0 22.9 L37.7 17.7 L40.7 12.6 L44.2 7.8 M29.3 30.3 L30.7 27.6 L32.2 24.9 L33.9 22.3 L35.1 19.4 L36.8 16.9 L38.5 14.3"/></svg></div>
     <div class="fnum" id="fnum"><span id="fn0"></span><span id="fn1"></span></div>
     <div class="flbl" id="flbl">Tage in Folge</div>
     <div class="fmsg" id="fmsg"></div>
