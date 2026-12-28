@@ -49,6 +49,7 @@ function build(list,cls,numbered){
   });
 }
 build(GRAM,'gram',true);
+if(typeof TIPPS!=='undefined') build(TIPPS,'gram',true);      // fehlt nur bei einem noch zwischengespeicherten alten index.html
 build(VOC,'voc',true);
 build(VERBS,'verb',false);
 
@@ -117,15 +118,17 @@ ref.addEventListener('click',e=>{
   if(!TTS) return;
   const el=e.target.closest('.es, .words b, td.mono.say');
   if(!el || e.target.closest('summary')) return;
-  speak(el.textContent,el);
+  const c=el.cloneNode(true); c.querySelectorAll('.gloss').forEach(x=>x.remove());     // deutsche Glosse in der Zelle nicht mitlesen
+  speak(c.textContent.trim(),el);
 });
 
 /* ===================== Sprungmarken ===================== */
 const jumpEl=document.getElementById('jump');
 function renderJump(){
-  const heads=[...document.querySelectorAll('.parthead')].filter(h=>h.dataset.head===tab);
+  const TT='Tipps & Tricks', isT=h=>h.textContent.startsWith(TT), all=[...document.querySelectorAll('.parthead')].filter(h=>h.dataset.head===tab);
+  const heads=[...all.filter(isT).slice(0,1),...all.filter(h=>!isT(h))];      // drei Tipps-Abschnitte, ein Knopf, ganz vorn: sonst liegt er außerhalb des Bildschirms
   jumpEl.innerHTML='';
-  heads.forEach(h=>{const b=document.createElement('button');b.textContent=h.textContent;
+  heads.forEach(h=>{const b=document.createElement('button');b.textContent=isT(h)?TT:h.textContent;
     b.onclick=()=>{const top=h.getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight-6;scrollTo({top,behavior:'smooth'})};
     jumpEl.appendChild(b)});
   jumpEl.hidden = tab==='quiz' || !!qEl.value.trim() || heads.length<2;
@@ -223,6 +226,14 @@ function dayWheelSvg(st,wk,lit){
   const inner=st.map((x,i)=>'<path class="p '+petClass(x,i)+'" style="--i:'+i+'" d="'+petalD(i,n,w,1.12)+'"/>').join('');
   const ring=wk.map((on,i)=>'<path class="p'+(on?(i===6?' c1':' '+CYC[i%3]+' past'):'')+(i===6?'':' still')+'" style="--i:'+(n+3)+'" d="'+arcSeg(46,70,i*2*Math.PI/7,22*Math.PI/180)+'"/>').join('');
   return '<svg class="rueda spin'+(lit?' lit':'')+'" style="--n:'+n+'" viewBox="-80 -80 160 160" role="img" aria-label="Tagesrad und letzte 7 Tage: '+wk.filter(Boolean).length+' von 7 gelernt"><circle class="rim" r="41"/><circle class="lamp" r="55"/>'+inner+ring+'<circle class="core" r="20"/><circle class="hub" r="4.5"/></svg>';
+}
+/* Bild des Tages: in der Mitte die Szene (escenas.js), darum ein Strich je Karte der Runde, außen die letzten 7 Tage (letzter = heute) */
+function daySceneHtml(D,st,wk){
+  const n=st.length, q=2*Math.PI/Math.max(1,n), hw=Math.min(.3,q*.38);
+  const beads=st.map((x,i)=>'<path class="p bead '+petClass(x,i)+'" style="--i:'+i+'" d="'+arcSeg(101,110,i*q,hw)+'"/>').join('');
+  const ring=wk.map((on,i)=>'<path class="p wk'+(on?(i===6?' c1 bead':' '+CYC[i%3]+' past'):'')+'" style="--i:'+n+'" d="'+arcSeg(119,136,i*2*Math.PI/7,22*Math.PI/180)+'"/>').join('');
+  return '<div class="esc d'+D.dir+'" style="--n:'+n+'"><div class="escpic">'+escenaSvg(D.e)+'</div></div>'+
+    '<svg class="rueda escring" viewBox="-140 -140 280 280" role="img" aria-label="Bild des Tages: '+D.e.de+'. Letzte 7 Tage: '+wk.filter(Boolean).length+' von 7 gelernt">'+beads+ring+'</svg>';
 }
 /* Kopf- und Tableistenhöhe als CSS-Variablen: Tastenleiste, Hinweise und Seitenrand richten sich danach */
 { const bars=()=>{ const r=html.style; r.setProperty('--hdr',document.querySelector('header').offsetHeight+'px'); r.setProperty('--nav',document.querySelector('nav').offsetHeight+'px'); };
@@ -1335,15 +1346,33 @@ function maybeFlame(){
   $('fnum').classList.remove('up');
   $('flbl').textContent=n===1?'Tag in Folge':'Tage in Folge';
   $('fmsg').textContent=flameMsg(n);
-  const wk=[...Array(7)].map((_,i)=>!!SRS.hist[t-6+i]), pst=capPet(R&&R.pet?R.pet.filter(q=>!q.skip).map(q=>q.s):['ok']);
-  $('fbig').innerHTML=dayWheelSvg(pst,wk,!pst.includes('gap')&&!pst.includes('open'));
-  { const box=$('fbig'); for(let i=0;i<10;i++){ const sp=document.createElement('i'); sp.className='spark';       // Funken wie bei der Flamme, wenn das Licht angeht
-      const an=Math.PI*2*i/10+Math.random()*.4, r=100+Math.random()*28;
-      sp.style.setProperty('--dx',(Math.cos(an)*r-3)+'px'); sp.style.setProperty('--dy',(Math.sin(an)*r-3)+'px');
-      sp.style.animationDelay=((pst.length*110+350)/1000+Math.random()*.25)+'s'; box.appendChild(sp); } }
+  const pst=capPet(R&&R.pet?R.pet.filter(q=>!q.skip).map(q=>q.s):['ok']);
   $('flame').hidden=false;
-  setTimeout(()=>$('fnum').classList.add('up'),pst.length*110+900);
+  paintDay(t,n,pst);
+  setTimeout(()=>$('fnum').classList.add('up'),pst.length*BEAD+900);
 }
+/* Fenster füllen: an Meilensteinen (3, 7, 14 … Tage) das große Carreta-Rad, sonst das Bild des Tages */
+const BEAD=80;                                                          // ms je Karte beim Malen, wie --bead in style.css
+function paintDay(t,n,pst){
+  const wk=[...Array(7)].map((_,i)=>!!SRS.hist[t-6+i]), box=$('fbig'), cap=$('fcap');
+  const D=!MILESTONES[n] && typeof escenaOf==='function' ? escenaOf(t) : null;
+  box.classList.toggle('pic',!!D);
+  box.innerHTML=D ? daySceneHtml(D,pst,wk) : dayWheelSvg(pst,wk,true);
+  if(cap){ cap.hidden=!D; if(D) cap.innerHTML='<p><b class="es">'+D.e.es+'</b> <span class="gloss">'+D.e.de+'</span></p><p><span class="es">'+D.e.s+'</span> <span class="gloss">'+D.e.sd+'</span></p>'; }
+  const N=D?18:26, start=pst.length*(D?BEAD:110)+(D?500:350), kind=D?D.burst:t%5;      // Funken, wenn das Bild fertig gemalt ist
+  for(let i=0;i<N;i++){ const sp=document.createElement('i'); sp.className='spark b'+kind+' k'+i%4;
+    const an=Math.PI*2*i/N+Math.random()*.3, r=box.offsetWidth*.5+(D?16:0)+Math.random()*46;
+    sp.style.setProperty('--dx',(Math.cos(an)*r)+'px'); sp.style.setProperty('--dy',(Math.sin(an)*r)+'px'); sp.style.setProperty('--r',(Math.random()*360|0)+'deg');
+    sp.style.animationDelay=(start/1000+Math.random()*.25)+'s'; box.appendChild(sp); }
+}
+/* Tagesrad auf der Startseite antippen: Bild von heute noch einmal ansehen (sobald es heute schon dran war) */
+$('dayRad').onclick=()=>{
+  const t=today(); if(SRS.flame!==t) return;
+  const n=streak(); $('fn0').textContent=n; $('fn1').textContent=n; $('fnum').classList.remove('up');
+  $('flbl').textContent=n===1?'Tag in Folge':'Tage in Folge'; $('fmsg').textContent=flameMsg(n);
+  $('flame').hidden=false; paintDay(t,n,['ok','ok','ok','ok','ok','ok','ok','ok']);
+};
+if($('fcap')) $('fcap').onclick=e=>{ const el=e.target.closest('.es'); if(el && TTS) speak(el.textContent,el); };
 $('fok').onclick=()=>{$('flame').hidden=true};
 
 /* ===================== Speichern ===================== */
@@ -1545,7 +1574,7 @@ async function finishConnect(){
   await syncNow();
 }
 $('syNow').onclick=()=>syncNow();
-const APP_VERSION='2026-12-20 · 43';
+const APP_VERSION='2026-12-28 · 44';
 function relDay(d){ if(d<0) return 'noch nie gelernt'; const n=today()-d; return n===0?'heute gelernt':n===1?'gestern gelernt':'zuletzt vor '+n+' Tagen'; }
 function renderDiag(){
   $('verInfo').textContent='App '+APP_VERSION;

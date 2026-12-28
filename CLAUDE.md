@@ -9,6 +9,8 @@ Statische PWA für GitHub Pages, kein Build-Schritt, keine Abhängigkeiten.
 | `index.html` | nur Markup und Tab-Leiste | selten |
 | `content.js` | **~250 KB reine Daten** (GRAM, VOC, VERBS, SENT_DECKS) | nur bei Inhaltsänderung, nie komplett lesen |
 | `examples.js` | ~140 KB Daten: `EX` = 2 Beispielsätze je Vokabelkarte (Schlüssel wie `c.key`, Zielwort in `[ ]` in ES und DE) | nur bei Inhaltsänderung, per Grep nach Schlüssel |
+| `tipps.js` | Daten: Kapitel „Tipps & Tricks“ (`TIPPS`, gleiche Form wie `GRAM`), steht im Tab Grammatik hinter `GRAM` | nur bei Inhaltsänderung |
+| `escenas.js` | „Bild des Tages“: 14 gezeichnete Szenen (`ESCENAS`), Auswahl nach Tag (`escenaOf`); angezeigt von `paintDay` in `app.js`, Bewegungen als `e-…`-Klassen in `style.css`; Meilensteine zeigen weiter das Rad | bei Änderungen am Tagesbild |
 | `verbcore.js` | Verbtrainer, reine Logik: Formen aus `VERBS` lesen (`vtCards`), Antwort prüfen (`vtCheck`), Bewertungsstufe (`vtGradeOf`) | bei Änderungen am Trainer |
 | `tipcore.js` | Tippkarten, reine Logik: getipptes Wort prüfen (`tipCheck` → ok · near · wrong), Eignung (`tipEligible`) | bei Änderungen an den Tippkarten |
 | `verbtrainer.js` | Verbtrainer, Planung (`vtPlan`, `vtGrade`) und Übungsbildschirm (Tab „Konjugieren“) | bei Änderungen am Trainer |
