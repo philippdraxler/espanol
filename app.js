@@ -132,6 +132,7 @@ function renderJump(){
     b.onclick=()=>{const top=h.getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight-6;scrollTo({top,behavior:'smooth'})};
     jumpEl.appendChild(b)});
   jumpEl.hidden = tab==='quiz' || !!qEl.value.trim() || heads.length<2;
+  const tripB=document.getElementById('tripBtn'); if(tripB) tripB.hidden = tab!=='voc' || !!qEl.value.trim();
   document.getElementById('ttshint').hidden = !TTS || tab==='quiz' || tab==='gram' || tab==='vt';
 }
 
@@ -1582,7 +1583,7 @@ async function finishConnect(){
   await syncNow();
 }
 $('syNow').onclick=()=>syncNow();
-const APP_VERSION='2026-12-28 · 45';
+const APP_VERSION='2026-12-28 · 46';
 function relDay(d){ if(d<0) return 'noch nie gelernt'; const n=today()-d; return n===0?'heute gelernt':n===1?'gestern gelernt':'zuletzt vor '+n+' Tagen'; }
 function renderDiag(){
   $('verInfo').textContent='App '+APP_VERSION;

@@ -38,10 +38,10 @@ ev("setX('hint','off')"); show(K,{l:4,k:0}); ev("$('card').click()"); t('Merkhil
 ev("setX('hint','miss')"); show(K); ev("$('card').click()"); t('+ Fehler: erster Versuch ohne', hid('qhint')); ev("$('again').click();$('card').click()"); t('+ Fehler: Wiederholung mit', !hid('qhint'));
 ev("$('got').click();renderPick();show('pick')");
 /* Schalter */
-t('Startseite: vier Knöpfe', ev("$('xrow').children.length")===4);
-ev("setX('dlg',false);setX('album',false)"); t('Abgeschaltet: zwei Knöpfe', ev("$('xrow').children.length")===2);
-ev("setX('trip',false);setX('tipq',false)"); t('Alles aus: Zeile weg', hid('xrow') && ev("[...document.querySelectorAll('.tqlink')].every(b=>b.hidden)"));
-ev("['dlg','album','trip','tipq'].forEach(k=>setX(k,true))");
+t('Startseite: drei Knöpfe', ev("$('xrow').children.length")===3);
+ev("setX('dlg',false);setX('album',false)"); t('Abgeschaltet: ein Knopf', ev("$('xrow').children.length")===1);
+ev("setX('tipq',false)"); t('Alles aus: Zeile weg', hid('xrow') && ev("[...document.querySelectorAll('.tqlink')].every(b=>b.hidden)"));
+ev("['dlg','album','tipq'].forEach(k=>setX(k,true))");
 const n0=ev("JSON.stringify([SRS.hist,SRS.day,logLoad().e.length,Object.keys(SRS.c).length])");
 /* Szenen: alle durchspielen */
 let okAll=true, D=ev("DIALOGE.map(d=>d.id)");
@@ -62,9 +62,11 @@ t('Kasten: richtig 1, falsch 0', ev("Object.values(SRS.tq).filter(s=>s[0]===1).l
 t('Gemischt: 8 Fragen, Fälliges zuerst', ev("(()=>{const p=tqPick();return p.length===8&&tqSt(p[0])&&tqSt(p[0])[0]===0})()"));
 t('Szenen und Tipps ändern Plan, Serie und Protokoll nicht', ev("JSON.stringify([SRS.hist,SRS.day,logLoad().e.length,Object.keys(SRS.c).length])")===n0);
 /* Reisesätze */
-ev("tripOpen()"); t('Reise: Notfall zuerst', ev("document.querySelector('#xtra .th').textContent")==='Notfall');
-click('.star[data-f="La cuenta, por favor."]'); t('Stern: Meine Sätze', ev("document.querySelectorAll('#xtra .th')[1].textContent")==='Meine Sätze' && ev("loadJ('q.trip',[]).length")===1);
+t('Reise: Knopf nicht in der Abfrage', ev("tab==='quiz'&&$('tripBtn').hidden"));
+ev("document.querySelector('nav [data-tab=voc]').click()"); t('Reise: Knopf im Wortschatz', !ev("$('tripBtn').hidden")); click('#tripBtn'); t('Reise: Notfall zuerst', ev("document.querySelector('.tripl .th').textContent")==='Notfall');
+click('.star[data-f="La cuenta, por favor."]'); t('Stern: Meine Sätze', ev("document.querySelectorAll('.tripl .th')[1].textContent")==='Meine Sätze' && ev("loadJ('q.trip',[]).length")===1);
 click('.trow'); t('Groß anzeigen', ev("!!document.querySelector('.bigs')")); click('.bigs .pri'); t('Groß schließen', !ev("!!document.querySelector('.bigs')"));
+click('.tripl .back'); t('Reise: Zurück schließt', !ev("!!document.querySelector('.tripl')")); ev("document.querySelector('nav [data-tab=quiz]').click()");
 /* Album */
 ev("SRS.hist={};SRS.hist[today()]=3;SRS.hist[ALB0-1]=9;albumOpen()"); const inAlb=ev("today()>=ALB0");
 t('Album: Bild von heute, Tage davor zählen nicht', ev("document.querySelectorAll('.alb button').length")===(inAlb?1:0));

@@ -9,10 +9,11 @@ Ausgelagert aus CLAUDE.md. Lesen vor Änderungen an Beispielsätzen, Tippkarten 
 - Synonyme: `SYN` am Ende von `content.js` = Gruppen austauschbarer Kartenwörter (Schreibweise wie `c.it[1]`). `tipAlts(wort,form)` liefert die anderen Gruppenwörter ohne Artikel/Akzente, mit der Endung der Satzform (cerveza → cervezas ⇒ birras). `tipCheck(…,alts)` gibt dafür `alt` zurück → Vorschlag Saß, Text „Auch richtig — gesucht war: …“. Beim Aufdecken ins Spanische hängt `nextCard` „Auch richtig: …“ an `#qaex` (wird je Karte geleert). Nur echte Synonyme eintragen, keine Paare, deren Unterschied gelernt werden soll.
 
 ## Zusätzliche Übungen (`extras.js`, Daten `uebungen.js`)
-- Schalter je Profil in `q.extras` (`xs()` = Standard + Gespeichertes): `hear` (`off` · `rare` · `often` · `all`, Standard `off`), `hint` (`off` · `leech` · `miss`), `dlg`, `tipq`, `trip`, `album` (Knöpfe auf der Startseite), `dtxt` (Text des Gegenübers). Neue Schalter: Vorgabe in `X_DEF`, Element mit `data-xk`.
+- Schalter je Profil in `q.extras` (`xs()` = Standard + Gespeichertes): `hear` (`off` · `rare` · `often` · `all`, Standard `off`), `hint` (`off` · `leech` · `miss`), `dlg`, `tipq`, `album` (Knöpfe auf der Startseite), `dtxt` (Text des Gegenübers). Neue Schalter: Vorgabe in `X_DEF`, Element mit `data-xk`.
 - Hörkarten: `hearWanted` (pro Karte und Tag fest, nie bei Stufe 0) setzt `c.hear`; Richtung dann immer → DE, Wiederholungen erben es. Sonst nur Darstellung; Planung und Protokoll wie bei jeder Karte → DE. Bei `all` übt man das Bilden nicht mehr.
 - Merkhilfe (`hintFor`): erster Treffer in `TIPLINK`, sonst ähnlich geschriebene Karten (`lookalikes`), sonst Beispielsatz.
 - Szenen und Tipps-Fragen stehen außerhalb von Planung, `q.log`, `day()` und Serie. Stand: `SRS.dlg` `{id:{b bestes Ergebnis,c Durchläufe}}`, `SRS.tq` `{kennung:[Kasten 0–5,Tag]}`; beide in `mergeInto`. Die Kennung entsteht aus Kapitel + Fragetext: geänderter Text = neue Frage.
+- Reisesätze: Nachschlagen, keine Übung; Knopf `#tripBtn` im Tab Wortschatz (nicht in der Abfrage), eigene Ebene `.tripl`. Gemerkte Sätze je Profil in `q.trip`.
 - Album: nichts gespeichert, folgt aus `SRS.hist` ab `ALB0` und `escenaOf`. Reihenfolge in `ESCENAS` nicht ändern, sonst verschieben sich gesammelte Bilder.
 
 ## Verbtrainer

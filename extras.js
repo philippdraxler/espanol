@@ -2,7 +2,7 @@
    Hörmodus, Merkhilfe, Szenen, Tipps üben, Reisesätze, Album. Alles je Profil wählbar (q.extras), Daten in uebungen.js.
    Hörmodus und Merkhilfe ändern in der Abfrage nur die Darstellung; app.js ruft hearWanted/hearCard/hearShow/hintHtml auf.
    Szenen und Tipps-Fragen laufen neben der Vokabelplanung: eigene Felder SRS.dlg und SRS.tq (Abgleich in mergeInto), kein q.log, kein day(), keine Serie. */
-const X_DEF={hear:'off',hint:'leech',dlg:true,tipq:true,trip:true,album:true,dtxt:'show'};
+const X_DEF={hear:'off',hint:'leech',dlg:true,tipq:true,album:true,dtxt:'show'};
 const xs=()=>({...X_DEF,...loadJ('q.extras',{})});
 function setX(k,v){ store.set('q.extras',JSON.stringify({...loadJ('q.extras',{}),[k]:v})); xRender(); }
 const xEl=$('xtra');
@@ -13,7 +13,7 @@ const xIcon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+XI[k]+'</svg>';
 const xPlain=h=>{ const d=document.createElement('div'); d.innerHTML=h; return d.textContent; };
 
 /* ---------- Startseite und Einstellungen ---------- */
-const X_ROW=[['dlg','Szenen',()=>dlgList()],['tipq','Tipps üben',()=>tqList()],['trip','Reisesätze',()=>tripOpen()],['album','Album',()=>albumOpen()]];
+const X_ROW=[['dlg','Szenen',()=>dlgList()],['tipq','Tipps üben',()=>tqList()],['album','Album',()=>albumOpen()]];
 const X_HINT={
   hear:{off:'Aus: Karten werden nur gelesen.',
     rare:'Etwa jede vierte begonnene Karte kommt als Hörkarte: Du hörst das Spanische, der Text bleibt verdeckt, und du sagst, was es heißt.',
@@ -199,19 +199,24 @@ document.querySelectorAll('#ref details.gram').forEach(d=>{ const t=d.dataset.t;
   const b=document.createElement('button'); b.type='button'; b.className='act tqlink'; b.textContent='Dazu üben ('+TIPQ.find(c=>c.t===t).q.length+' Fragen)';
   b.onclick=()=>{ document.querySelector('nav [data-tab=quiz]').click(); tqChapter(t); }; d.querySelector('.body').appendChild(b); });
 
-/* ---------- 5. Reisesätze ---------- */
+/* ---------- 5. Reisesätze ----------
+   Nachschlagen, keine Übung: Knopf #tripBtn im Tab Wortschatz (sichtbar über renderJump), eigene Ebene über der Seite. */
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>';
 function tripOpen(){
   const all=REISE.flatMap(g=>g.s), fav=loadJ('q.trip',[]).filter(k=>all.some(s=>s[0]===k));
   const li=s=>'<li><button type="button" class="trow" data-s="'+esc(s[0])+'"><span class="es">'+esc(s[0])+'</span><span class="gloss">'+esc(s[1])+'</span></button><button type="button" class="star" data-f="'+esc(s[0])+'" aria-pressed="'+fav.includes(s[0])+'" aria-label="Merken: '+esc(s[0])+'">'+STAR+'</button></li>';
   const grp=(t,L,al)=>'<h3 class="th'+(al?' al':'')+'">'+t+'</h3><ul class="trip">'+L.map(li).join('')+'</ul>';
-  const y=scrollY, was=!xEl.hidden&&xEl.querySelector('.trip');
-  xOpen('Reisesätze','<h2 class="xh">Reisesätze</h2><p class="xp">Antippen zeigt den Satz groß zum Vorzeigen und liest ihn vor. Der Stern holt ihn nach oben. Geht auch ohne Internet.</p>'+
-    grp(REISE[0].t,REISE[0].s,true)+(fav.length?grp('Meine Sätze',fav.map(k=>all.find(s=>s[0]===k))):'')+REISE.slice(1).map(g=>grp(g.t,g.s)).join(''));
-  if(was) scrollTo({top:y});
-  xEl.querySelectorAll('.trow').forEach(b=>b.onclick=()=>bigOpen(all.find(s=>s[0]===b.dataset.s)));
-  xEl.querySelectorAll('.star').forEach(b=>b.onclick=()=>{ const F=loadJ('q.trip',[]), k=b.dataset.f; store.set('q.trip',JSON.stringify(F.includes(k)?F.filter(x=>x!==k):[...F,k])); tripOpen(); });
+  let o=document.querySelector('.tripl'); const y=o?o.scrollTop:0, was=!!o;
+  if(!o){ o=document.createElement('div'); o.className='tripl'; o.setAttribute('role','dialog'); o.setAttribute('aria-label','Reisesätze'); document.body.appendChild(o); document.documentElement.classList.add('noscroll'); }
+  o.innerHTML='<div class="wrap"><div class="playtop"><button class="back" type="button">Wortschatz</button></div><h2 class="xh">Reisesätze</h2><p class="xp">Antippen zeigt den Satz groß zum Vorzeigen und liest ihn vor. Der Stern holt ihn nach oben. Geht auch ohne Internet.</p>'+
+    grp(REISE[0].t,REISE[0].s,true)+(fav.length?grp('Meine Sätze',fav.map(k=>all.find(s=>s[0]===k))):'')+REISE.slice(1).map(g=>grp(g.t,g.s)).join('')+'</div>';
+  o.scrollTop=y;
+  const back=o.querySelector('.back'); back.onclick=()=>{ if(TTS) speechSynthesis.cancel(); o.remove(); document.documentElement.classList.remove('noscroll'); $('tripBtn').focus({preventScroll:true}); };
+  if(!was) back.focus();
+  o.querySelectorAll('.trow').forEach(b=>b.onclick=()=>bigOpen(all.find(s=>s[0]===b.dataset.s)));
+  o.querySelectorAll('.star').forEach(b=>b.onclick=()=>{ const F=loadJ('q.trip',[]), k=b.dataset.f; store.set('q.trip',JSON.stringify(F.includes(k)?F.filter(x=>x!==k):[...F,k])); tripOpen(); [...o.querySelectorAll('.star')].find(x=>x.dataset.f===k).focus({preventScroll:true}); });
 }
+if($('tripBtn')){ $('tripBtn').innerHTML=xIcon('trip')+'<span><b>Reisesätze</b><small>Zum Vorzeigen und Vorlesen</small></span>'; $('tripBtn').onclick=tripOpen; }
 function bigOpen(s){
   const o=document.createElement('div'); o.className='bigs'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',s[0]);
   o.innerHTML='<div class="bigt"><div class="es">'+esc(s[0])+'</div><div class="gloss">'+esc(s[1])+'</div></div><div class="stack">'+
