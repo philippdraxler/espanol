@@ -19,12 +19,12 @@ const GRAM=[
 <table>
 <tr><th></th><th>Singular</th><th>Plural</th></tr>
 <tr><td class="de">1.</td><td class="mono">yo <span class="gloss">ich</span></td><td class="mono">nosotros/-as <span class="gloss">wir</span></td></tr>
+<tr class="nr"><td colspan="3"><div class="note"><span class="tag">Falle</span>In den Beispielsätzen hier steht das Pronomen zum Lernen meist dabei. Im echten Spanisch <b>lässt man es weg</b> — die Endung sagt es schon. <span class="es">Hablo español</span>, nicht <i>yo hablo español</i>, außer du willst betonen oder abgrenzen.</div></td></tr>
 <tr><td class="de">2.</td><td class="mono">tú <span class="gloss">du</span></td><td class="mono">vosotros/-as <span class="gloss">ihr</span></td></tr>
 <tr><td class="de">3.</td><td class="mono">él / ella <span class="gloss">er / sie</span></td><td class="mono">ellos / ellas <span class="gloss">sie</span></td></tr>
 <tr><td class="de">Höflich</td><td class="mono">usted <span class="gloss">Sie</span></td><td class="mono">ustedes <span class="gloss">Sie, ihr</span></td></tr>
 </table>
-<p><i>usted</i> und <i>ustedes</i> stehen grammatisch in der <b>3. Person</b> — sie nehmen dieselbe Verbform wie <i>él</i> und <i>ellos</i>. Reine Frauengruppen bekommen <i>nosotras / vosotras / ellas</i>, gemischte immer die maskuline Form. In Lateinamerika fehlt <i>vosotros</i> vollständig.</p>
-<div class="note"><span class="tag">Falle</span>In den Beispielsätzen hier steht das Pronomen zum Lernen meist dabei. Im echten Spanisch <b>lässt man es weg</b> — die Endung sagt es schon. <span class="es">Hablo español</span>, nicht <i>yo hablo español</i>, außer du willst betonen oder abgrenzen.</div>`},
+<p><i>usted</i> und <i>ustedes</i> stehen grammatisch in der <b>3. Person</b> — sie nehmen dieselbe Verbform wie <i>él</i> und <i>ellos</i>. Reine Frauengruppen bekommen <i>nosotras / vosotras / ellas</i>, gemischte immer die maskuline Form. In Lateinamerika fehlt <i>vosotros</i> vollständig.</p>`},
 
 {g:'Verben',t:'Präsens — die drei Klassen',h:`
 <p>Endung abschneiden, Personalendung anhängen. Das ist das ganze System.</p>
@@ -36,9 +36,9 @@ const GRAM=[
 <tr><td class="de">nosotros</td><td class="mono">hablamos</td><td class="mono">comemos</td><td class="mono">vivimos</td></tr>
 <tr><td class="de">vosotros</td><td class="mono">habláis</td><td class="mono">coméis</td><td class="mono">vivís</td></tr>
 <tr><td class="de">ellos, ustedes</td><td class="mono">hablan</td><td class="mono">comen</td><td class="mono">viven</td></tr>
+<tr class="nr"><td colspan="4"><div class="note t"><span class="tag">Tico</span>„Ihr" ist immer <span class="es">ustedes</span>, also die letzte Zeile. <i>vosotros</i> steht hier nur der Vollständigkeit halber.</div></td></tr>
 </table>
-<p><span class="mono">-er</span> und <span class="mono">-ir</span> unterscheiden sich nur bei <i>nosotros</i> und <i>vosotros</i>.</p>
-<div class="note t"><span class="tag">Tico</span>„Ihr" ist immer <span class="es">ustedes</span>, also die letzte Zeile. <i>vosotros</i> steht hier nur der Vollständigkeit halber.</div>`},
+<p><span class="mono">-er</span> und <span class="mono">-ir</span> unterscheiden sich nur bei <i>nosotros</i> und <i>vosotros</i>.</p>`},
 
 {g:'Verben',t:'Alle Endungen auf einen Blick',h:`
 <p>Die Tabelle, die du beim Nachschlagen brauchst. Konkrete Verben stehen im Teil <b>Verben</b>.</p>
@@ -49,6 +49,7 @@ const GRAM=[
 <tr><td class="de">tú</td><td class="mono">-as</td><td class="mono">-aste</td><td class="mono">-abas</td><td class="mono">-es</td></tr>
 <tr><td class="de">él</td><td class="mono">-a</td><td class="mono">-ó</td><td class="mono">-aba</td><td class="mono">-e</td></tr>
 <tr><td class="de">nos.</td><td class="mono">-amos</td><td class="mono">-amos</td><td class="mono">-ábamos</td><td class="mono">-emos</td></tr>
+<tr class="nr"><td colspan="5"><div class="note"><span class="tag">Falle</span>Bei <span class="mono">-ar</span> und <span class="mono">-ir</span> ist die <i>nosotros</i>-Form im Indefinido gleich der Präsensform: <i>hablamos</i> heißt „wir sprechen“ und „wir sprachen“, <i>vivimos</i> „wir leben“ und „wir lebten“. Bei <span class="mono">-er</span> nicht: <i>comemos</i>, aber <i>comimos</i>.</div></td></tr>
 <tr><td class="de">vos.</td><td class="mono">-áis</td><td class="mono">-asteis</td><td class="mono">-abais</td><td class="mono">-éis</td></tr>
 <tr><td class="de">ellos</td><td class="mono">-an</td><td class="mono">-aron</td><td class="mono">-aban</td><td class="mono">-en</td></tr>
 </table>
@@ -66,8 +67,7 @@ const GRAM=[
 <table>
 <tr><td class="de">Futur</td><td class="mono">-é, -ás, -á, -emos, -éis, -án</td></tr>
 <tr><td class="de">Konditional</td><td class="mono">-ía, -ías, -ía, -íamos, -íais, -ían</td></tr>
-</table>
-<div class="note"><span class="tag">Falle</span>Bei <span class="mono">-ar</span> und <span class="mono">-er</span> ist die <i>nosotros</i>-Form im Indefinido gleich der Präsensform: <i>hablamos</i> heißt „wir sprechen" <b>und</b> „wir sprachen". Nur der Zusammenhang entscheidet.</div>`},
+</table>`},
 
 {g:'Verben',t:'Stiefel-Verben',h:`
 <p>Der Stammvokal ändert sich überall dort, wo die Betonung auf ihn fällt — also überall außer bei <i>nosotros</i> und <i>vosotros</i>. Färbt man das ein, ergibt sich ein Stiefel.</p>
@@ -77,14 +77,14 @@ const GRAM=[
 <tr><td class="de">tú</td><td class="mono">quieres</td><td class="mono">puedes</td><td class="mono">pides</td></tr>
 <tr><td class="de">él, usted</td><td class="mono">quiere</td><td class="mono">puede</td><td class="mono">pide</td></tr>
 <tr><td class="de">nosotros</td><td class="mono">queremos</td><td class="mono">podemos</td><td class="mono">pedimos</td></tr>
+<tr class="nr"><td colspan="4"><div class="note t"><span class="tag">Merke</span>Bei <i>nosotros</i> sieht das Verb <b>immer</b> aus wie der Infinitiv: <i>poder → podemos</i>, <i>querer → queremos</i>, <i>pedir → pedimos</i>.</div></td></tr>
 <tr><td class="de">vosotros</td><td class="mono">queréis</td><td class="mono">podéis</td><td class="mono">pedís</td></tr>
 <tr><td class="de">ellos, ustedes</td><td class="mono">quieren</td><td class="mono">pueden</td><td class="mono">piden</td></tr>
 </table>
 <p class="words"><span>e→ie:</span> <b>querer, pensar, empezar, entender, preferir, cerrar, sentir</b><br>
 <span>o→ue:</span> <b>poder, dormir, volver, costar, encontrar, doler, llover</b><br>
 <span>e→i:</span> <b>pedir, servir, repetir, seguir, decir</b></p>
-<p>Der Wechsel gilt nur im <b>Präsens</b> und im Subjuntivo. Im Indefinido und Imperfecto bleibt der Stamm normal — Ausnahme: <span class="mono">-ir</span>-Verben ändern im Indefinido die 3. Person (<i>pidió, durmieron</i>).</p>
-<div class="note t"><span class="tag">Merke</span>Bei <i>nosotros</i> sieht das Verb <b>immer</b> aus wie der Infinitiv: <i>poder → podemos</i>, <i>querer → queremos</i>, <i>pedir → pedimos</i>.</div>`},
+<p>Der Wechsel gilt nur im <b>Präsens</b> und im Subjuntivo. Im Indefinido und Imperfecto bleibt der Stamm normal — Ausnahme: <span class="mono">-ir</span>-Verben ändern im Indefinido die 3. Person (<i>pidió, durmieron</i>).</p>`},
 
 {g:'Verben',t:'Nur die yo-Form ist unregelmäßig',h:`
 <table>
@@ -122,6 +122,7 @@ const GRAM=[
 <table>
 <tr><th>ser</th><th>estar</th></tr>
 <tr><td class="de">Identität, Herkunft</td><td class="de">Ort — immer</td></tr>
+<tr class="nr"><td colspan="2"><div class="note"><span class="tag">Falle</span>Der Ort steht immer mit <i>estar</i>, auch wenn er ewig gilt: <span class="es">San José está en Costa Rica.</span></div></td></tr>
 <tr><td class="de">Beruf, Wesenszug</td><td class="de">momentaner Zustand</td></tr>
 <tr><td class="de">Material, Besitz</td><td class="de">Ergebnis der Veränderung</td></tr>
 <tr><td class="de">Uhrzeit, Datum</td><td class="de">Verlaufsform</td></tr>
@@ -129,7 +130,7 @@ const GRAM=[
 <p><span class="es">Yo soy alemán. Ella es mi esposa. Nosotros somos turistas.</span><br>
 <span class="es">Yo estoy en Costa Rica. Nosotros estamos cansados. El café está frío.</span><br>
 <span class="gloss">Uhrzeit und Wetter haben kein Subjekt:</span> <span class="es">Son las tres. Hace calor.</span></p>
-<div class="note"><span class="tag">Falle</span>Der Ort steht immer mit <i>estar</i>, auch wenn er ewig gilt: <span class="es">San José está en Costa Rica.</span> Das Verb kippt außerdem die Bedeutung — <span class="es">él es aburrido</span> er ist langweilig / <span class="es">él está aburrido</span> er langweilt sich · <span class="es">la sopa es rica</span> ein gutes Gericht / <span class="es">la sopa está rica</span> schmeckt gerade toll.</div>`},
+<div class="note"><span class="tag">Falle</span>Das Verb kippt die Bedeutung: <span class="es">él es aburrido</span> er ist langweilig, <span class="es">él está aburrido</span> er langweilt sich · <span class="es">la sopa es rica</span> ein gutes Gericht, <span class="es">la sopa está rica</span> schmeckt gerade toll.</div>`},
 
 {g:'Verben',t:'tener statt „sein“',h:`
 <p>Wo das Deutsche „sein" nimmt, nimmt Spanisch <i>tener</i>:</p>
@@ -137,23 +138,23 @@ const GRAM=[
 <li><span class="es">Yo tengo 34 años.</span> <span class="gloss">Ich bin 34.</span></li>
 <li><span class="es">Yo tengo hambre / sed.</span> <span class="gloss">Hunger / Durst</span></li>
 <li><span class="es">Nosotros tenemos frío / calor.</span> <span class="gloss">Uns ist kalt / warm</span></li>
+<li class="nr"><div class="note"><span class="tag">Falle</span>„Sehr“ heißt hier <b>immer</b> <i>mucho</i>, nie <i>muy</i>, weil <i>hambre</i> und <i>calor</i> Substantive sind: <span class="es">Tengo mucha hambre. Tenemos mucho calor.</span></div></li>
 <li><span class="es">Ella tiene sueño.</span> <span class="gloss">Sie ist müde.</span></li>
 <li><span class="es">Yo tengo miedo / prisa.</span> <span class="gloss">Angst / Eile</span></li>
 <li><span class="es">Usted tiene razón.</span> <span class="gloss">Sie haben recht.</span></li>
-</ul>
-<div class="note"><span class="tag">Falle</span>„Sehr“ heißt hier <b>immer</b> <i>mucho</i>, nie <i>muy</i>, weil <i>hambre</i> und <i>calor</i> Substantive sind: <span class="es">Tengo mucha hambre. Tenemos mucho calor.</span></div>`},
+</ul>`},
 
 {g:'Verben',t:'Fünf Bausteine',h:`
 <p>Damit deckst du drei Zeitformen ab, ohne sie zu lernen.</p>
 <ul class="phr">
 <li><span class="es">ir a</span> + Inf. <span class="gloss">Zukunft — Nosotros vamos a viajar.</span></li>
 <li><span class="es">estar</span> + <span class="mono">-ando/-iendo</span> <span class="gloss">gerade — Yo estoy buscando el hotel.</span></li>
+<li class="nr"><div class="note"><span class="tag">Falle</span>Die <i>-ando</i>-Form <b>nur</b> für das, was genau jetzt läuft. „Ich fliege morgen“ ist <span class="es">Vuelo mañana</span>, nicht <i>estoy volando</i>.</div></li>
 <li><span class="es">tener que</span> + Inf. <span class="gloss">müssen — Nosotros tenemos que salir.</span></li>
 <li><span class="es">poder</span> + Inf. <span class="gloss">können — ¿Usted puede repetir?</span></li>
 <li><span class="es">acabar de</span> + Inf. <span class="gloss">gerade eben — Yo acabo de llegar.</span></li>
 </ul>
-<p><b>Gerundium:</b> <span class="mono">-ar → -ando</span>, <span class="mono">-er/-ir → -iendo</span>. Unregelmäßig: <span class="mono">ir → yendo · decir → diciendo · dormir → durmiendo · pedir → pidiendo · oír → oyendo</span></p>
-<div class="note"><span class="tag">Falle</span>Die <i>-ando</i>-Form <b>nur</b> für das, was genau jetzt läuft. „Ich fliege morgen“ ist <span class="es">Vuelo mañana</span>, nicht <i>estoy volando</i>.</div>`},
+<p><b>Gerundium:</b> <span class="mono">-ar → -ando</span>, <span class="mono">-er/-ir → -iendo</span>. Unregelmäßig: <span class="mono">ir → yendo · decir → diciendo · dormir → durmiendo · pedir → pidiendo · oír → oyendo</span></p>`},
 {g:'Verben',t:'Vergangenheit — Indefinido & Imperfecto',h:`
 <p><b>Indefinido</b> — abgeschlossene Einzelhandlung, bringt die Geschichte voran.<br>
 <b>Imperfecto</b> — Zustand, Gewohnheit, Kulisse, „damals war es so".</p>
@@ -177,9 +178,9 @@ const GRAM=[
 </table>
 <p><b>Starke Indefinido-Stämme</b> — Endungen ohne Akzent: <span class="mono">-e, -iste, -o, -imos, -isteis, -ieron</span></p>
 <p class="words"><b>tener</b> <span>tuve</span> · <b>estar</b> <span>estuve</span> · <b>poder</b> <span>pude</span> · <b>poner</b> <span>puse</span> · <b>saber</b> <span>supe</span> · <b>hacer</b> <span>hice, él hizo</span> · <b>querer</b> <span>quise</span> · <b>venir</b> <span>vine</span> · <b>decir</b> <span>dije, ellos dijeron</span> · <b>traer</b> <span>traje, ellos trajeron</span> · <b>ir/ser</b> <span>fui</span> · <b>dar</b> <span>di</span> · <b>ver</b> <span>vi</span></p>
+<div class="note t"><span class="tag">Merke</span><i>fui</i> gehört zu <i>ser</i> <b>und</b> <i>ir</i>. Folgt ein <i>a</i>, ist es <b>gehen</b>: <span class="es">Fui a la playa.</span> Ohne <i>a</i> ist es meist <b>sein</b>: <span class="es">Fue un buen día.</span></div>
 <p><b>Imperfecto</b> ist fast völlig regelmäßig — nur drei Ausnahmen: <span class="mono">ser → era · ir → iba · ver → veía</span></p>
-<p><span class="es">Ayer nosotros fuimos a la playa. Hacía calor y el hotel era bonito.</span> <span class="gloss">Gestern gingen wir an den Strand. Es war heiß und das Hotel war schön.</span></p>
-<div class="note t"><span class="tag">Merke</span><i>fui</i> gehört zu <i>ser</i> <b>und</b> <i>ir</i>. Folgt ein <i>a</i>, ist es <b>gehen</b>: <span class="es">Fui a la playa.</span> Ohne <i>a</i> ist es meist <b>sein</b>: <span class="es">Fue un buen día.</span></div>`},
+<p><span class="es">Ayer nosotros fuimos a la playa. Hacía calor y el hotel era bonito.</span> <span class="gloss">Gestern gingen wir an den Strand. Es war heiß und das Hotel war schön.</span></p>`},
 
 {g:'Verben',t:'Futur & Konditional',h:`
 <p>Beide hängen die Endung an den <b>ganzen Infinitiv</b> — für alle drei Verbklassen identisch. Einfachste Zeiten des Spanischen.</p>
@@ -191,14 +192,15 @@ const GRAM=[
 <tr><td class="de">nosotros</td><td class="mono">hablaremos</td><td class="mono">hablaríamos</td></tr>
 <tr><td class="de">vosotros</td><td class="mono">hablaréis</td><td class="mono">hablaríais</td></tr>
 <tr><td class="de">ellos, ustedes</td><td class="mono">hablarán</td><td class="mono">hablarían</td></tr>
+<tr class="nr"><td colspan="3"><div class="note"><span class="tag">Falle</span>Nach <i>si</i> („falls“) steht nie Futur oder Konditional: <span class="es">Si llueve, nos quedamos en el hotel.</span></div></td></tr>
 </table>
 <p><b>Zehn unregelmäßige Stämme</b> — die Endungen bleiben gleich:</p>
 <p class="words"><b>tener</b> <span>tendr-</span> · <b>poder</b> <span>podr-</span> · <b>poner</b> <span>pondr-</span> · <b>salir</b> <span>saldr-</span> · <b>venir</b> <span>vendr-</span> · <b>decir</b> <span>dir-</span> · <b>hacer</b> <span>har-</span> · <b>querer</b> <span>querr-</span> · <b>saber</b> <span>sabr-</span> · <b>haber</b> <span>habr-</span></p>
-<p>Im Alltag ersetzt <span class="es">ir a</span> + Infinitiv das Futur fast immer: <span class="es">Vamos a salir a las ocho.</span> Das <b>Konditional</b> brauchst du dagegen aktiv — es ist die höflichste Form einer Bitte: <span class="es">¿Podría ayudarme? Me gustaría un café.</span></p>
-<div class="note"><span class="tag">Falle</span>Nach <i>si</i> („falls“) steht nie Futur oder Konditional: <span class="es">Si llueve, nos quedamos en el hotel.</span></div>`},
+<p>Im Alltag ersetzt <span class="es">ir a</span> + Infinitiv das Futur fast immer: <span class="es">Vamos a salir a las ocho.</span> Das <b>Konditional</b> brauchst du dagegen aktiv — es ist die höflichste Form einer Bitte: <span class="es">¿Podría ayudarme? Me gustaría un café.</span></p>`},
 
 {g:'Verben',t:'Perfekt',h:`
 <p><span class="mono">haber</span> im Präsens + Partizip. Das Partizip verändert sich nie.</p>
+<div class="note t"><span class="tag">Tico</span>In Costa Rica wird das Perfekt deutlich seltener benutzt als in Spanien. Wo ein Deutscher „ich habe gegessen" sagt, sagt der Tico meist <span class="es">comí</span> im Indefinido. Verstehen reicht, aktiv brauchst du es kaum.</div>
 <table>
 <tr><td class="de">yo</td><td class="mono">he</td><td class="de">nosotros</td><td class="mono">hemos</td></tr>
 <tr><td class="de">tú</td><td class="mono">has</td><td class="de">vosotros</td><td class="mono">habéis</td></tr>
@@ -206,13 +208,13 @@ const GRAM=[
 </table>
 <p><b>Partizip:</b> <span class="mono">-ar → -ado</span> (hablado) · <span class="mono">-er/-ir → -ido</span> (comido, vivido)</p>
 <p class="words"><b>Unregelmäßig:</b> hacer <span>hecho</span> · ver <span>visto</span> · poner <span>puesto</span> · decir <span>dicho</span> · volver <span>vuelto</span> · abrir <span>abierto</span> · escribir <span>escrito</span> · morir <span>muerto</span></p>
-<p><span class="es">¿Ha estado alguna vez en Alemania?</span> <span class="gloss">Waren Sie schon einmal in Deutschland?</span></p>
-<div class="note t"><span class="tag">Tico</span>In Costa Rica wird das Perfekt deutlich seltener benutzt als in Spanien. Wo ein Deutscher „ich habe gegessen" sagt, sagt der Tico meist <span class="es">comí</span> im Indefinido. Verstehen reicht, aktiv brauchst du es kaum.</div>`},
+<p><span class="es">¿Ha estado alguna vez en Alemania?</span> <span class="gloss">Waren Sie schon einmal in Deutschland?</span></p>`},
 
 {g:'Verben',t:'Imperativ & höfliche Bitten',h:`
 <p><b>usted-Imperativ:</b> yo-Form nehmen, Endvokal umdrehen. <span class="mono">hablar → hable · comer → coma · venir → venga</span>. Für <i>ustedes</i> ein <span class="mono">-n</span> anhängen. Das Pronomen bleibt weg.</p>
 <p><span class="es">Perdone. Disculpe. Dígame. Espere un momento. Siga derecho.</span></p>
 <p><b>Verneint:</b> einfach <span class="mono">no</span> davor — <span class="es">No se preocupe.</span> <span class="gloss">Machen Sie sich keine Sorgen.</span></p>
+<div class="note t"><span class="tag">Merke</span>Pronomen hängen am Ja und stehen vor dem Nein: <span class="es">Dígame.</span> Aber: <span class="es">No me diga.</span></div>
 <p><b>tú-Imperativ</b> ist die 3. Person Präsens: <span class="es">habla, come, escucha</span>. Acht Kurzformen fallen heraus: <span class="mono">ten, ven, pon, sal, haz, di, ve, sé</span></p>
 <p>Praktischer sind die Formeln ganz ohne Imperativ:</p>
 <ul class="phr">
@@ -220,11 +222,11 @@ const GRAM=[
 <li><span class="es">¿Podría…?</span> <span class="gloss">Könnten Sie…? — am höflichsten</span></li>
 <li><span class="es">Quisiera… / Me gustaría…</span> <span class="gloss">Ich hätte gern…</span></li>
 <li><span class="es">¿Sería posible…?</span> <span class="gloss">Wäre es möglich…?</span></li>
-</ul>
-<div class="note t"><span class="tag">Merke</span>Pronomen hängen am Ja und stehen vor dem Nein: <span class="es">Dígame.</span> Aber: <span class="es">No me diga.</span></div>`},
+</ul>`},
 
 {g:'Verben',t:'Subjuntivo — das Nötigste',h:`
 <p>Kein Tempus, sondern eine Haltung: erscheint nach Wunsch, Zweifel, Gefühl, Aufforderung und bei Zukunftsbezug nach <i>cuando</i>. Gebildet aus der yo-Form mit umgedrehtem Endvokal — dieselbe Form wie der usted-Imperativ.</p>
+<div class="note t"><span class="tag">Merke</span>Nach <i>ojalá</i> und <i>para que</i> <b>immer</b> Subjuntivo, nach bejahtem <i>creo que</i> <b>immer</b> Indikativ.</div>
 <table>
 <tr><th></th><th>hablar</th><th>comer</th></tr>
 <tr><td class="de">yo</td><td class="mono">hable</td><td class="mono">coma</td></tr>
@@ -241,8 +243,7 @@ const GRAM=[
 <li><span class="es">Espero que le guste.</span> <span class="gloss">Ich hoffe, es gefällt Ihnen.</span></li>
 <li><span class="es">Cuando lleguemos…</span> <span class="gloss">Wenn wir ankommen…</span></li>
 <li><span class="es">Que tenga un buen día.</span> <span class="gloss">Einen schönen Tag noch.</span></li>
-</ul>
-<div class="note t"><span class="tag">Merke</span>Nach <i>ojalá</i> und <i>para que</i> <b>immer</b> Subjuntivo, nach bejahtem <i>creo que</i> <b>immer</b> Indikativ.</div>`},
+</ul>`},
 
 
 {g:'Substantive & Adjektive',t:'Substantiv, Artikel, Plural',h:`
@@ -250,6 +251,7 @@ const GRAM=[
 <tr><th>Endung</th><th>Genus</th><th>Ausnahmen</th></tr>
 <tr><td class="mono">-o</td><td class="de">m.</td><td class="de">la mano, la foto, la moto</td></tr>
 <tr><td class="mono">-a</td><td class="de">f.</td><td class="de">el problema, el día, el mapa, el clima</td></tr>
+<tr class="nr"><td colspan="3"><div class="note"><span class="tag">Falle</span><i>el agua</i> ist weiblich. Vor betontem <span class="mono">a-</span> steht nur aus Klanggründen <i>el</i> statt <i>la</i>; das Adjektiv bleibt weiblich und der Plural nimmt wieder <i>las</i>: <span class="es">el agua fría · las aguas termales</span>. Ebenso <i>el águila</i>, <i>el hambre</i>.</div></td></tr>
 <tr><td class="mono">-ción -dad</td><td class="de">f.</td><td class="de">—</td></tr>
 <tr><td class="mono">-or -aje</td><td class="de">m.</td><td class="de">la flor</td></tr>
 </table>
@@ -257,28 +259,28 @@ const GRAM=[
 <tr><th></th><th>bestimmt</th><th>unbestimmt</th></tr>
 <tr><td class="de">m. Sg./Pl.</td><td class="mono">el / los</td><td class="mono">un / unos</td></tr>
 <tr><td class="de">f. Sg./Pl.</td><td class="mono">la / las</td><td class="mono">una / unas</td></tr>
+<tr class="nr"><td colspan="3"><div class="note"><span class="tag">Falle</span>Pflichtverschmelzungen: <span class="mono">a + el = al</span>, <span class="mono">de + el = del</span>. <span class="es">Nosotros vamos al hotel. La llave del cuarto.</span></div></td></tr>
 </table>
-<div class="note"><span class="tag">Falle</span><i>el agua</i> ist weiblich. Vor betontem <span class="mono">a-</span> steht nur aus Klanggründen <i>el</i> statt <i>la</i>; das Adjektiv bleibt weiblich und der Plural nimmt wieder <i>las</i>: <span class="es">el agua fría · las aguas termales</span>. Ebenso <i>el águila</i>, <i>el hambre</i>.</div>
-<p><b>Plural:</b> Vokal → <span class="mono">-s</span> · Konsonant → <span class="mono">-es</span> (<i>hotel → hoteles</i>) · <span class="mono">-z</span> → <span class="mono">-ces</span> (<i>vez → veces</i>).</p>
-<div class="note"><span class="tag">Falle</span>Pflichtverschmelzungen: <span class="mono">a + el = al</span>, <span class="mono">de + el = del</span>. <span class="es">Nosotros vamos al hotel. La llave del cuarto.</span></div>`},
+<p><b>Plural:</b> Vokal → <span class="mono">-s</span> · Konsonant → <span class="mono">-es</span> (<i>hotel → hoteles</i>) · <span class="mono">-z</span> → <span class="mono">-ces</span> (<i>vez → veces</i>).</p>`},
 
 {g:'Substantive & Adjektive',t:'Adjektive & Steigerung',h:`
 <p>Sie stehen <b>hinter</b> dem Substantiv und richten sich nach Genus und Zahl: <span class="es">un café caliente · una playa bonita · unos días tranquilos</span>. Adjektive auf <span class="mono">-e</span> oder Konsonant haben keine eigene weibliche Form — außer Nationalitäten (<i>alemán / alemana</i>) und Adjektiven auf <span class="mono">-or</span> (<i>trabajador / trabajadora</i>).</p>
 <ul class="phr">
 <li><span class="es">más … que</span> <span class="gloss">mehr als</span></li>
+<li class="nr"><div class="note"><span class="tag">Falle</span>Vor Zahlen heißt „mehr als“ <i>más <b>de</b></i>: <span class="es">más de cien dólares</span>.</div></li>
 <li><span class="es">menos … que</span> <span class="gloss">weniger als</span></li>
 <li><span class="es">tan … como</span> <span class="gloss">so … wie</span></li>
 <li><span class="es">el / la más …</span> <span class="gloss">der/die/das …ste</span></li>
 <li><span class="mono">bueno → mejor · malo → peor</span></li>
+<li class="nr"><div class="note"><span class="tag">Falle</span><i>mejor</i> und <i>peor</i> nie mit <i>más</i>: <span class="es">Este hotel es mejor.</span></div></li>
 <li><span class="mono">grande → mayor · pequeño → menor</span> <span class="gloss">bei Alter und Rang; bei Größe meist más grande / más pequeño</span></li>
 </ul>
-<p><b>Adverb</b> aus Adjektiv: weibliche Form + <span class="mono">-mente</span>. <i>rápido → rápidamente, fácil → fácilmente.</i> Im Alltag sagt man oft einfach das Adjektiv: <span class="es">Hable más despacio.</span></p>
-<div class="note"><span class="tag">Falle</span><i>mejor</i> und <i>peor</i> nie mit <i>más</i>. Und vor Zahlen heißt „mehr als“ <i>más <b>de</b></i>: <span class="es">más de cien dólares</span>.</div>`},
+<p><b>Adverb</b> aus Adjektiv: weibliche Form + <span class="mono">-mente</span>. <i>rápido → rápidamente, fácil → fácilmente.</i> Im Alltag sagt man oft einfach das Adjektiv: <span class="es">Hable más despacio.</span></p>`},
 
 {g:'Substantive & Adjektive',t:'Possessiv & Demonstrativ',h:`
 <p><span class="mono">mi · tu · su · nuestro</span> — Plural durch <span class="mono">-s</span>: <span class="es">Yo tengo mis maletas.</span> Nur <i>nuestro</i> (und <i>vuestro</i>) hat eine weibliche Form: <span class="es">Nosotros tenemos nuestra habitación.</span></p>
-<p><span class="mono">este</span> dieser hier · <span class="mono">ese</span> der da · <span class="mono">aquel</span> jener dort. Angleichung wie beim Adjektiv: <span class="es">Nosotros queremos esta playa.</span> Für Unbestimmtes unveränderlich: <span class="es">¿Qué es esto?</span></p>
-<div class="note"><span class="tag">Falle</span><i>su</i> heißt <i>sein, ihr, Ihr</i> und <i>deren</i> zugleich. Im Zweifel anhängen: <span class="es">la maleta de él / de usted.</span></div>`},
+<div class="note"><span class="tag">Falle</span><i>su</i> heißt <i>sein, ihr, Ihr</i> und <i>deren</i> zugleich. Im Zweifel anhängen: <span class="es">la maleta de él / de usted.</span></div>
+<p><span class="mono">este</span> dieser hier · <span class="mono">ese</span> der da · <span class="mono">aquel</span> jener dort. Angleichung wie beim Adjektiv: <span class="es">Nosotros queremos esta playa.</span> Für Unbestimmtes unveränderlich: <span class="es">¿Qué es esto?</span></p>`},
 
 {g:'Satzbau',t:'Objektpronomen',h:`
 <p>Zwei Fragen entscheiden alles. <b>Wen oder was?</b> (Akkusativ, direktes Objekt) → <i>lo, la, los, las</i>. <b>Wem?</b> (Dativ, indirektes Objekt) → <i>le, les</i>. Bei <i>me, te, nos, os</i> gibt es den Unterschied nicht.</p>
@@ -289,6 +291,7 @@ const GRAM=[
 <tr><td class="de">él — ihn / ihm</td><td class="mono">lo</td><td class="mono">le</td></tr>
 <tr><td class="de">ella — sie / ihr</td><td class="mono">la</td><td class="mono">le</td></tr>
 <tr><td class="de">usted — Sie / Ihnen</td><td class="mono">lo (Mann), la (Frau)</td><td class="mono">le</td></tr>
+<tr class="nr"><td colspan="3"><div class="note t"><span class="tag">Tico</span>In Costa Rica hört man für „Sie“ oft auch <i>le</i> statt <i>lo / la</i>, besonders höflich: <span class="es">¿Le ayudo?</span> statt <span class="es">¿Lo ayudo?</span> Beides ist richtig und wird verstanden. Für dich gilt: <i>lo / la</i> für wen, <i>le</i> für wem, dann liegst du nie falsch.</div></td></tr>
 <tr><td class="de">nosotros — uns</td><td class="mono">nos</td><td class="mono">nos</td></tr>
 <tr><td class="de">vosotros — euch</td><td class="mono">os</td><td class="mono">os</td></tr>
 <tr><td class="de">ellos / ellas — sie / ihnen</td><td class="mono">los / las</td><td class="mono">les</td></tr>
@@ -338,11 +341,11 @@ const GRAM=[
 </details>
 <details><summary>Die drei Aufgaben von se</summary>
 <div class="note"><span class="tag">Falle</span><b>se hat drei Aufgaben.</b> Reflexiv: <span class="es">se llama</span> er heißt (nennt sich). Unpersönlich: <span class="es">se puede</span> man kann. Ersatz für <i>le / les</i>: <span class="es">se lo doy</span> ich gebe es ihm. Nur die dritte gehört zu diesem Kapitel.</div>
-</details>
-<div class="note t"><span class="tag">Tico</span>In Costa Rica hört man für „Sie“ oft auch <i>le</i> statt <i>lo / la</i>, besonders höflich: <span class="es">¿Le ayudo?</span> statt <span class="es">¿Lo ayudo?</span> Beides ist richtig und wird verstanden. Für dich gilt: <i>lo / la</i> für wen, <i>le</i> für wem, dann liegst du nie falsch.</div>`},
+</details>`},
 
 {g:'Satzbau',t:'gustar — rückwärts gebaut',h:`
 <p>Nicht „ich mag X", sondern „mir gefällt X". Das Gemochte ist das Subjekt und bestimmt die Verbform.</p>
+<div class="note t"><span class="tag">Merke</span>Für Dinge und Tätigkeiten <b>immer</b> <i>gustar</i>, nie <i>querer</i>. Jemanden nett finden ist <span class="es">Me cae bien.</span> Jemanden lieb haben ist <span class="es">Lo quiero mucho.</span> oder <span class="es">La quiero mucho.</span></div>
 <ul class="phr">
 <li><span class="es">A mí me gusta el café.</span> <span class="gloss">Singular</span></li>
 <li><span class="es">A mí me gustan las playas.</span> <span class="gloss">Plural → Verb im Plural</span></li>
@@ -351,8 +354,7 @@ const GRAM=[
 <li><span class="es">A ella le gustan los monos.</span> <span class="gloss">Sie mag Affen.</span></li>
 </ul>
 <p class="gloss">Betontes Pronomen mit <b>a</b>: a mí, a ti, a él/ella/usted, a nosotros, a vosotros, a ellos/ustedes. Es steht zusätzlich zu <i>me, te, le, nos, os, les</i> — nie an dessen Stelle.</p>
-<p class="words"><span>Genauso:</span> <b>encantar</b> <span>lieben</span> · <b>interesar</b> <span>interessieren</span> · <b>parecer</b> <span>scheinen</span> · <b>doler</b> <span>wehtun</span> · <b>faltar</b> <span>fehlen</span> · <b>quedar</b> <span>passen, übrig sein</span></p>
-<div class="note t"><span class="tag">Merke</span>Für Dinge und Tätigkeiten <b>immer</b> <i>gustar</i>, nie <i>querer</i>. Jemanden nett finden ist <span class="es">Me cae bien.</span> Jemanden lieb haben ist <span class="es">Lo quiero mucho.</span> oder <span class="es">La quiero mucho.</span></div>`},
+<p class="words"><span>Genauso:</span> <b>encantar</b> <span>lieben</span> · <b>interesar</b> <span>interessieren</span> · <b>parecer</b> <span>scheinen</span> · <b>doler</b> <span>wehtun</span> · <b>faltar</b> <span>fehlen</span> · <b>quedar</b> <span>passen, übrig sein</span></p>`},
 
 {g:'Satzbau',t:'Fragen & Verneinung',h:`
 <table>
@@ -373,13 +375,16 @@ const GRAM=[
 <tr><td class="de">Frist: <i>para mañana</i></td><td class="de">Preis: <i>diez dólares por persona</i></td></tr>
 <tr><td class="de">Empfänger</td><td class="de">Zeitspanne: <i>por dos días</i></td></tr>
 </table>
+<p><b>Persönliches a</b></p>
 <div class="note"><span class="tag">Falle</span>Ist das direkte Objekt eine Person, steht <span class="mono">a</span> davor: <span class="es">Yo veo la playa</span>, aber <span class="es">Yo veo a mi esposa.</span> Gibt es im Deutschen nicht — wird ständig vergessen.</div>`}
 ];
 
 const VOC=[
 {g:"A1 · Grundwortschatz",t:"Begrüßung & Höflichkeit",h:`
 <p class="words"><b>hola</b> <span>hallo</span> · <b>buenos días</b> <span>guten Morgen</span> · <b>buenas tardes</b> <span>guten Tag, ab mittags</span> · <b>buenas noches</b> <span>guten Abend, gute Nacht</span> · <b>adiós</b> <span>tschüss</span> · <b>hasta luego</b> <span>bis später</span> · <b>hasta mañana</b> <span>bis morgen</span> · <b>nos vemos</b> <span>man sieht sich</span> · <b>bienvenido</b> <span>willkommen</span></p>
-<p class="words"><b>por favor</b> <span>bitte</span> · <b>gracias</b> <span>danke</span> · <b>muchas gracias</b> <span>vielen Dank</span> · <b>de nada</b> <span>gern geschehen</span> · <b>perdón</b> <span>Entschuldigung</span> · <b>disculpe</b> <span>entschuldigen Sie</span> · <b>mucho gusto</b> <span>freut mich</span> · <b>igualmente</b> <span>gleichfalls</span></p>
+<p class="words"><b>por favor</b> <span>bitte</span> · <b>gracias</b> <span>danke</span> · <b>muchas gracias</b> <span>vielen Dank</span> · <b>de nada</b> <span>gern geschehen</span></p>
+<div class="note t"><span class="tag">Tico</span>Auf <i>gracias</i> antwortet man in Costa Rica mit <b>con mucho gusto</b>, nicht mit <i>de nada</i>. Und <b>pura vida</b> ersetzt praktisch jede Begrüßung und Verabschiedung.</div>
+<p class="words"><b>perdón</b> <span>Entschuldigung</span> · <b>disculpe</b> <span>entschuldigen Sie</span> · <b>mucho gusto</b> <span>freut mich</span> · <b>igualmente</b> <span>gleichfalls</span></p>
 <ul class="phr">
 <li><span class="es">¿Cómo está?</span> <span class="gloss">Wie geht es Ihnen?</span></li>
 <li><span class="es">Bien, gracias. ¿Y usted?</span> <span class="gloss">Gut, danke. Und Ihnen?</span></li>
@@ -390,8 +395,7 @@ const VOC=[
 <li><span class="es">Hablo un poco de español.</span> <span class="gloss">Ich spreche ein bisschen Spanisch.</span></li>
 <li><span class="es">Más despacio, por favor.</span> <span class="gloss">Langsamer, bitte.</span></li>
 <li><span class="es">No entiendo.</span> <span class="gloss">Ich verstehe nicht.</span></li>
-</ul>
-<div class="note t"><span class="tag">Tico</span>Auf <i>gracias</i> antwortet man in Costa Rica mit <b>con mucho gusto</b>, nicht mit <i>de nada</i>. Und <b>pura vida</b> ersetzt praktisch jede Begrüßung und Verabschiedung.</div>`},
+</ul>`},
 {g:"A1 · Grundwortschatz",t:"Bindewörter",h:`<p class="words"><b>y</b> <span>und</span> · <b>o</b> <span>oder</span> · <b>pero</b> <span>aber</span> · <b>porque</b> <span>weil</span> · <b>que</b> <span>dass</span> · <b>si</b> <span>wenn, falls</span> · <b>también</b> <span>auch</span> · <b>tampoco</b> <span>auch nicht</span> · <b>entonces</b> <span>dann, also</span> · <b>pues</b> <span>nun, also</span> · <b>aunque</b> <span>obwohl</span> · <b>además</b> <span>außerdem</span> · <b>por eso</b> <span>deshalb</span> · <b>sin embargo</b> <span>jedoch</span> · <b>mientras</b> <span>während</span></p>`},
 {g:"A1 · Grundwortschatz",t:"Menge & Grad",h:`<p class="words"><b>muy</b> <span>sehr</span> · <b>mucho</b> <span>viel</span> · <b>poco</b> <span>wenig</span> · <b>demasiado</b> <span>zu viel</span> · <b>bastante</b> <span>ziemlich</span> · <b>más</b> <span>mehr</span> · <b>menos</b> <span>weniger</span> · <b>todo</b> <span>alles</span> · <b>nada</b> <span>nichts</span> · <b>algo</b> <span>etwas</span> · <b>alguien</b> <span>jemand</span> · <b>nadie</b> <span>niemand</span> · <b>otro</b> <span>ein anderer</span> · <b>mismo</b> <span>derselbe</span> · <b>cada</b> <span>jeder</span> · <b>solo</b> <span>nur</span> · <b>casi</b> <span>fast</span> · <b>medio</b> <span>halb</span></p>`},
 {g:"A1 · Grundwortschatz",t:"Ort",h:`<p class="words"><b>aquí</b> <span>hier</span> · <b>allí, ahí</b> <span>dort</span> · <b>cerca</b> <span>nah</span> · <b>lejos</b> <span>weit</span> · <b>arriba</b> <span>oben</span> · <b>abajo</b> <span>unten</span> · <b>dentro</b> <span>drinnen</span> · <b>fuera</b> <span>draußen</span> · <b>al lado de</b> <span>neben</span> · <b>enfrente de</b> <span>gegenüber</span> · <b>detrás de</b> <span>hinter</span> · <b>delante de</b> <span>vor</span> · <b>entre</b> <span>zwischen</span> · <b>a la derecha</b> <span>rechts</span> · <b>a la izquierda</b> <span>links</span> · <b>derecho</b> <span>geradeaus</span> · <b>al norte / sur / este / oeste</b> <span>nördlich / südlich / östlich / westlich</span></p>`},
@@ -408,6 +412,7 @@ const VOC=[
 <tr><td class="mono">rápido / lento</td><td class="de">schnell / langsam</td></tr>
 <tr><td class="mono">alto / bajo</td><td class="de">hoch, groß / niedrig, klein</td></tr>
 <tr><td class="mono">largo / corto</td><td class="de">lang / kurz</td></tr>
+<tr class="nr"><td colspan="2"><div class="note"><span class="tag">Falle</span><i>largo</i> heißt <b>lang</b>, nicht „groß" — der falsche Freund zum englischen <i>large</i>. Und <i>embarazada</i> heißt <b>schwanger</b>, nicht „verlegen".</div></td></tr>
 <tr><td class="mono">limpio / sucio</td><td class="de">sauber / schmutzig</td></tr>
 <tr><td class="mono">lleno / vacío</td><td class="de">voll / leer</td></tr>
 <tr><td class="mono">abierto / cerrado</td><td class="de">offen / geschlossen</td></tr>
@@ -421,8 +426,7 @@ const VOC=[
 <tr><td class="mono">mojado / seco</td><td class="de">nass / trocken</td></tr>
 <tr><td class="mono">próximo / último</td><td class="de">nächster / letzter</td></tr>
 <tr><td class="mono">primero</td><td class="de">erster</td></tr>
-</table>
-<div class="note"><span class="tag">Falle</span><i>largo</i> heißt <b>lang</b>, nicht „groß" — der falsche Freund zum englischen <i>large</i>. Und <i>embarazada</i> heißt <b>schwanger</b>, nicht „verlegen".</div>`},
+</table>`},
 {g:"A1 · Grundwortschatz",t:"Farben",h:`
 <p class="words"><b>rojo</b> <span>rot</span> · <b>azul</b> <span>blau</span> · <b>verde</b> <span>grün</span> · <b>amarillo</b> <span>gelb</span> · <b>naranja</b> <span>orange</span> · <b>negro</b> <span>schwarz</span> · <b>blanco</b> <span>weiß</span> · <b>gris</b> <span>grau</span> · <b>café, marrón</b> <span>braun</span> · <b>rosado</b> <span>rosa</span> · <b>morado</b> <span>lila</span> · <b>claro / oscuro</b> <span>hell / dunkel</span></p>
 <p>Farben sind Adjektive und richten sich nach dem Substantiv: <span class="es">un carro rojo, una camisa roja, unos zapatos negros.</span> Die auf <span class="mono">-e</span> oder Konsonant bleiben unverändert: <i>verde, azul, gris.</i></p>`},
@@ -439,6 +443,7 @@ const VOC=[
 <tr><td class="mono">decir</td><td class="de">sagen</td><td class="mono">hablar</td><td class="de">sprechen</td></tr>
 <tr><td class="mono">preguntar</td><td class="de">fragen</td><td class="mono">pedir</td><td class="de">bestellen</td></tr>
 <tr><td class="mono">saber</td><td class="de">wissen</td><td class="mono">conocer</td><td class="de">kennen</td></tr>
+<tr class="nr"><td colspan="4"><div class="note"><span class="tag">Falle</span><i>saber</i> = Fakten wissen. <i>conocer</i> = Personen und Orte kennen. <span class="es">Sé dónde está, pero no conozco el lugar.</span> <span class="gloss">Ich weiß, wo es ist, aber ich kenne den Ort nicht.</span></div></td></tr>
 <tr><td class="mono">ver</td><td class="de">sehen</td><td class="mono">mirar</td><td class="de">anschauen</td></tr>
 <tr><td class="mono">oír</td><td class="de">hören</td><td class="mono">entender</td><td class="de">verstehen</td></tr>
 <tr><td class="mono">comer</td><td class="de">essen</td><td class="mono">beber</td><td class="de">trinken</td></tr>
@@ -450,8 +455,7 @@ const VOC=[
 <tr><td class="mono">abrir</td><td class="de">öffnen</td><td class="mono">cerrar</td><td class="de">schließen</td></tr>
 <tr><td class="mono">empezar</td><td class="de">anfangen</td><td class="mono">terminar</td><td class="de">beenden</td></tr>
 <tr><td class="mono">quedarse</td><td class="de">bleiben</td><td class="mono">funcionar</td><td class="de">funktionieren</td></tr>
-</table>
-<div class="note"><span class="tag">Falle</span><i>saber</i> = Fakten wissen. <i>conocer</i> = Personen und Orte kennen. <span class="es">Sé dónde está, pero no conozco el lugar.</span> <span class="gloss">Ich weiß, wo es ist, aber ich kenne den Ort nicht.</span></div>`},
+</table>`},
 {g:"A1 · Zahlen, Datum, Uhrzeit",t:"Zahlen",h:`
 <p class="words"><b>1–15 einzeln:</b> uno <span>1</span> · dos <span>2</span> · tres <span>3</span> · cuatro <span>4</span> · cinco <span>5</span> · seis <span>6</span> · siete <span>7</span> · ocho <span>8</span> · nueve <span>9</span> · diez <span>10</span> · once <span>11</span> · doce <span>12</span> · trece <span>13</span> · catorce <span>14</span> · quince <span>15</span></p>
 <p class="words"><b>ab 16 gebaut:</b> dieciséis <span>16</span> · diecisiete <span>17</span> · veinte <span>20</span> · veintiuno <span>21</span> · treinta y uno <span>31</span> · cuarenta <span>40</span> · cincuenta <span>50</span> · sesenta <span>60</span> · setenta <span>70</span> · ochenta <span>80</span> · noventa <span>90</span> · cien <span>100</span> · doscientos <span>200</span> · <b>quinientos</b> <span>500, unregelmäßig</span> · mil <span>1000</span></p>
@@ -461,24 +465,27 @@ const VOC=[
 <p class="words"><b>el fin de semana</b> <span>Wochenende</span> · <b>entre semana</b> <span>unter der Woche</span> · <b>anteayer</b> <span>vorgestern</span> · <b>pasado mañana</b> <span>übermorgen</span> · <b>el día festivo</b> <span>Feiertag</span></p>
 <table>
 <tr><td class="mono">el lunes</td><td class="de">am Montag</td></tr>
+<tr class="nr"><td colspan="2"><div class="note"><span class="tag">Falle</span>Der Artikel <i>el</i> ersetzt das deutsche „am“: <span class="es">el lunes</span>, nicht <i>en lunes</i>.</div></td></tr>
 <tr><td class="mono">los lunes</td><td class="de">montags, jeden Montag</td></tr>
 <tr><td class="mono">el próximo viernes</td><td class="de">nächsten Freitag</td></tr>
 <tr><td class="mono">el sábado pasado</td><td class="de">letzten Samstag</td></tr>
 </table>
 <p><b>Monate:</b></p>
 <p class="words"><b>enero</b> <span>Januar</span> · <b>febrero</b> <span>Februar</span> · <b>marzo</b> <span>März</span> · <b>abril</b> <span>April</span> · <b>mayo</b> <span>Mai</span> · <b>junio</b> <span>Juni</span> · <b>julio</b> <span>Juli</span> · <b>agosto</b> <span>August</span> · <b>septiembre</b> <span>September</span> · <b>octubre</b> <span>Oktober</span> · <b>noviembre</b> <span>November</span> · <b>diciembre</b> <span>Dezember</span></p>
+<div class="note"><span class="tag">Falle</span>Wochentage und Monate schreibt man <b>klein</b>.</div>
 <ul class="phr">
 <li><span class="es">¿Qué día es hoy?</span> <span class="gloss">Welcher Tag ist heute?</span></li>
 <li><span class="es">Hoy es martes.</span> <span class="gloss">Heute ist Dienstag.</span></li>
 <li><span class="es">Es el 14 de junio.</span> <span class="gloss">Es ist der 14. Juni.</span></li>
+<li class="nr"><div class="note"><span class="tag">Falle</span>Beim Datum stehen normale Zahlen, keine Ordnungszahlen. Nur der Erste macht eine Ausnahme: <span class="es">el primero de mayo</span>.</div></li>
 <li><span class="es">Llegamos el 3 de marzo.</span> <span class="gloss">Wir kommen am 3. März an.</span></li>
-</ul>
-<div class="note"><span class="tag">Falle</span>Wochentage und Monate schreibt man <b>klein</b>. Beim Datum stehen normale Zahlen, keine Ordnungszahlen — nur der Erste macht eine Ausnahme: <span class="es">el primero de mayo</span>. Der Artikel <i>el</i> ersetzt das deutsche „am": <i>el lunes</i>, nicht <i>en lunes</i>.</div>`},
+</ul>`},
 {g:"A1 · Zahlen, Datum, Uhrzeit",t:"Uhrzeit",h:`
 <table>
 <tr><td class="mono">¿Qué hora es?</td><td class="de">Wie spät ist es?</td></tr>
 <tr><td class="mono">Es la una.</td><td class="de">Es ist eins.</td></tr>
 <tr><td class="mono">Son las dos.</td><td class="de">Es ist zwei.</td></tr>
+<tr class="nr"><td colspan="2"><div class="note"><span class="tag">Falle</span>Nur „eins“ bekommt den Singular: <i>es la una</i>, alles andere <i>son las…</i> Für die Uhrzeit steht immer <b>ser</b>, nie <i>estar</i>.</div></td></tr>
 <tr><td class="mono">Son las tres y cuarto.</td><td class="de">Viertel nach drei</td></tr>
 <tr><td class="mono">Son las tres y media.</td><td class="de">halb vier</td></tr>
 <tr><td class="mono">Son las cuatro menos cuarto.</td><td class="de">Viertel vor vier</td></tr>
@@ -486,14 +493,15 @@ const VOC=[
 <tr><td class="mono">el mediodía / la medianoche</td><td class="de">Mittag / Mitternacht</td></tr>
 </table>
 <p class="words"><b>de la mañana</b> <span>morgens</span> · <b>de la tarde</b> <span>nachmittags</span> · <b>de la noche</b> <span>abends</span> · <b>la madrugada</b> <span>frühe Morgenstunden</span></p>
+<div class="note t"><span class="tag">Tico</span>Costa Rica rechnet in 12 Stunden mit <span class="mono">a.m.</span> und <span class="mono">p.m.</span> „18 Uhr“ versteht niemand.</div>
 <ul class="phr">
 <li><span class="es">¿A qué hora sale el bus?</span> <span class="gloss">Wann fährt der Bus ab?</span></li>
 <li><span class="es">A las ocho de la mañana.</span> <span class="gloss">Um acht Uhr morgens.</span></li>
 <li><span class="es">Desde las nueve hasta las cinco.</span> <span class="gloss">Von neun bis fünf.</span></li>
-</ul>
-<div class="note"><span class="tag">Falle</span>Nur „eins" bekommt den Singular: <i>es la una</i>, alles andere <i>son las…</i> Für die Uhrzeit steht immer <b>ser</b>, nie <i>estar</i>. Costa Rica rechnet in 12 Stunden mit <span class="mono">a.m.</span> und <span class="mono">p.m.</span> — „18 Uhr" versteht niemand.</div>`},
+</ul>`},
 {g:"A1 · Zahlen, Datum, Uhrzeit",t:"Jahreszeiten & Wetter",h:`
 <p class="words"><b>la primavera</b> <span>Frühling</span> · <b>el verano</b> <span>Sommer</span> · <b>el otoño</b> <span>Herbst</span> · <b>el invierno</b> <span>Winter</span></p>
+<div class="note t"><span class="tag">Tico</span>Costa Rica kennt keine vier Jahreszeiten, sondern zwei: <b>verano</b> <span class="gloss">Trockenzeit, Dezember bis April</span> und <b>invierno</b> <span class="gloss">Regenzeit, Mai bis November</span>. Wenn ein Tico von „Winter" spricht, meint er Regen, nicht Kälte. In der Regenzeit fällt der Guss meist nachmittags — vormittags planen.</div>
 <p><b>Wetter</b> — fast alles mit <span class="mono">hacer</span> gebaut:</p>
 <table>
 <tr><td class="mono">hace sol</td><td class="de">es ist sonnig</td></tr>
@@ -504,12 +512,12 @@ const VOC=[
 <tr><td class="mono">está lloviendo</td><td class="de">es regnet gerade</td></tr>
 <tr><td class="mono">llueve</td><td class="de">es regnet</td></tr>
 </table>
-<p class="words"><b>la lluvia</b> <span>Regen</span> · <b>el aguacero</b> <span>Platzregen</span> · <b>la tormenta</b> <span>Gewitter</span> · <b>la nube</b> <span>Wolke</span> · <b>húmedo</b> <span>feucht, schwül</span> · <b>la sombra</b> <span>Schatten</span> · <b>el paraguas</b> <span>Regenschirm</span> · <b>la temperatura</b> <span>Temperatur</span></p>
-<div class="note t"><span class="tag">Tico</span>Costa Rica kennt keine vier Jahreszeiten, sondern zwei: <b>verano</b> <span class="gloss">Trockenzeit, Dezember bis April</span> und <b>invierno</b> <span class="gloss">Regenzeit, Mai bis November</span>. Wenn ein Tico von „Winter" spricht, meint er Regen, nicht Kälte. In der Regenzeit fällt der Guss meist nachmittags — vormittags planen.</div>`},
+<p class="words"><b>la lluvia</b> <span>Regen</span> · <b>el aguacero</b> <span>Platzregen</span> · <b>la tormenta</b> <span>Gewitter</span> · <b>la nube</b> <span>Wolke</span> · <b>húmedo</b> <span>feucht, schwül</span> · <b>la sombra</b> <span>Schatten</span> · <b>el paraguas</b> <span>Regenschirm</span> · <b>la temperatura</b> <span>Temperatur</span></p>`},
 {g:"A1–A2 · Situationen",t:"Restaurant",h:`
 <p class="words"><b>el desayuno</b> <span>Frühstück</span> · <b>el almuerzo</b> <span>Mittagessen</span> · <b>la cena</b> <span>Abendessen</span> · <b>la carta</b> <span>Speisekarte</span> · <b>el plato</b> <span>Gericht, Teller</span> · <b>la bebida</b> <span>Getränk</span> · <b>la propina</b> <span>Trinkgeld</span> · <b>la cuenta</b> <span>Rechnung</span></p>
 <p class="words"><b>el agua</b> <span>Wasser</span> · <b>el café</b> <span>Kaffee</span> · <b>el jugo</b> <span>Saft</span> · <b>la cerveza</b> <span>Bier</span> · <b>el vino</b> <span>Wein</span> · <b>la leche</b> <span>Milch</span> · <b>sin gas / con gas</b> <span>still / mit Kohlensäure</span></p>
 <p class="words"><b>el pollo</b> <span>Huhn</span> · <b>la carne</b> <span>Fleisch</span> · <b>el pescado</b> <span>Fisch</span> · <b>los camarones</b> <span>Garnelen</span> · <b>el arroz</b> <span>Reis</span> · <b>los frijoles</b> <span>Bohnen</span> · <b>la ensalada</b> <span>Salat</span> · <b>las verduras</b> <span>Gemüse</span> · <b>la fruta</b> <span>Obst</span> · <b>el pan</b> <span>Brot</span> · <b>el queso</b> <span>Käse</span> · <b>los huevos</b> <span>Eier</span> · <b>el postre</b> <span>Nachtisch</span></p>
+<div class="note t"><span class="tag">Tico</span><b>casado</b> <span class="gloss">Standard-Mittagsteller mit Reis, Bohnen, Salat, Fleisch, Kochbanane</span> · <b>gallo pinto</b> <span class="gloss">Frühstück aus Reis und Bohnen</span> · <b>soda</b> <span class="gloss">kleines günstiges Lokal, dort esst ihr am besten</span> · <b>refresco natural</b> <span class="gloss">frisch gemixter Saft, con agua oder con leche</span> · <b>olla de carne</b> <span class="gloss">Rindfleischeintopf mit Wurzelgemüse</span></div>
 <p class="words"><b>picante</b> <span>scharf</span> · <b>dulce</b> <span>süß</span> · <b>salado</b> <span>salzig</span> · <b>frío</b> <span>kalt</span> · <b>caliente</b> <span>heiß</span> · <b>rico</b> <span>lecker</span></p>
 <ul class="phr">
 <li><span class="es">Una mesa para dos, por favor.</span> <span class="gloss">Einen Tisch für zwei, bitte.</span></li>
@@ -518,8 +526,7 @@ const VOC=[
 <li><span class="es">¿Tiene algo vegetariano?</span> <span class="gloss">Haben Sie etwas Vegetarisches?</span></li>
 <li><span class="es">Soy alérgico a…</span> <span class="gloss">Ich bin allergisch gegen…</span></li>
 <li><span class="es">La cuenta, por favor.</span> <span class="gloss">Die Rechnung, bitte.</span></li>
-</ul>
-<div class="note t"><span class="tag">Tico</span><b>casado</b> <span class="gloss">Standard-Mittagsteller mit Reis, Bohnen, Salat, Fleisch, Kochbanane</span> · <b>gallo pinto</b> <span class="gloss">Frühstück aus Reis und Bohnen</span> · <b>soda</b> <span class="gloss">kleines günstiges Lokal, dort esst ihr am besten</span> · <b>refresco natural</b> <span class="gloss">frisch gemixter Saft, con agua oder con leche</span> · <b>olla de carne</b> <span class="gloss">Rindfleischeintopf mit Wurzelgemüse</span></div>`},
+</ul>`},
 {g:"A1–A2 · Situationen",t:"Unterkunft",h:`
 <p class="words"><b>la habitación, el cuarto</b> <span>Zimmer</span> · <b>la llave</b> <span>Schlüssel</span> · <b>la cama</b> <span>Bett</span> · <b>la toalla</b> <span>Handtuch</span> · <b>la ducha</b> <span>Dusche</span> · <b>el baño</b> <span>Bad, Toilette</span> · <b>el aire acondicionado</b> <span>Klimaanlage</span> · <b>el ventilador</b> <span>Ventilator</span> · <b>la reserva</b> <span>Buchung</span> · <b>la recepción</b> <span>Rezeption</span> · <b>la piscina</b> <span>Schwimmbad</span> · <b>la caja fuerte</b> <span>Safe</span> · <b>la contraseña</b> <span>Passwort</span> · <b>la sábana</b> <span>Bettlaken</span> · <b>el mosquitero</b> <span>Moskitonetz</span></p>
 <ul class="phr">
@@ -532,12 +539,12 @@ const VOC=[
 <p class="words"><b>el aeropuerto</b> <span>Flughafen</span> · <b>el vuelo</b> <span>Flug</span> · <b>la maleta</b> <span>Koffer</span> · <b>el equipaje</b> <span>Gepäck</span> · <b>el bus</b> <span>Bus</span> · <b>la parada</b> <span>Haltestelle</span> · <b>el tiquete</b> <span>Ticket</span> · <b>el carro</b> <span>Auto</span> · <b>alquilar</b> <span>mieten</span> · <b>la gasolina</b> <span>Benzin</span> · <b>la carretera</b> <span>Landstraße</span> · <b>el camino</b> <span>Weg</span> · <b>el puente</b> <span>Brücke</span> · <b>el barro</b> <span>Schlamm</span> · <b>la tarjeta</b> <span>Karte</span> · <b>el peaje</b> <span>Maut</span> · <b>la bomba</b> <span>Tankstelle, in Costa Rica</span></p>
 <ul class="phr">
 <li><span class="es">¿Dónde está la parada del bus?</span> <span class="gloss">Wo ist die Bushaltestelle?</span></li>
+<li class="nr"><div class="note t"><span class="tag">Tico</span>Adressen laufen ohne Straßennamen über Landmarken: <span class="es">200 metros al sur de la iglesia.</span> <span class="gloss">200 Meter südlich der Kirche.</span> Eine <b>cuadra</b> ist ein Häuserblock und zählt als 100 Meter.</div></li>
 <li><span class="es">¿Este bus va a Monteverde?</span> <span class="gloss">Fährt dieser Bus nach Monteverde?</span></li>
 <li><span class="es">¿Cuánto tiempo toma?</span> <span class="gloss">Wie lange dauert es?</span></li>
 <li><span class="es">¿Se puede pagar con tarjeta?</span> <span class="gloss">Kann man mit Karte zahlen?</span></li>
 <li><span class="es">Estamos perdidos.</span> <span class="gloss">Wir haben uns verlaufen.</span></li>
-</ul>
-<div class="note t"><span class="tag">Tico</span>Adressen laufen ohne Straßennamen über Landmarken: <span class="es">200 metros al sur de la iglesia.</span> <span class="gloss">200 Meter südlich der Kirche.</span> Eine <b>cuadra</b> ist ein Häuserblock und zählt als 100 Meter.</div>`},
+</ul>`},
 {g:"A1–A2 · Situationen",t:"Einkaufen & Geld",h:`
 <p class="words"><b>la tienda</b> <span>Laden</span> · <b>el supermercado</b> <span>Supermarkt</span> · <b>el mercado</b> <span>Markt</span> · <b>la caja</b> <span>Kasse</span> · <b>el efectivo</b> <span>Bargeld</span> · <b>el cambio</b> <span>Wechselgeld</span> · <b>el recibo</b> <span>Kassenbon</span> · <b>la bolsa</b> <span>Tüte</span> · <b>el descuento</b> <span>Rabatt</span> · <b>la oferta</b> <span>Angebot</span> · <b>la talla</b> <span>Kleidergröße</span> · <b>el número</b> <span>Schuhgröße</span> · <b>el banco</b> <span>Bank</span> · <b>el cajero automático</b> <span>Geldautomat</span> · <b>la tarjeta de crédito</b> <span>Kreditkarte</span> · <b>el impuesto</b> <span>Steuer</span></p>
 <p class="words"><b>la camisa</b> <span>Hemd</span> · <b>la camiseta</b> <span>T-Shirt</span> · <b>el pantalón</b> <span>Hose</span> · <b>el vestido</b> <span>Kleid</span> · <b>los zapatos</b> <span>Schuhe</span> · <b>las sandalias</b> <span>Sandalen</span> · <b>el sombrero</b> <span>Hut</span> · <b>el traje de baño</b> <span>Badeanzug, Badehose</span> · <b>la chaqueta</b> <span>Jacke</span></p>
@@ -547,10 +554,11 @@ const VOC=[
 <li><span class="es">¿Tiene otro color?</span> <span class="gloss">Haben Sie eine andere Farbe?</span></li>
 <li><span class="es">¿Me lo puedo probar?</span> <span class="gloss">Kann ich es anprobieren?</span></li>
 <li><span class="es">¿Acepta dólares?</span> <span class="gloss">Nehmen Sie Dollar?</span></li>
+<li class="nr"><div class="note t"><span class="tag">Tico</span>Kleine <b>sodas</b> und <b>pulperías</b> nehmen oft nur Bargeld.</div></li>
 <li><span class="es">¿Tiene cambio?</span> <span class="gloss">Haben Sie Wechselgeld?</span></li>
 <li><span class="es">Es muy caro. ¿Hay algo más barato?</span> <span class="gloss">Das ist sehr teuer. Gibt es etwas Günstigeres?</span></li>
-</ul>
-<div class="note t"><span class="tag">Tico</span>In Costa Rica wird kaum gehandelt — Preise sind meist fest, anders als in Mexiko oder Marokko. Auf Kunsthandwerksmärkten ist ein höflicher Versuch trotzdem in Ordnung. Kleine <b>sodas</b> und <b>pulperías</b> nehmen oft nur Bargeld.</div>`},
+<li class="nr"><div class="note t"><span class="tag">Tico</span>In Costa Rica wird kaum gehandelt. Preise sind meist fest, anders als in Mexiko oder Marokko. Auf Kunsthandwerksmärkten ist ein höflicher Versuch trotzdem in Ordnung.</div></li>
+</ul>`},
 {g:"A1–A2 · Situationen",t:"Natur & Ausflüge",h:`
 <p class="words"><b>la playa</b> <span>Strand</span> · <b>el mar</b> <span>Meer</span> · <b>la ola</b> <span>Welle</span> · <b>la arena</b> <span>Sand</span> · <b>el bosque</b> <span>Wald</span> · <b>la selva</b> <span>Dschungel</span> · <b>el volcán</b> <span>Vulkan</span> · <b>la catarata</b> <span>Wasserfall</span> · <b>el río</b> <span>Fluss</span> · <b>el sendero</b> <span>Wanderweg</span> · <b>la caminata</b> <span>Wanderung</span> · <b>el parque nacional</b> <span>Nationalpark</span> · <b>la entrada</b> <span>Eintritt</span> · <b>el guía</b> <span>Führer</span> · <b>el horario</b> <span>Öffnungszeiten</span> · <b>el protector solar</b> <span>Sonnencreme</span> · <b>el repelente</b> <span>Mückenschutz</span> · <b>la marea</b> <span>Gezeiten</span></p>
 <p class="words"><b>el mono</b> <span>Affe</span> · <b>el perezoso</b> <span>Faultier</span> · <b>el tucán</b> <span>Tukan</span> · <b>la rana</b> <span>Frosch</span> · <b>la tortuga</b> <span>Schildkröte</span> · <b>el cocodrilo</b> <span>Krokodil</span> · <b>la mariposa</b> <span>Schmetterling</span> · <b>el pájaro</b> <span>Vogel</span> · <b>el mosquito</b> <span>Mücke</span> · <b>la serpiente</b> <span>Schlange</span> · <b>el colibrí</b> <span>Kolibri</span></p>
@@ -573,19 +581,20 @@ const VOC=[
 <li><span class="es">Me siento mal.</span> <span class="gloss">Mir geht es schlecht.</span></li>
 <li><span class="es">Me duele la cabeza.</span> <span class="gloss">Mir tut der Kopf weh.</span></li>
 <li><span class="es">Me duelen los pies.</span> <span class="gloss">Mir tun die Füße weh.</span></li>
+<li class="nr"><div class="note"><span class="tag">Falle</span>Körperteile bekommen den <b>bestimmten Artikel</b>, nicht das Possessivpronomen: <i>me duele <b>la</b> cabeza</i>, nicht <i>mi cabeza</i>. Und <i>doler</i> läuft wie <i>gustar</i> — der schmerzende Körperteil ist das Subjekt.</div></li>
 <li><span class="es">Tengo fiebre desde ayer.</span> <span class="gloss">Ich habe seit gestern Fieber.</span></li>
 <li><span class="es">¿Tiene algo para las picaduras?</span> <span class="gloss">Haben Sie etwas gegen Insektenstiche?</span></li>
-</ul>
-<div class="note"><span class="tag">Falle</span>Körperteile bekommen den <b>bestimmten Artikel</b>, nicht das Possessivpronomen: <i>me duele <b>la</b> cabeza</i>, nicht <i>mi cabeza</i>. Und <i>doler</i> läuft wie <i>gustar</i> — der schmerzende Körperteil ist das Subjekt.</div>`},
+</ul>`},
 {g:"A1–A2 · Situationen",t:"Familie & Menschen",h:`
 <p class="words"><b>la familia</b> <span>Familie</span> · <b>el padre</b> <span>Vater</span> · <b>la madre</b> <span>Mutter</span> · <b>los padres</b> <span>Eltern</span> · <b>el hijo / la hija</b> <span>Sohn / Tochter</span> · <b>el hermano / la hermana</b> <span>Bruder / Schwester</span> · <b>el abuelo / la abuela</b> <span>Großvater / Großmutter</span> · <b>el tío / la tía</b> <span>Onkel / Tante</span> · <b>el primo / la prima</b> <span>Cousin / Cousine</span> · <b>el sobrino</b> <span>Neffe</span> · <b>los suegros</b> <span>Schwiegereltern</span></p>
-<p class="words"><b>el amigo / la amiga</b> <span>Freund / Freundin</span> · <b>el novio / la novia</b> <span>Partner / Partnerin, auch Bräutigam / Braut</span> · <b>el niño / la niña</b> <span>Junge / Mädchen</span> · <b>el hombre</b> <span>Mann</span> · <b>la mujer</b> <span>Frau</span> · <b>el señor / la señora</b> <span>Herr / Dame</span> · <b>la gente</b> <span>Leute</span> · <b>el vecino</b> <span>Nachbar</span></p>
+<p class="words"><b>el amigo / la amiga</b> <span>Freund / Freundin</span> · <b>el novio / la novia</b> <span>Partner / Partnerin, auch Bräutigam / Braut</span> · <b>el niño / la niña</b> <span>Junge / Mädchen</span> · <b>el hombre</b> <span>Mann</span> · <b>la mujer</b> <span>Frau</span> · <b>el señor / la señora</b> <span>Herr / Dame</span> · <b>la gente</b> <span>Leute</span></p>
+<div class="note"><span class="tag">Falle</span><i>la gente</i> ist grammatisch <b>Singular</b>: <span class="es">La gente es muy amable.</span> <span class="gloss">Die Leute sind sehr freundlich.</span></div>
+<p class="words"><b>el vecino</b> <span>Nachbar</span></p>
 <ul class="phr">
 <li><span class="es">¿Tiene hijos?</span> <span class="gloss">Haben Sie Kinder?</span></li>
 <li><span class="es">Esta es mi esposa.</span> <span class="gloss">Das ist meine Frau.</span></li>
 <li><span class="es">Viajamos con mi familia.</span> <span class="gloss">Wir reisen mit meiner Familie.</span></li>
-</ul>
-<div class="note"><span class="tag">Falle</span><i>la gente</i> ist grammatisch <b>Singular</b>: <span class="es">La gente es muy amable.</span> <span class="gloss">Die Leute sind sehr freundlich.</span></div>`},
+</ul>`},
 {g:"A1–A2 · Situationen",t:"Hochzeitsreise",h:`
 <p class="words"><b>mi esposo</b> <span>mein Mann</span> · <b>mi esposa</b> <span>meine Frau</span> · <b>la luna de miel</b> <span>Flitterwochen</span> · <b>la boda</b> <span>Hochzeit</span> · <b>recién casados</b> <span>frisch verheiratet</span> · <b>el anillo</b> <span>Ring</span> · <b>la pareja</b> <span>Paar, Partner</span></p>
 <ul class="phr">
@@ -638,8 +647,10 @@ const VOC=[
 <table>
 <tr><td class="mono">pura vida</td><td class="de">hallo, danke, bitte, alles gut — geht immer</td></tr>
 <tr><td class="mono">con mucho gusto</td><td class="de">gern geschehen — nicht <i>de nada</i></td></tr>
+<tr class="nr"><td colspan="2"><div class="note"><span class="tag">Falle</span><b>mae</b> heißt „Alter, Kumpel" und fällt unter Jüngeren in jedem zweiten Satz. Als Gast klingt es aufgesetzt — verstehen ja, selbst benutzen erst, wenn ihr jemanden gut kennt. Dasselbe gilt für den Rest des Slangs: <i>pura vida</i> und <i>con mucho gusto</i> kannst du bedenkenlos sagen, alles andere hörst du erstmal nur.</div></td></tr>
 <tr><td class="mono">¡diay!</td><td class="de">tja, na ja — Füllwort am Satzanfang</td></tr>
 <tr><td class="mono">¿cómo va?</td><td class="de">wie läuft's?</td></tr>
+<tr class="nr"><td colspan="2"><div class="note t"><span class="tag">Tico</span>Ticos duzen mit <b>vos</b>, nicht mit <i>tú</i> — endbetont: <i>vos hablás, comés, vivís</i>, und <i>vos sos</i>. Aktiv brauchst du das nicht, <b>usted</b> ist immer höflich und richtig. Wundere dich nur nicht über <span class="es">¿De dónde sos?</span> <span class="gloss">Woher kommst du?</span></div></td></tr>
 <tr><td class="mono">tuanis</td><td class="de">cool, super</td></tr>
 <tr><td class="mono">¡qué chiva!</td><td class="de">wie geil!</td></tr>
 <tr><td class="mono">buena nota</td><td class="de">netter Kerl, sympathisch</td></tr>
@@ -660,11 +671,12 @@ const VOC=[
 <tr><td class="mono">rojo / tucán</td><td class="de">1000er- / 5000er-Schein</td></tr>
 <tr><td class="mono">birra</td><td class="de">Bier</td></tr>
 <tr><td class="mono">estar de goma</td><td class="de">verkatert sein</td></tr>
-</table>
-<div class="note t"><span class="tag">Tico</span>Ticos duzen mit <b>vos</b>, nicht mit <i>tú</i> — endbetont: <i>vos hablás, comés, vivís</i>, und <i>vos sos</i>. Aktiv brauchst du das nicht, <b>usted</b> ist immer höflich und richtig. Wundere dich nur nicht über <span class="es">¿De dónde sos?</span> <span class="gloss">Woher kommst du?</span></div>
-<div class="note"><span class="tag">Falle</span><b>mae</b> heißt „Alter, Kumpel" und fällt unter Jüngeren in jedem zweiten Satz. Als Gast klingt es aufgesetzt — verstehen ja, selbst benutzen erst, wenn ihr jemanden gut kennt. Dasselbe gilt für den Rest des Slangs: <i>pura vida</i> und <i>con mucho gusto</i> kannst du bedenkenlos sagen, alles andere hörst du erstmal nur.</div>`},
+</table>`},
 {g:"Aufbau A2 · Menschen & Alltag",t:"Gefühle & Stimmung",h:`
-<p class="words"><b>contento</b> <span>zufrieden, froh</span> · <b>emocionado</b> <span>begeistert, aufgeregt</span> · <b>nervioso</b> <span>nervös</span> · <b>preocupado</b> <span>besorgt</span> · <b>enojado</b> <span>wütend</span> · <b>sorprendido</b> <span>überrascht</span> · <b>orgulloso</b> <span>stolz</span> · <b>agradecido</b> <span>dankbar</span> · <b>enamorado</b> <span>verliebt</span> · <b>relajado</b> <span>entspannt</span> · <b>estresado</b> <span>gestresst</span> · <b>asustado</b> <span>erschrocken</span> · <b>decepcionado</b> <span>enttäuscht</span> · <b>avergonzado</b> <span>beschämt</span> · <b>celoso</b> <span>eifersüchtig</span> · <b>aburrido</b> <span>gelangweilt</span></p>
+<div class="note"><span class="tag">Falle</span>Gefühle sind Zustände und stehen mit <b>estar</b>: <span class="es">estoy contento, está enojada</span>. Mit <i>ser</i> kippt die Bedeutung: <i>es aburrido</i> = er ist langweilig.</div>
+<p class="words"><b>contento</b> <span>zufrieden, froh</span> · <b>emocionado</b> <span>begeistert, aufgeregt</span> · <b>nervioso</b> <span>nervös</span> · <b>preocupado</b> <span>besorgt</span> · <b>enojado</b> <span>wütend</span></p>
+<div class="note t"><span class="tag">Tico</span><b>estar bravo</b> heißt in Costa Rica <i>wütend</i>, nicht „brav“.</div>
+<p class="words"><b>sorprendido</b> <span>überrascht</span> · <b>orgulloso</b> <span>stolz</span> · <b>agradecido</b> <span>dankbar</span> · <b>enamorado</b> <span>verliebt</span> · <b>relajado</b> <span>entspannt</span> · <b>estresado</b> <span>gestresst</span> · <b>asustado</b> <span>erschrocken</span> · <b>decepcionado</b> <span>enttäuscht</span> · <b>avergonzado</b> <span>beschämt</span> · <b>celoso</b> <span>eifersüchtig</span> · <b>aburrido</b> <span>gelangweilt</span></p>
 <p><b>Gefühle als Substantiv</b></p>
 <p class="words"><b>la alegría</b> <span>Freude</span> · <b>el miedo</b> <span>Angst</span> · <b>la sorpresa</b> <span>Überraschung</span> · <b>la tristeza</b> <span>Traurigkeit</span> · <b>el amor</b> <span>Liebe</span></p>
 <ul class="phr">
@@ -673,68 +685,77 @@ const VOC=[
 <li><span class="es">Me siento muy relajado aquí.</span> <span class="gloss">Ich fühle mich hier sehr entspannt.</span></li>
 <li><span class="es">No se preocupe.</span> <span class="gloss">Machen Sie sich keine Sorgen.</span></li>
 <li><span class="es">¡Qué dicha!</span> <span class="gloss">Wie schön! Was für ein Glück!</span></li>
-</ul>
-<div class="note"><span class="tag">Falle</span>Gefühle sind Zustände und stehen mit <b>estar</b>: <span class="es">estoy contento, está enojada</span>. Mit <i>ser</i> kippt die Bedeutung: <i>es aburrido</i> = er ist langweilig.</div>
-<div class="note t"><span class="tag">Tico</span><b>¡Qué dicha!</b> ist typisch costa-ricanisch für „wie schön" — und <b>estar bravo</b> heißt in Costa Rica <i>wütend</i>, nicht „brav".</div>`},
+<li class="nr"><div class="note t"><span class="tag">Tico</span><b>¡Qué dicha!</b> ist typisch costa-ricanisch für „wie schön“.</div></li>
+</ul>`},
 {g:"Aufbau A2 · Menschen & Alltag",t:"Menschen beschreiben",h:`
 <p><b>Charakter</b></p>
 <p class="words"><b>amable</b> <span>freundlich</span> · <b>simpático</b> <span>sympathisch</span> · <b>antipático</b> <span>unsympathisch</span> · <b>divertido</b> <span>lustig</span> · <b>serio</b> <span>ernst</span> · <b>tímido</b> <span>schüchtern</span> · <b>abierto</b> <span>offen</span> · <b>generoso</b> <span>großzügig</span> · <b>paciente</b> <span>geduldig</span> · <b>impaciente</b> <span>ungeduldig</span> · <b>trabajador</b> <span>fleißig</span> · <b>perezoso</b> <span>faul</span> · <b>inteligente</b> <span>klug</span></p>
+<div class="note t"><span class="tag">Merke</span><i>perezoso</i> heißt <b>faul</b>, und <i>el perezoso</i>, das Faultier, ist wörtlich „der Faule“.</div>
 <p><b>Aussehen</b></p>
-<p class="words"><b>delgado</b> <span>schlank</span> · <b>fuerte</b> <span>kräftig, stark</span> · <b>el pelo</b> <span>Haar</span> · <b>rubio</b> <span>blond</span> · <b>moreno</b> <span>dunkelhaarig, braun gebrannt</span> · <b>canoso</b> <span>grauhaarig</span> · <b>calvo</b> <span>glatzköpfig</span> · <b>la barba</b> <span>Bart</span> · <b>los anteojos</b> <span>Brille</span> · <b>guapo</b> <span>gut aussehend</span> · <b>parecerse a</b> <span>ähnlich sehen</span></p>
+<p class="words"><b>delgado</b> <span>schlank</span> · <b>fuerte</b> <span>kräftig, stark</span> · <b>el pelo</b> <span>Haar</span> · <b>rubio</b> <span>blond</span> · <b>moreno</b> <span>dunkelhaarig, braun gebrannt</span> · <b>canoso</b> <span>grauhaarig</span> · <b>calvo</b> <span>glatzköpfig</span> · <b>la barba</b> <span>Bart</span> · <b>los anteojos</b> <span>Brille</span></p>
+<div class="note"><span class="tag">Falle</span>Brille ist in Lateinamerika <b>los anteojos</b>, <i>las gafas</i> klingt nach Spanien.</div>
+<p class="words"><b>guapo</b> <span>gut aussehend</span> · <b>parecerse a</b> <span>ähnlich sehen</span></p>
 <ul class="phr">
 <li><span class="es">Mi esposa es muy simpática.</span> <span class="gloss">Meine Frau ist sehr sympathisch.</span></li>
 <li><span class="es">Es alto y tiene barba.</span> <span class="gloss">Er ist groß und hat einen Bart.</span></li>
 <li><span class="es">Los ticos son muy amables.</span> <span class="gloss">Die Costa-Ricaner sind sehr freundlich.</span></li>
 <li><span class="es">Se parece a su madre.</span> <span class="gloss">Er sieht seiner Mutter ähnlich.</span></li>
-</ul>
-<div class="note"><span class="tag">Falle</span><i>perezoso</i> heißt <b>faul</b> — und <i>el perezoso</i>, das Faultier, ist wörtlich „der Faule". Brille ist in Lateinamerika <b>los anteojos</b>, <i>las gafas</i> klingt nach Spanien.</div>`},
+</ul>`},
 {g:"Aufbau A2 · Menschen & Alltag",t:"Beruf & Arbeitsalltag",h:`
 <p class="words"><b>el trabajo</b> <span>Arbeit</span> · <b>trabajar</b> <span>arbeiten</span> · <b>la empresa</b> <span>Firma</span> · <b>la oficina</b> <span>Büro</span> · <b>el jefe / la jefa</b> <span>Chef / Chefin</span> · <b>el compañero de trabajo</b> <span>Kollege</span> · <b>el cliente</b> <span>Kunde</span> · <b>la reunión</b> <span>Besprechung</span> · <b>el turno</b> <span>Schicht</span> · <b>las vacaciones</b> <span>Urlaub</span> · <b>jubilado</b> <span>in Rente</span> · <b>la universidad</b> <span>Universität</span> · <b>estudiar</b> <span>studieren, lernen</span></p>
 <p><b>Berufe</b></p>
-<p class="words"><b>el anestesiólogo</b> <span>Anästhesist</span> · <b>el enfermero / la enfermera</b> <span>Pfleger / Pflegerin</span> · <b>el abogado</b> <span>Anwalt</span> · <b>el maestro</b> <span>Lehrer, Grundschule</span> · <b>el profesor</b> <span>Lehrer, Dozent</span> · <b>el ingeniero</b> <span>Ingenieur</span> · <b>el arquitecto</b> <span>Architekt</span> · <b>el cocinero</b> <span>Koch</span> · <b>el salonero</b> <span>Kellner</span> · <b>el vendedor</b> <span>Verkäufer</span> · <b>el chofer</b> <span>Fahrer</span> · <b>el agricultor</b> <span>Landwirt</span> · <b>el programador</b> <span>Programmierer</span></p>
+<p class="words"><b>el anestesiólogo</b> <span>Anästhesist</span> · <b>el enfermero / la enfermera</b> <span>Pfleger / Pflegerin</span> · <b>el abogado</b> <span>Anwalt</span> · <b>el maestro</b> <span>Lehrer, Grundschule</span> · <b>el profesor</b> <span>Lehrer, Dozent</span> · <b>el ingeniero</b> <span>Ingenieur</span> · <b>el arquitecto</b> <span>Architekt</span> · <b>el cocinero</b> <span>Koch</span> · <b>el salonero</b> <span>Kellner</span></p>
+<div class="note t"><span class="tag">Tico</span>Der Kellner heißt in Costa Rica <b>salonero</b>. <i>Mesero</i> verstehen alle, <i>camarero</i> klingt nach Spanien.</div>
+<p class="words"><b>el vendedor</b> <span>Verkäufer</span> · <b>el chofer</b> <span>Fahrer</span> · <b>el agricultor</b> <span>Landwirt</span> · <b>el programador</b> <span>Programmierer</span></p>
 <ul class="phr">
 <li><span class="es">¿A qué se dedica?</span> <span class="gloss">Was machen Sie beruflich?</span></li>
 <li><span class="es">Soy anestesiólogo.</span> <span class="gloss">Ich bin Anästhesist.</span></li>
+<li class="nr"><div class="note"><span class="tag">Falle</span>Beim Beruf steht <b>kein Artikel</b>: <span class="es">Soy anestesiólogo</span>, nicht <i>soy un anestesiólogo</i> — außer mit Adjektiv: <i>es un médico excelente</i>.</div></li>
 <li><span class="es">Trabajo en un hospital.</span> <span class="gloss">Ich arbeite in einem Krankenhaus.</span></li>
 <li><span class="es">Estamos de vacaciones.</span> <span class="gloss">Wir sind im Urlaub.</span></li>
 <li><span class="es">Mañana tengo turno de noche.</span> <span class="gloss">Morgen habe ich Nachtschicht.</span></li>
-</ul>
-<div class="note"><span class="tag">Falle</span>Beim Beruf steht <b>kein Artikel</b>: <span class="es">Soy anestesiólogo</span>, nicht <i>soy un anestesiólogo</i> — außer mit Adjektiv: <i>es un médico excelente</i>.</div>
-<div class="note t"><span class="tag">Tico</span>Der Kellner heißt in Costa Rica <b>salonero</b>. <i>Mesero</i> verstehen alle, <i>camarero</i> klingt nach Spanien.</div>`},
+</ul>`},
 {g:"Aufbau A2 · Menschen & Alltag",t:"Freizeit & Sport",h:`
 <p class="words"><b>el tiempo libre</b> <span>Freizeit</span> · <b>el pasatiempo</b> <span>Hobby</span> · <b>leer</b> <span>lesen</span> · <b>cocinar</b> <span>kochen</span> · <b>bailar</b> <span>tanzen</span> · <b>cantar</b> <span>singen</span> · <b>pintar</b> <span>malen</span> · <b>pescar</b> <span>angeln</span> · <b>surfear</b> <span>surfen</span> · <b>bucear</b> <span>tauchen</span> · <b>andar en bicicleta</b> <span>Rad fahren</span> · <b>el ciclismo</b> <span>Radsport</span> · <b>correr</b> <span>laufen, rennen</span> · <b>entrenar</b> <span>trainieren</span> · <b>hacer ejercicio</b> <span>Sport treiben</span> · <b>el gimnasio</b> <span>Fitnessstudio</span></p>
-<p class="words"><b>el fútbol</b> <span>Fußball</span> · <b>el partido</b> <span>Spiel, Match</span> · <b>el equipo</b> <span>Mannschaft</span> · <b>ganar</b> <span>gewinnen</span> · <b>perder</b> <span>verlieren</span> · <b>empatar</b> <span>unentschieden spielen</span> · <b>la música</b> <span>Musik</span> · <b>el concierto</b> <span>Konzert</span> · <b>la película</b> <span>Film</span> · <b>el cine</b> <span>Kino</span> · <b>la fiesta</b> <span>Feier, Party</span> · <b>el baile</b> <span>Tanz</span></p>
+<p class="words"><b>el fútbol</b> <span>Fußball</span></p>
+<div class="note t"><span class="tag">Tico</span>Fußball ist Religion: <b>la Sele</b> ist die Nationalmannschaft, eine <b>mejenga</b> ein spontanes Kickspiel. Wer nach Saprissa oder Liga fragt, hat sofort ein Gesprächsthema.</div>
+<p class="words"><b>el partido</b> <span>Spiel, Match</span> · <b>el equipo</b> <span>Mannschaft</span> · <b>ganar</b> <span>gewinnen</span> · <b>perder</b> <span>verlieren</span> · <b>empatar</b> <span>unentschieden spielen</span> · <b>la música</b> <span>Musik</span> · <b>el concierto</b> <span>Konzert</span> · <b>la película</b> <span>Film</span> · <b>el cine</b> <span>Kino</span> · <b>la fiesta</b> <span>Feier, Party</span> · <b>el baile</b> <span>Tanz</span></p>
 <ul class="phr">
 <li><span class="es">¿Qué le gusta hacer en su tiempo libre?</span> <span class="gloss">Was machen Sie gern in Ihrer Freizeit?</span></li>
 <li><span class="es">Me gusta andar en bicicleta.</span> <span class="gloss">Ich fahre gern Rad.</span></li>
 <li><span class="es">¿Vamos a bailar?</span> <span class="gloss">Gehen wir tanzen?</span></li>
 <li><span class="es">¿Quién ganó el partido?</span> <span class="gloss">Wer hat das Spiel gewonnen?</span></li>
 <li><span class="es">Entreno tres veces por semana.</span> <span class="gloss">Ich trainiere dreimal pro Woche.</span></li>
-</ul>
-<div class="note t"><span class="tag">Tico</span>Fußball ist Religion: <b>la Sele</b> ist die Nationalmannschaft, eine <b>mejenga</b> ein spontanes Kickspiel. Wer nach Saprissa oder Liga fragt, hat sofort ein Gesprächsthema.</div>`},
+</ul>`},
 {g:"Aufbau A2 · Menschen & Alltag",t:"Wohnen & Haushalt",h:`
 <p class="words"><b>la casa</b> <span>Haus</span> · <b>el apartamento</b> <span>Wohnung</span> · <b>la cocina</b> <span>Küche, Herd</span> · <b>la sala</b> <span>Wohnzimmer</span> · <b>el comedor</b> <span>Esszimmer</span> · <b>el jardín</b> <span>Garten</span> · <b>la terraza</b> <span>Terrasse</span> · <b>el balcón</b> <span>Balkon</span> · <b>la puerta</b> <span>Tür</span> · <b>la ventana</b> <span>Fenster</span> · <b>el piso</b> <span>Boden, Stockwerk</span> · <b>la escalera</b> <span>Treppe</span> · <b>la pared</b> <span>Wand</span> · <b>el techo</b> <span>Dach, Decke</span></p>
 <p><b>Einrichtung & Haushalt</b></p>
-<p class="words"><b>la mesa</b> <span>Tisch</span> · <b>la silla</b> <span>Stuhl</span> · <b>el sofá</b> <span>Sofa</span> · <b>el ropero</b> <span>Kleiderschrank</span> · <b>la refri</b> <span>Kühlschrank</span> · <b>la lavadora</b> <span>Waschmaschine</span> · <b>la basura</b> <span>Müll</span> · <b>limpiar</b> <span>putzen</span> · <b>lavar</b> <span>waschen</span> · <b>prender</b> <span>einschalten</span> · <b>apagar</b> <span>ausschalten</span> · <b>la luz</b> <span>Licht, Strom</span></p>
+<p class="words"><b>la mesa</b> <span>Tisch</span> · <b>la silla</b> <span>Stuhl</span> · <b>el sofá</b> <span>Sofa</span> · <b>el ropero</b> <span>Kleiderschrank</span> · <b>la refri</b> <span>Kühlschrank</span> · <b>la lavadora</b> <span>Waschmaschine</span> · <b>la basura</b> <span>Müll</span> · <b>limpiar</b> <span>putzen</span> · <b>lavar</b> <span>waschen</span> · <b>prender</b> <span>einschalten</span></p>
+<div class="note t"><span class="tag">Tico</span>Einschalten heißt in Lateinamerika <b>prender</b> (<i>encender</i> ist förmlicher), Müll wegwerfen <b>botar</b>.</div>
+<p class="words"><b>apagar</b> <span>ausschalten</span> · <b>la luz</b> <span>Licht, Strom</span></p>
 <ul class="phr">
 <li><span class="es">¿Puede prender el aire, por favor?</span> <span class="gloss">Können Sie die Klimaanlage einschalten?</span></li>
 <li><span class="es">Se fue la luz.</span> <span class="gloss">Der Strom ist ausgefallen.</span></li>
+<li class="nr"><div class="note t"><span class="tag">Tico</span>Stromausfälle bei Gewittern sind normal, diesen Satz hörst du also öfter.</div></li>
 <li><span class="es">¿Dónde se bota la basura?</span> <span class="gloss">Wo wirft man den Müll hin?</span></li>
 <li><span class="es">La habitación está en el segundo piso.</span> <span class="gloss">Das Zimmer ist im zweiten Stock.</span></li>
-</ul>
-<div class="note t"><span class="tag">Tico</span>Einschalten heißt in Lateinamerika <b>prender</b> (<i>encender</i> ist förmlicher), Müll wegwerfen <b>botar</b>. Stromausfälle bei Gewittern sind normal: <span class="es">se fue la luz</span>.</div>`},
+</ul>`},
 {g:"Aufbau A2 · Menschen & Alltag",t:"Handy & Technik",h:`
-<p class="words"><b>el celular</b> <span>Handy</span> · <b>el cargador</b> <span>Ladegerät</span> · <b>la batería</b> <span>Akku</span> · <b>cargar</b> <span>laden</span> · <b>el enchufe</b> <span>Steckdose</span> · <b>el adaptador</b> <span>Adapter</span> · <b>la señal</b> <span>Empfang</span> · <b>el chip</b> <span>SIM-Karte</span> · <b>los datos</b> <span>mobile Daten</span> · <b>la recarga</b> <span>Guthaben aufladen</span> · <b>la llamada</b> <span>Anruf</span> · <b>llamar</b> <span>anrufen</span> · <b>el mensaje</b> <span>Nachricht</span> · <b>mandar</b> <span>schicken</span> · <b>el correo</b> <span>E-Mail</span> · <b>la computadora</b> <span>Computer</span> · <b>la aplicación</b> <span>App</span> · <b>descargar</b> <span>herunterladen</span></p>
+<p class="words"><b>el celular</b> <span>Handy</span> · <b>el cargador</b> <span>Ladegerät</span> · <b>la batería</b> <span>Akku</span> · <b>cargar</b> <span>laden</span> · <b>el enchufe</b> <span>Steckdose</span> · <b>el adaptador</b> <span>Adapter</span></p>
+<div class="note t"><span class="tag">Tico</span>Costa Rica nutzt Steckdosen nach US-Norm (Typ A/B, 110 Volt). Für deutsche Stecker braucht ihr einen <b>adaptador</b>.</div>
+<p class="words"><b>la señal</b> <span>Empfang</span> · <b>el chip</b> <span>SIM-Karte</span> · <b>los datos</b> <span>mobile Daten</span> · <b>la recarga</b> <span>Guthaben aufladen</span> · <b>la llamada</b> <span>Anruf</span> · <b>llamar</b> <span>anrufen</span> · <b>el mensaje</b> <span>Nachricht</span> · <b>mandar</b> <span>schicken</span> · <b>el correo</b> <span>E-Mail</span> · <b>la computadora</b> <span>Computer</span> · <b>la aplicación</b> <span>App</span> · <b>descargar</b> <span>herunterladen</span></p>
 <ul class="phr">
 <li><span class="es">Se me acabó la batería.</span> <span class="gloss">Mein Akku ist leer.</span></li>
 <li><span class="es">¿Dónde puedo cargar el celular?</span> <span class="gloss">Wo kann ich das Handy laden?</span></li>
 <li><span class="es">No tengo señal.</span> <span class="gloss">Ich habe keinen Empfang.</span></li>
 <li><span class="es">¿Dónde compro un chip?</span> <span class="gloss">Wo kaufe ich eine SIM-Karte?</span></li>
 <li><span class="es">Le mando un mensaje por WhatsApp.</span> <span class="gloss">Ich schicke Ihnen eine WhatsApp.</span></li>
-</ul>
-<div class="note t"><span class="tag">Tico</span>Costa Rica nutzt Steckdosen nach US-Norm (Typ A/B, 110 Volt) — für deutsche Stecker braucht ihr einen <b>adaptador</b>. Absprachen mit Unterkünften und Guides laufen fast immer über WhatsApp.</div>`},
+<li class="nr"><div class="note t"><span class="tag">Tico</span>Absprachen mit Unterkünften und Guides laufen fast immer über WhatsApp.</div></li>
+</ul>`},
 {g:"Aufbau A2 · Menschen & Alltag",t:"In der Stadt",h:`
-<p class="words"><b>la ciudad</b> <span>Stadt</span> · <b>el pueblo</b> <span>Dorf, Kleinstadt</span> · <b>el barrio</b> <span>Viertel</span> · <b>el centro</b> <span>Zentrum</span> · <b>la calle</b> <span>Straße</span> · <b>la avenida</b> <span>Allee, Hauptstraße</span> · <b>la esquina</b> <span>Ecke</span> · <b>la plaza</b> <span>Platz</span> · <b>el parque</b> <span>Park</span> · <b>la iglesia</b> <span>Kirche</span> · <b>el museo</b> <span>Museum</span> · <b>el edificio</b> <span>Gebäude</span> · <b>la terminal de buses</b> <span>Busbahnhof</span> · <b>el semáforo</b> <span>Ampel</span> · <b>la salida</b> <span>Ausgang</span></p>
+<p class="words"><b>la ciudad</b> <span>Stadt</span> · <b>el pueblo</b> <span>Dorf, Kleinstadt</span> · <b>el barrio</b> <span>Viertel</span> · <b>el centro</b> <span>Zentrum</span> · <b>la calle</b> <span>Straße</span> · <b>la avenida</b> <span>Allee, Hauptstraße</span> · <b>la esquina</b> <span>Ecke</span> · <b>la plaza</b> <span>Platz</span> · <b>el parque</b> <span>Park</span> · <b>la iglesia</b> <span>Kirche</span> · <b>el museo</b> <span>Museum</span> · <b>el edificio</b> <span>Gebäude</span> · <b>la terminal de buses</b> <span>Busbahnhof</span></p>
+<div class="note"><span class="tag">Falle</span><i>la parada</i> ist die Haltestelle, <b>la terminal</b> der Busbahnhof — für Fernbusse nach Monteverde oder zur Küste braucht ihr die <i>terminal</i>.</div>
+<p class="words"><b>el semáforo</b> <span>Ampel</span> · <b>la salida</b> <span>Ausgang</span></p>
 <p class="words"><b>cruzar</b> <span>überqueren</span> · <b>doblar</b> <span>abbiegen</span> · <b>subir</b> <span>hinaufgehen, einsteigen</span> · <b>bajar</b> <span>hinuntergehen, aussteigen</span> · <b>seguir recto</b> <span>geradeaus weitergehen</span></p>
 <ul class="phr">
 <li><span class="es">¿Cómo llego al centro?</span> <span class="gloss">Wie komme ich ins Zentrum?</span></li>
@@ -742,83 +763,94 @@ const VOC=[
 <li><span class="es">Siga recto dos cuadras.</span> <span class="gloss">Gehen Sie zwei Blocks geradeaus.</span></li>
 <li><span class="es">Está a tres cuadras de aquí.</span> <span class="gloss">Es ist drei Blocks von hier.</span></li>
 <li><span class="es">¿Dónde me bajo?</span> <span class="gloss">Wo muss ich aussteigen?</span></li>
-</ul>
-<div class="note"><span class="tag">Falle</span><i>la parada</i> ist die Haltestelle, <b>la terminal</b> der Busbahnhof — für Fernbusse nach Monteverde oder zur Küste braucht ihr die <i>terminal</i>.</div>`},
+</ul>`},
 {g:"Aufbau A2 · Menschen & Alltag",t:"Zeitangaben & Häufigkeit",h:`
-<p class="words"><b>anoche</b> <span>gestern Abend</span> · <b>esta mañana</b> <span>heute Morgen</span> · <b>esta noche</b> <span>heute Abend</span> · <b>todos los días</b> <span>jeden Tag</span> · <b>cada dos días</b> <span>jeden zweiten Tag</span> · <b>a menudo</b> <span>oft</span> · <b>de vez en cuando</b> <span>ab und zu</span> · <b>casi nunca</b> <span>fast nie</span> · <b>enseguida</b> <span>sofort</span> · <b>ahorita</b> <span>gleich, jetzt</span> · <b>al rato</b> <span>nachher</span> · <b>dentro de</b> <span>in, binnen</span> · <b>durante</b> <span>während</span> · <b>a tiempo</b> <span>pünktlich</span> · <b>atrasado</b> <span>verspätet</span> · <b>la próxima vez</b> <span>nächstes Mal</span> · <b>la última vez</b> <span>letztes Mal</span></p>
+<p class="words"><b>anoche</b> <span>gestern Abend</span> · <b>esta mañana</b> <span>heute Morgen</span> · <b>esta noche</b> <span>heute Abend</span> · <b>todos los días</b> <span>jeden Tag</span> · <b>cada dos días</b> <span>jeden zweiten Tag</span> · <b>a menudo</b> <span>oft</span> · <b>de vez en cuando</b> <span>ab und zu</span> · <b>casi nunca</b> <span>fast nie</span> · <b>enseguida</b> <span>sofort</span> · <b>ahorita</b> <span>gleich, jetzt</span></p>
+<div class="note t"><span class="tag">Tico</span><b>ahorita</b> kann „jetzt sofort" oder „irgendwann gleich" bedeuten — und die <i>hora tica</i> ist entspannt. Bei Touren und Bussen gilt trotzdem die Uhr.</div>
+<p class="words"><b>al rato</b> <span>nachher</span> · <b>dentro de</b> <span>in, binnen</span> · <b>durante</b> <span>während</span> · <b>a tiempo</b> <span>pünktlich</span> · <b>atrasado</b> <span>verspätet</span> · <b>la próxima vez</b> <span>nächstes Mal</span> · <b>la última vez</b> <span>letztes Mal</span></p>
 <ul class="phr">
 <li><span class="es">Llegamos hace tres días.</span> <span class="gloss">Wir sind vor drei Tagen angekommen.</span></li>
+<li class="nr"><div class="note"><span class="tag">Falle</span>„vor drei Tagen“ ist <b>hace</b> + Zeitraum: <i>hace tres días</i>.</div></li>
 <li><span class="es">Salimos dentro de una hora.</span> <span class="gloss">Wir fahren in einer Stunde los.</span></li>
+<li class="nr"><div class="note"><span class="tag">Falle</span>„in einer Stunde“ ist <b>dentro de</b>. <i>En una hora</i> heißt eher „innerhalb einer Stunde“.</div></li>
 <li><span class="es">El bus viene atrasado.</span> <span class="gloss">Der Bus hat Verspätung.</span></li>
 <li><span class="es">La próxima vez vamos al Caribe.</span> <span class="gloss">Nächstes Mal fahren wir in die Karibik.</span></li>
-</ul>
-<div class="note"><span class="tag">Falle</span>„vor drei Tagen" ist <b>hace</b> + Zeitraum: <i>hace tres días</i>. „in einer Stunde" ist <b>dentro de</b> — <i>en una hora</i> heißt eher „innerhalb einer Stunde".</div>
-<div class="note t"><span class="tag">Tico</span><b>ahorita</b> kann „jetzt sofort" oder „irgendwann gleich" bedeuten — und die <i>hora tica</i> ist entspannt. Bei Touren und Bussen gilt trotzdem die Uhr.</div>`},
+</ul>`},
 {g:"Aufbau A2 · Menschen & Alltag",t:"Küche & Speisen",h:`
 <p><b>Zubereitung</b></p>
 <p class="words"><b>a la plancha</b> <span>gegrillt, von der Platte</span> · <b>frito</b> <span>frittiert</span> · <b>asado</b> <span>gebraten, gegrillt</span> · <b>al horno</b> <span>aus dem Ofen</span> · <b>crudo</b> <span>roh</span> · <b>bien cocido</b> <span>durchgegart</span> · <b>la sal</b> <span>Salz</span> · <b>la pimienta</b> <span>Pfeffer</span> · <b>el azúcar</b> <span>Zucker</span> · <b>el aceite</b> <span>Öl</span> · <b>el ajo</b> <span>Knoblauch</span> · <b>la cebolla</b> <span>Zwiebel</span> · <b>el tomate</b> <span>Tomate</span> · <b>el hielo</b> <span>Eis, Eiswürfel</span></p>
 <p><b>Obst & Typisches</b></p>
-<p class="words"><b>el aguacate</b> <span>Avocado</span> · <b>el plátano</b> <span>Kochbanane</span> · <b>el banano</b> <span>Banane</span> · <b>la piña</b> <span>Ananas</span> · <b>el mango</b> <span>Mango</span> · <b>la papaya</b> <span>Papaya</span> · <b>la sandía</b> <span>Wassermelone</span> · <b>el coco</b> <span>Kokosnuss</span> · <b>la guanábana</b> <span>Stachelannone</span> · <b>el cas</b> <span>Cas-Guave</span> · <b>el maíz</b> <span>Mais</span> · <b>la tortilla</b> <span>Maisfladen</span> · <b>los patacones</b> <span>frittierte Kochbananen</span> · <b>los maduros</b> <span>süße gebratene Kochbananen</span> · <b>el chifrijo</b> <span>Reis-Bohnen-Schweinefleisch-Schale</span></p>
+<p class="words"><b>el aguacate</b> <span>Avocado</span> · <b>el plátano</b> <span>Kochbanane</span> · <b>el banano</b> <span>Banane</span></p>
+<div class="note"><span class="tag">Falle</span><b>plátano</b> ist die Kochbanane, die Obstbanane heißt <b>banano</b>.</div>
+<p class="words"><b>la piña</b> <span>Ananas</span> · <b>el mango</b> <span>Mango</span> · <b>la papaya</b> <span>Papaya</span> · <b>la sandía</b> <span>Wassermelone</span> · <b>el coco</b> <span>Kokosnuss</span> · <b>la guanábana</b> <span>Stachelannone</span> · <b>el cas</b> <span>Cas-Guave</span> · <b>el maíz</b> <span>Mais</span> · <b>la tortilla</b> <span>Maisfladen</span> · <b>los patacones</b> <span>frittierte Kochbananen</span> · <b>los maduros</b> <span>süße gebratene Kochbananen</span> · <b>el chifrijo</b> <span>Reis-Bohnen-Schweinefleisch-Schale</span></p>
 <p><b>Auf dem Tisch</b></p>
 <p class="words"><b>el vaso</b> <span>Glas</span> · <b>la taza</b> <span>Tasse</span> · <b>el tenedor</b> <span>Gabel</span> · <b>el cuchillo</b> <span>Messer</span> · <b>la cuchara</b> <span>Löffel</span> · <b>la servilleta</b> <span>Serviette</span> · <b>la botella</b> <span>Flasche</span></p>
+<div class="note t"><span class="tag">Tico</span>Auf jedem Tisch steht <b>Salsa Lizano</b>.</div>
 <ul class="phr">
 <li><span class="es">¿Me regala un café, por favor?</span> <span class="gloss">Einen Kaffee, bitte.</span></li>
+<li class="nr"><div class="note t"><span class="tag">Tico</span><b>¿Me regala…?</b> heißt wörtlich „schenken Sie mir…“, ist aber die höflichste Art zu bestellen. Bezahlt wird trotzdem.</div></li>
 <li><span class="es">¿Me trae un vaso de agua sin hielo?</span> <span class="gloss">Bringen Sie mir ein Glas Wasser ohne Eis?</span></li>
 <li><span class="es">Sin cebolla, por favor.</span> <span class="gloss">Ohne Zwiebeln, bitte.</span></li>
 <li><span class="es">¿Qué lleva este plato?</span> <span class="gloss">Was ist in diesem Gericht?</span></li>
 <li><span class="es">Está demasiado salado.</span> <span class="gloss">Es ist zu salzig.</span></li>
-</ul>
-<div class="note t"><span class="tag">Tico</span><b>¿Me regala…?</b> heißt wörtlich „schenken Sie mir…", ist aber die höflichste Art zu bestellen — bezahlt wird trotzdem. <b>plátano</b> ist die Kochbanane, die Obstbanane heißt <b>banano</b>. Auf jedem Tisch steht <b>Salsa Lizano</b>.</div>`},
+</ul>`},
 {g:"Aufbau B1 · Reise & Gespräch",t:"Mit dem Mietwagen",h:`
-<p class="words"><b>manejar</b> <span>Auto fahren</span> · <b>la licencia de conducir</b> <span>Führerschein</span> · <b>el volante</b> <span>Lenkrad</span> · <b>la llanta</b> <span>Reifen</span> · <b>el freno</b> <span>Bremse</span> · <b>el motor</b> <span>Motor</span> · <b>el diésel</b> <span>Diesel</span> · <b>la gasolinera</b> <span>Tankstelle</span> · <b>el parqueo</b> <span>Parkplatz</span> · <b>parquear</b> <span>parken</span> · <b>la presa</b> <span>Stau</span> · <b>el hueco</b> <span>Schlagloch</span> · <b>la curva</b> <span>Kurve</span> · <b>la multa</b> <span>Strafzettel</span> · <b>el taller</b> <span>Werkstatt</span> · <b>el mecánico</b> <span>Mechaniker</span> · <b>la grúa</b> <span>Abschleppwagen</span> · <b>el choque</b> <span>Unfall, Zusammenstoß</span> · <b>la doble tracción</b> <span>Allradantrieb</span> · <b>adelantar</b> <span>überholen</span></p>
+<p class="words"><b>manejar</b> <span>Auto fahren</span> · <b>la licencia de conducir</b> <span>Führerschein</span> · <b>el volante</b> <span>Lenkrad</span> · <b>la llanta</b> <span>Reifen</span> · <b>el freno</b> <span>Bremse</span> · <b>el motor</b> <span>Motor</span> · <b>el diésel</b> <span>Diesel</span> · <b>la gasolinera</b> <span>Tankstelle</span> · <b>el parqueo</b> <span>Parkplatz</span> · <b>parquear</b> <span>parken</span> · <b>la presa</b> <span>Stau</span></p>
+<div class="note t"><span class="tag">Tico</span>In Costa Rica heißt der Stau <b>presa</b> und der Parkplatz <b>parqueo</b>.</div>
+<p class="words"><b>el hueco</b> <span>Schlagloch</span> · <b>la curva</b> <span>Kurve</span> · <b>la multa</b> <span>Strafzettel</span> · <b>el taller</b> <span>Werkstatt</span> · <b>el mecánico</b> <span>Mechaniker</span> · <b>la grúa</b> <span>Abschleppwagen</span> · <b>el choque</b> <span>Unfall, Zusammenstoß</span> · <b>la doble tracción</b> <span>Allradantrieb</span> · <b>adelantar</b> <span>überholen</span></p>
 <p><b>Schilder</b></p>
-<p class="words"><b>Alto</b> <span>Stopp</span> · <b>Ceda el paso</b> <span>Vorfahrt gewähren</span> · <b>Una vía</b> <span>Einbahnstraße, einspuriger Abschnitt</span> · <b>Despacio</b> <span>Langsam</span> · <b>Prohibido adelantar</b> <span>Überholverbot</span></p>
+<p class="words"><b>Alto</b> <span>Stopp</span> · <b>Ceda el paso</b> <span>Vorfahrt gewähren</span> · <b>Una vía</b> <span>Einbahnstraße, einspuriger Abschnitt</span></p>
+<div class="note t"><span class="tag">Tico</span>Viele Brücken sind <i>de una vía</i>: Wer das <i>Ceda</i>-Schild hat, wartet.</div>
+<p class="words"><b>Despacio</b> <span>Langsam</span> · <b>Prohibido adelantar</b> <span>Überholverbot</span></p>
 <ul class="phr">
 <li><span class="es">Lleno de súper, por favor.</span> <span class="gloss">Volltanken mit Super, bitte.</span></li>
+<li class="nr"><div class="note t"><span class="tag">Tico</span>Tankstellen sind bedient, man sagt nur Sorte und Menge.</div></li>
 <li><span class="es">Tenemos una llanta pinchada.</span> <span class="gloss">Wir haben einen Platten.</span></li>
 <li><span class="es">¿Dónde puedo parquear?</span> <span class="gloss">Wo kann ich parken?</span></li>
 <li><span class="es">¿El camino está en buen estado?</span> <span class="gloss">Ist die Straße in gutem Zustand?</span></li>
+<li class="nr"><div class="note t"><span class="tag">Tico</span>Nachts wegen Schlaglöchern und fehlender Beleuchtung möglichst nicht fahren.</div></li>
 <li><span class="es">¿Se necesita doble tracción?</span> <span class="gloss">Braucht man Allrad?</span></li>
 <li><span class="es">Hay mucha presa.</span> <span class="gloss">Es ist viel Stau.</span></li>
-</ul>
-<div class="note t"><span class="tag">Tico</span>In Costa Rica heißt der Stau <b>presa</b> und der Parkplatz <b>parqueo</b>. Tankstellen sind bedient — man sagt nur Sorte und Menge. Viele Brücken sind <i>de una vía</i>: Wer das <i>Ceda</i>-Schild hat, wartet. Nachts wegen Schlaglöchern und fehlender Beleuchtung möglichst nicht fahren.</div>`},
+</ul>`},
 {g:"Aufbau B1 · Reise & Gespräch",t:"Tiere & Natur Costa Ricas",h:`
 <p><b>Tiere</b></p>
-<p class="words"><b>la ballena</b> <span>Wal</span> · <b>el delfín</b> <span>Delfin</span> · <b>el tiburón</b> <span>Hai</span> · <b>la tortuga baula</b> <span>Lederschildkröte</span> · <b>la iguana</b> <span>Leguan</span> · <b>el pizote</b> <span>Nasenbär</span> · <b>la lapa roja</b> <span>Hellroter Ara</span> · <b>el mono congo</b> <span>Brüllaffe</span> · <b>el mono carablanca</b> <span>Kapuzineraffe</span> · <b>la danta</b> <span>Tapir</span> · <b>el quetzal</b> <span>Quetzal</span> · <b>el murciélago</b> <span>Fledermaus</span> · <b>la araña</b> <span>Spinne</span> · <b>la hormiga</b> <span>Ameise</span></p>
+<p class="words"><b>la ballena</b> <span>Wal</span> · <b>el delfín</b> <span>Delfin</span> · <b>el tiburón</b> <span>Hai</span> · <b>la tortuga baula</b> <span>Lederschildkröte</span> · <b>la iguana</b> <span>Leguan</span> · <b>el pizote</b> <span>Nasenbär</span> · <b>la lapa roja</b> <span>Hellroter Ara</span> · <b>el mono congo</b> <span>Brüllaffe</span></p>
+<div class="note t"><span class="tag">Tico</span>Den Brüllaffen hört ihr, bevor ihr ihn seht: <b>el congo</b>.</div>
+<p class="words"><b>el mono carablanca</b> <span>Kapuzineraffe</span> · <b>la danta</b> <span>Tapir</span> · <b>el quetzal</b> <span>Quetzal</span> · <b>el murciélago</b> <span>Fledermaus</span> · <b>la araña</b> <span>Spinne</span> · <b>la hormiga</b> <span>Ameise</span></p>
 <p><b>Landschaft & Aktivitäten</b></p>
 <p class="words"><b>el bosque nuboso</b> <span>Nebelwald</span> · <b>la neblina</b> <span>Nebel</span> · <b>el manglar</b> <span>Mangrovenwald</span> · <b>el arrecife</b> <span>Riff</span> · <b>la isla</b> <span>Insel</span> · <b>la bahía</b> <span>Bucht</span> · <b>el cráter</b> <span>Krater</span> · <b>las aguas termales</b> <span>heiße Quellen</span> · <b>el mirador</b> <span>Aussichtspunkt</span> · <b>el puente colgante</b> <span>Hängebrücke</span> · <b>el canopy</b> <span>Seilrutsche</span> · <b>la corriente</b> <span>Strömung</span> · <b>el esnórquel</b> <span>Schnorcheln</span> · <b>el kayak</b> <span>Kajak</span> · <b>el tour</b> <span>geführter Ausflug</span></p>
 <ul class="phr">
 <li><span class="es">¿Dónde se pueden ver ballenas?</span> <span class="gloss">Wo kann man Wale sehen?</span></li>
 <li><span class="es">¿Hay corriente fuerte aquí?</span> <span class="gloss">Gibt es hier starke Strömung?</span></li>
+<li class="nr"><div class="note"><span class="tag">Falle</span>An vielen Pazifikstränden gibt es gefährliche Rückströmungen (<b>corriente de resaca</b>) und selten Rettungsschwimmer. Einheimische fragen, bevor ihr ins Wasser geht.</div></li>
 <li><span class="es">Vimos un mono congo.</span> <span class="gloss">Wir haben einen Brüllaffen gesehen.</span></li>
 <li><span class="es">¿A qué hora sale el tour?</span> <span class="gloss">Wann startet die Tour?</span></li>
 <li><span class="es">¿Está incluido el transporte?</span> <span class="gloss">Ist der Transport inbegriffen?</span></li>
-</ul>
-<div class="note t"><span class="tag">Tico</span>Den Brüllaffen hört ihr, bevor ihr ihn seht: <b>el congo</b>. An vielen Pazifikstränden gibt es gefährliche Rückströmungen — <b>corriente de resaca</b> — und selten Rettungsschwimmer. Einheimische fragen, bevor ihr ins Wasser geht.</div>`},
+</ul>`},
 {g:"Aufbau B1 · Reise & Gespräch",t:"Probleme lösen",h:`
 <p class="words"><b>el problema</b> <span>Problem</span> · <b>la queja</b> <span>Beschwerde</span> · <b>quejarse</b> <span>sich beschweren</span> · <b>reclamar</b> <span>reklamieren</span> · <b>el reembolso</b> <span>Rückerstattung</span> · <b>cancelar</b> <span>stornieren, absagen</span> · <b>cambiar</b> <span>wechseln, umtauschen</span> · <b>roto</b> <span>kaputt</span> · <b>no sirve</b> <span>funktioniert nicht</span> · <b>el ruido</b> <span>Lärm</span> · <b>olvidar</b> <span>vergessen</span> · <b>robar</b> <span>stehlen</span> · <b>la billetera</b> <span>Geldbeutel</span> · <b>el pasaporte</b> <span>Reisepass</span> · <b>la denuncia</b> <span>Anzeige</span> · <b>la embajada</b> <span>Botschaft</span> · <b>el error</b> <span>Fehler</span></p>
 <ul class="phr">
 <li><span class="es">La ducha no sirve.</span> <span class="gloss">Die Dusche funktioniert nicht.</span></li>
+<li class="nr"><div class="note t"><span class="tag">Tico</span><b>no sirve</b> ist die Standardformel für „funktioniert nicht". Beschwerden kommen in Costa Rica freundlich und indirekt am besten an — erst <i>disculpe</i>, dann das Problem.</div></li>
 <li><span class="es">Hay mucho ruido en la habitación.</span> <span class="gloss">Im Zimmer ist es sehr laut.</span></li>
 <li><span class="es">Quisiera cambiar de habitación.</span> <span class="gloss">Ich würde gern das Zimmer wechseln.</span></li>
 <li><span class="es">Creo que hay un error en la cuenta.</span> <span class="gloss">Ich glaube, in der Rechnung ist ein Fehler.</span></li>
 <li><span class="es">Perdí mi pasaporte.</span> <span class="gloss">Ich habe meinen Pass verloren.</span></li>
 <li><span class="es">Me robaron la billetera.</span> <span class="gloss">Mir wurde der Geldbeutel gestohlen.</span></li>
+<li class="nr"><div class="note"><span class="tag">Falle</span>„Mir wurde gestohlen" baut man mit <b>unpersönlichem Plural</b>: <span class="es">me robaron…</span> — wörtlich „sie haben mir … gestohlen".</div></li>
 <li><span class="es">¿Me puede devolver el dinero?</span> <span class="gloss">Können Sie mir das Geld zurückgeben?</span></li>
-</ul>
-<div class="note"><span class="tag">Falle</span>„Mir wurde gestohlen" baut man mit <b>unpersönlichem Plural</b>: <span class="es">me robaron…</span> — wörtlich „sie haben mir … gestohlen".</div>
-<div class="note t"><span class="tag">Tico</span><b>no sirve</b> ist die Standardformel für „funktioniert nicht". Beschwerden kommen in Costa Rica freundlich und indirekt am besten an — erst <i>disculpe</i>, dann das Problem.</div>`},
+</ul>`},
 {g:"Aufbau B1 · Reise & Gespräch",t:"Meinung & Gespräch",h:`
 <p class="words"><b>creo que</b> <span>ich glaube, dass</span> · <b>pienso que</b> <span>ich denke, dass</span> · <b>me parece que</b> <span>mir scheint, dass</span> · <b>en mi opinión</b> <span>meiner Meinung nach</span> · <b>depende</b> <span>kommt darauf an</span> · <b>por un lado</b> <span>einerseits</span> · <b>por otro lado</b> <span>andererseits</span> · <b>en cambio</b> <span>hingegen</span> · <b>por lo tanto</b> <span>deshalb</span> · <b>o sea</b> <span>also, das heißt</span> · <b>es decir</b> <span>das heißt</span> · <b>a pesar de</b> <span>trotz</span> · <b>de hecho</b> <span>tatsächlich</span> · <b>la verdad es que</b> <span>ehrlich gesagt</span> · <b>seguramente</b> <span>sicherlich</span> · <b>me da igual</b> <span>ist mir egal</span> · <b>prefiero</b> <span>ich bevorzuge</span></p>
 <ul class="phr">
 <li><span class="es">Creo que sí. / Creo que no.</span> <span class="gloss">Ich glaube schon. / Ich glaube nicht.</span></li>
+<li class="nr"><div class="note"><span class="tag">Falle</span>Verneinte Meinung verlangt den Subjuntivo: <span class="es">creo que es caro</span>, aber <span class="es">no creo que sea caro</span>. Im Zweifel die bejahte Form wählen.</div></li>
 <li><span class="es">Me parece muy bien.</span> <span class="gloss">Das finde ich sehr gut.</span></li>
 <li><span class="es">Depende del clima.</span> <span class="gloss">Das hängt vom Wetter ab.</span></li>
 <li><span class="es">¿Usted qué opina?</span> <span class="gloss">Was meinen Sie?</span></li>
 <li><span class="es">Por un lado es caro, por otro lado vale la pena.</span> <span class="gloss">Einerseits ist es teuer, andererseits lohnt es sich.</span></li>
 <li><span class="es">La verdad es que me encanta este país.</span> <span class="gloss">Ehrlich gesagt liebe ich dieses Land.</span></li>
-</ul>
-<div class="note"><span class="tag">Falle</span>Verneinte Meinung verlangt den Subjuntivo: <span class="es">creo que es caro</span>, aber <span class="es">no creo que sea caro</span>. Im Zweifel die bejahte Form wählen.</div>`}
+</ul>`}
 ];
 
 const VERBS=[

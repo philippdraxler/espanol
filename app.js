@@ -649,7 +649,7 @@ function optAuto(){ if(optDue()) optimize('auto').catch(()=>{}); }
 function wordsFrom(html,withPhr){
   const box=document.createElement('div'); box.innerHTML=html;
   const pairs=[];
-  if(withPhr) box.querySelectorAll('ul.phr li').forEach(li=>{      // Aufbau: Beispielsätze mit abfragen
+  if(withPhr) box.querySelectorAll('ul.phr li:not(.nr)').forEach(li=>{      // Aufbau: Beispielsätze mit abfragen (.nr = Hinweis dazwischen)
     const es=li.querySelector('.es'), de=li.querySelector('.gloss');
     if(es&&de) pairs.push([de.textContent.trim(),es.textContent.trim()]);
   });
@@ -1647,7 +1647,7 @@ async function finishConnect(){
   await syncNow();
 }
 $('syNow').onclick=()=>syncNow();
-const APP_VERSION='2026-12-28 · 48';
+const APP_VERSION='2026-12-28 · 49';
 function relDay(d){ if(d<0) return 'noch nie gelernt'; const n=today()-d; return n===0?'heute gelernt':n===1?'gestern gelernt':'zuletzt vor '+n+' Tagen'; }
 function renderDiag(){
   $('verInfo').textContent='App '+APP_VERSION;
