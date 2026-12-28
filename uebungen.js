@@ -130,6 +130,40 @@ const DIALOGE=[
 ];
 
 const TIPQ=[
+{t:'Mögen, lieben, wollen: welches Verb?',q:[
+['Me ___ el café de Costa Rica.','Ich mag den Kaffee aus Costa Rica.',['gusta','quiero','gustan'],'Für Dinge und Tätigkeiten immer <i>gustar</i>; ein Ding → <b>gusta</b>.'],
+['Me ___ los perezosos.','Ich liebe Faultiere.',['encantan','encanta','amo'],'<i>encantar</i> läuft wie <i>gustar</i>: mehrere Tiere → <b>encantan</b>.'],
+['El guía nos ___ bien.','Wir finden den Guide nett.',['cae','gusta','quiere'],'Menschen nett finden = <i>caer bien</i>.'],
+['«Usted me gusta» heißt …','Zu einem Kellner gesagt',['Ich stehe auf Sie.','Ich finde Sie nett.','Es schmeckt mir.'],'<i>gustar</i> bei Menschen heißt Anziehung. Nett finden: <i>Usted me cae bien.</i>'],
+['___ la playa.','Ich liebe den Strand.',['Me encanta','Me encanta mucho','Me encanto'],'<i>encantar</i> ist schon die Höchststufe und verträgt kein <i>mucho</i>.']]},
+{t:'Zwei Verben, eine Regel',q:[
+['No ___ nadar.','Ich kann nicht schwimmen. (nie gelernt)',['sé','puedo','conozco'],'Gelernte Fähigkeit → <i>saber</i>.'],
+['¿Dónde ___ el banco?','Wo ist die Bank?',['está','hay','es'],'Etwas Bestimmtes wird verortet → <i>estar</i>.'],
+['¿___ un cajero por aquí?','Gibt es hier einen Geldautomaten?',['Hay','Está','Es'],'Ob es etwas gibt → <i>hay</i>, danach <i>un</i>, nie <i>el</i>.'],
+['¡Ya ___!','Ich komme schon! (jemand ruft dich)',['voy','vengo','llego'],'Du gehst vom eigenen Standort weg → <i>ir</i>.'],
+['Yo ___ la guitarra.','Ich spiele Gitarre.',['toco','juego','hago'],'Instrumente → <i>tocar</i>, Spiele und Sport → <i>jugar</i>.'],
+['¿Me puedo ___ la camisa?','Kann ich das Hemd anprobieren?',['probar','sentir','tocar'],'<i>probarse</i> = anprobieren, <i>probar</i> = kosten.']]},
+{t:'Kleine Wörter: immer oder nie',q:[
+['___ cerveza, por favor.','Noch ein Bier, bitte.',['Otra','Una otra','Un otro'],'<i>otro</i> steht nie mit <i>un</i>.'],
+['Este hotel es ___.','Dieses Hotel ist besser.',['mejor','más mejor','más bueno que'],'<i>mejor</i> enthält das „mehr“ schon.'],
+['Cuesta más ___ cien dólares.','Es kostet mehr als hundert Dollar.',['de','que','como'],'Vor Zahlen immer <i>más <b>de</b></i>.'],
+['La gente ___ muy amable.','Die Leute sind sehr freundlich.',['es','son','están'],'<i>la gente</i> ist immer Einzahl.'],
+['No viene ___.','Es kommt niemand.',['nadie','alguien','nada'],'Hinter dem Verb braucht <i>nadie</i> vorn ein <i>no</i>.'],
+['Hoy llueve ___.','Heute regnet es sehr.',['mucho','muy','mucha'],'Nach dem Verb <i>mucho</i>, unverändert.']]},
+{t:'Verbformen: was worauf folgt',q:[
+['Antes de ___, pagamos.','Bevor wir gehen, bezahlen wir.',['salir','salimos','saliendo'],'Nach einer Präposition immer der Infinitiv.'],
+['Si ___, nos quedamos en el hotel.','Wenn es regnet, bleiben wir im Hotel.',['llueve','lloverá','llovería'],'Nach <i>si</i> („falls“) nie Futur oder Konditional.'],
+['Ojalá no ___.','Hoffentlich regnet es nicht.',['llueva','llueve','llover'],'Nach <i>ojalá</i> immer Subjuntivo.'],
+['La tienda está ___.','Der Laden ist geschlossen.',['cerrada','cerrado','cerrando'],'Mit <i>estar</i> richtet sich das Partizip nach dem Substantiv.'],
+['___ aquí es peligroso.','Schwimmen ist hier gefährlich.',['Nadar','Nadando','Nado'],'Als Substantiv dient der Infinitiv.'],
+['Quiero ___.','Ich will es kaufen.',['comprarlo','lo comprar','comprar lo'],'Am Infinitiv hängt das Pronomen hinten dran. <i>Lo quiero comprar</i> geht auch.']]},
+{t:'Zahlen und Zeit ohne Nachdenken',q:[
+['Cuesta ___ colones.','Es kostet tausend Colones.',['mil','un mil','uno mil'],'<i>mil</i> steht nie mit <i>un</i>.'],
+['ciento ___','105',['cinco','y cinco','de cinco'],'<i>y</i> steht nur zwischen Zehner und Einer.'],
+['Cierran ___ lunes.','Montags ist geschlossen.',['los','en','a los'],'<i>los lunes</i> = jeden Montag, ohne Präposition.'],
+['Salimos a las seis ___ la mañana.','Wir fahren um sechs Uhr morgens los.',['de','por','en'],'Mit Uhrzeit immer <i>de la mañana</i>.'],
+['___ treinta años.','Ich bin dreißig.',['Tengo','Soy','Estoy'],'Alter immer mit <i>tener</i>.'],
+['Hay ___ personas.','Es sind zweihundert Leute da.',['doscientas','doscientos','dos cien'],'Hunderter richten sich nach dem Substantiv: <i>la persona</i>.']]},
 {t:'Redewendungen wörtlich genommen',q:[
 ['Tengo ganas ___ ir a la playa.','Ich habe Lust, an den Strand zu gehen.',['de','a','por'],'<i>tener ganas</i> verlangt immer <b>de</b>, wörtlich „Lüste haben <b>von</b>“.'],
 ['No me di cuenta ___ que era tarde.','Ich habe nicht gemerkt, dass es spät war.',['de','a','en'],'<i>darse cuenta <b>de</b> que</i>: Das <i>de</i> bleibt auch vor <i>que</i> stehen.'],
@@ -279,7 +313,8 @@ const REISE=[
 ['¡Buenas!','Hallo! (geht den ganzen Tag)'],['Con mucho gusto.','Gern geschehen.'],['Estamos de luna de miel.','Wir sind auf Hochzeitsreise.'],['¡Que le vaya bien!','Alles Gute!'],['¡Pura vida!','Geht immer.']]}
 ];
 
-const TL={seest:'ser und estar: wenn das Adjektiv kippt',irse:'Mit „se“ ein anderes Verb: ir oder irse?',se:'Das kleine „se“ und seine fünf Jobs',rede:'Redewendungen wörtlich genommen',tico:'Was Ticos wirklich meinen',verben:'Fünf Verben, aus denen Wendungen entstehen',
+const TL={mag:'Mögen, lieben, wollen: welches Verb?',zwei:'Zwei Verben, eine Regel',klein:'Kleine Wörter: immer oder nie',form:'Verbformen: was worauf folgt',zahl:'Zahlen und Zeit ohne Nachdenken',
+seest:'ser und estar: wenn das Adjektiv kippt',irse:'Mit „se“ ein anderes Verb: ir oder irse?',se:'Das kleine „se“ und seine fünf Jobs',rede:'Redewendungen wörtlich genommen',tico:'Was Ticos wirklich meinen',verben:'Fünf Verben, aus denen Wendungen entstehen',
 bitte:'Einmal „bitte“, vier Übersetzungen',zeit:'Zeitdauer: „seit“, „vor“ und „schon“',adj:'Adjektiv davor oder dahinter?',klang:'el agua fría und andere Klangregeln',akz:'Akzente, die das Wort ändern',por:'por oder para: zwei Pfeile',prep:'Verben mit fester Präposition',falsch:'Falsche Freunde für Deutsche',endung:'Wörter erraten: Endungen umbauen',cr:'Lehrbuch-Spanisch und Costa Rica',past:'Indefinido oder Imperfecto: Foto oder Film?',subj:'Subjuntivo in einer Frage'};
 const TIPLINK=[
 [/darse cuenta/,'Wörtlich „sich Rechnung geben <b>von</b>“, deshalb immer mit <i>de</i>.',TL.rede],
@@ -332,5 +367,42 @@ const TIPLINK=[
 [/^(derecho|seguir recto|a la derecha)$/,'<b>derecho</b> geradeaus, <b>derecha</b> rechts: Nur der letzte Buchstabe trennt sie.',''],
 [/^que tenga|^que le /i,'Wunschformel mit <i>que</i> + Subjuntivo.',TL.subj],
 [/^me duelen? /i,'Gebaut wie <i>gustar</i>: Der Kopf „schmerzt mir“. Plural: <i>me duele<b>n</b></i>.',''],
-[/^tengo (treinta|hambre|prisa|sed)|^tenemos calor/i,'<b>tener</b>, wo Deutsch „sein“ sagt: Alter, Hunger, Durst, Eile, Wärme.','']
+[/^tengo (treinta|hambre|prisa|sed)|^tenemos calor/i,'<b>tener</b>, wo Deutsch „sein“ sagt: Alter, Hunger, Durst, Eile, Wärme.',''],
+[/^gustar$/,'Für Dinge und Tätigkeiten <b>immer</b> <i>gustar</i>. Menschen nett finden: <i>caer bien</i>.',TL.mag],
+[/^querer$/,'<i>querer</i> + Verb = wollen, <i>querer a</i> + Mensch = lieb haben. Dinge mögen ist <b>immer</b> <i>gustar</i>.',TL.mag],
+[/^prefiero/,'Danach Substantiv oder Infinitiv: <i>Prefiero el té. Prefiero caminar.</i>',TL.mag],
+[/^poder$/,'<b>poder</b> = können, weil möglich oder erlaubt. Gelerntes Können ist <i>saber</i>: <i>Sé nadar.</i>',TL.zwei],
+[/^(decir|hablar)$/,'<b>decir</b> braucht einen Inhalt (<i>dice que sí</i>), <b>hablar</b> eine Sprache, ein Thema oder eine Person.',TL.zwei],
+[/^(tomar|beber)$/,'<b>tomar</b> passt für Getränke, Bus, Fotos und Tabletten. <i>beber</i> nur fürs Trinken.',TL.zwei],
+[/^tener$/,'<b>tener</b> auch für Alter, Hunger, Durst, Kälte: <i>tengo frío</i>. „Sehr“ ist dabei <i>mucho</i>.',TL.zahl],
+[/^la música$|^el concierto$/,'Musik machen ist <b>immer</b> <i>tocar</i>, nie <i>jugar</i>.',TL.zwei],
+[/^el (fútbol|partido)$/,'Sport und Spiele <b>immer</b> mit <i>jugar</i>, Instrumente mit <i>tocar</i>.',TL.zwei],
+[/^otro$/,'<b>Nie</b> mit <i>un</i>: <i>otra cerveza</i> = noch ein Bier.',TL.klein],
+[/^medio$/,'<b>Nie</b> mit <i>un</i>: <i>media hora, medio kilo</i>.',TL.klein],
+[/^(más|menos)$/,'Vor Zahlen <i>más <b>de</b></i>, beim Vergleichen <i>más … <b>que</b></i>.',TL.klein],
+[/^cada$|^cada dos días$/,'<b>cada</b> verändert sich nie: <i>cada día, cada noche</i>.',TL.klein],
+[/^(todo|todos los días)$/,'<i>todo el día</i> den ganzen Tag, <i>todos los días</i> jeden Tag.',TL.klein],
+[/^(nada|nadie|nunca|casi nunca)$/,'Hinter dem Verb nur mit <i>no</i> davor: <i>No viene nadie.</i> Vor dem Verb ohne: <i>Nadie viene.</i>',TL.klein],
+[/^la gente$/,'<b>Immer</b> Einzahl: <i>La gente <b>es</b> amable.</i>',TL.klein],
+[/^si$/,'Nach <i>si</i> („falls“) <b>nie</b> Futur: <i>Si llueve, nos quedamos.</i>',TL.form],
+[/^(creo|pienso|me parece) que$/,'Bejaht <b>immer</b> Indikativ, verneint Subjuntivo: <i>creo que es</i>, <i>no creo que sea</i>.',TL.subj],
+[/^(abierto \/ cerrado|roto|frito|asado)$/,'Mit <i>estar</i> richtet es sich nach dem Substantiv: <i>la tienda está cerrad<b>a</b></i>.',TL.form],
+[/^mil$/,'<b>Nie</b> mit <i>un</i>: <i>mil colones</i>, <i>dos mil</i>.',TL.zahl],
+[/^cien$/,'<b>cien</b> genau 100, <b>ciento</b> ab 101: <i>ciento veinte</i>.',TL.zahl],
+[/^(doscientos|quinientos)$/,'Richtet sich nach dem Substantiv: <i>doscient<b>as</b> personas</i>.',TL.zahl],
+[/^(uno|veintiuno|treinta y uno)$/,'Vor männlichem Substantiv <b>immer</b> verkürzt: <i>un día, veintiún días</i>.',TL.zahl],
+[/^(cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)$/,'<i>y</i> nur zwischen Zehner und Einer: <i>cuarenta y dos</i>, aber <i>ciento dos</i>.',TL.zahl],
+[/^(lunes|martes|miércoles|jueves|viernes|sábado|domingo|el lunes|los lunes)$/,'<i>el lunes</i> am Montag, <i>los lunes</i> jeden Montag. <b>Nie</b> mit <i>en</i>.',TL.zahl],
+[/^(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)$/,'Monate <b>immer</b> klein und mit <i>en</i>: <i>en enero</i>.',TL.zahl],
+[/^de la (mañana|tarde|noche)$/,'Mit Uhrzeit <b>immer</b> <i>de la</i>: <i>a las seis de la mañana</i>. Ohne Uhrzeit <i>por la</i>.',TL.zahl],
+[/^Es la una|^Son las dos/,'Nur bei eins Einzahl. „Um … Uhr“ ist <b>immer</b> <i>a la(s)</i>.',TL.zahl],
+[/^hace (sol|calor|viento|buen)/,'Wetter <b>immer</b> mit <i>hace</i>. Dir selbst ist heiß: <i>tengo calor</i>.',''],
+[/^(frío|caliente)$/,'Dinge sind <i>frío, caliente</i>. Bei dir selbst <b>immer</b> <i>tengo frío, tengo calor</i>.',TL.falsch],
+[/^(contento|emocionado|nervioso|preocupado|enojado|sorprendido|agradecido|enamorado|relajado|estresado|asustado|decepcionado|avergonzado|cansado|enfermo)$/,'Gefühl oder Befinden: <b>immer</b> mit <i>estar</i>.',TL.seest],
+[/^(amable|simpático|antipático|serio|tímido|generoso|inteligente|trabajador|perezoso|impaciente)$/,'Beschreibt es den Charakter, <b>immer</b> mit <i>ser</i>.',TL.seest],
+[/^el (abogado|maestro|profesor|ingeniero|arquitecto|cocinero|anestesiólogo|agricultor|mecánico)$/,'Beruf <b>immer</b> mit <i>ser</i> und ohne Artikel: <i>Es abogado.</i>',''],
+[/^(la cabeza|el estómago|la espalda|la garganta|la rodilla|el pie|el brazo|la pierna|el diente|la oreja)$/,'Körperteile mit Artikel statt „mein“: <i>Me duele <b>la</b> cabeza.</i>',''],
+[/^necesitar$/,'In Costa Rica hörst du dafür oft <i>ocupar</i>: <i>¿Ocupa algo?</i> = Brauchen Sie etwas?',''],
+[/^(ayudar|llamar)$/,'Die Person ist direktes Objekt, mit <i>a</i>: <i>Llamo <b>a</b> mi esposa.</i>',''],
+[/^(claro|por supuesto)$/,'Als Antwort oft mit <i>que</i>: <i>¡Claro que sí!</i> Damit sagst du auch „doch!“.','']
 ];

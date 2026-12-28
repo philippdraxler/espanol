@@ -12,7 +12,8 @@ const GRAM=[
 <tr><td class="mono">gu+e/i</td><td class="de">g, u stumm — <i>guía</i> = „gia"</td></tr>
 <tr><td class="mono">r / rr</td><td class="de">Zungenspitze — <i>pero</i> ≠ <i>perro</i></td></tr>
 </table>
-<p>Vokale immer kurz und klar, nie gedehnt, nie geschluckt. Betonung: Wörter auf Vokal, <span class="mono">-n</span> oder <span class="mono">-s</span> auf der vorletzten Silbe, sonst auf der letzten. Der Akzent markiert jede Abweichung.</p>`},
+<p>Vokale immer kurz und klar, nie gedehnt, nie geschluckt. Betonung: Wörter auf Vokal, <span class="mono">-n</span> oder <span class="mono">-s</span> auf der vorletzten Silbe, sonst auf der letzten. Der Akzent markiert jede Abweichung.</p>
+<div class="note t"><span class="tag">Merke</span>Fragewort, Ausruf oder Betonung gegen die Regel: Dann steht ein Akzent. Siehst du einen, betone <b>immer</b> genau diese Silbe: <span class="es">teléfono, café, aquí</span>.</div>`},
 
 {g:'Grundlagen',t:'Die Personalpronomen',h:`
 <table>
@@ -82,7 +83,8 @@ const GRAM=[
 <p class="words"><span>e→ie:</span> <b>querer, pensar, empezar, entender, preferir, cerrar, sentir</b><br>
 <span>o→ue:</span> <b>poder, dormir, volver, costar, encontrar, doler, llover</b><br>
 <span>e→i:</span> <b>pedir, servir, repetir, seguir, decir</b></p>
-<p>Der Wechsel gilt nur im <b>Präsens</b> und im Subjuntivo. Im Indefinido und Imperfecto bleibt der Stamm normal — Ausnahme: <span class="mono">-ir</span>-Verben ändern im Indefinido die 3. Person (<i>pidió, durmieron</i>).</p>`},
+<p>Der Wechsel gilt nur im <b>Präsens</b> und im Subjuntivo. Im Indefinido und Imperfecto bleibt der Stamm normal — Ausnahme: <span class="mono">-ir</span>-Verben ändern im Indefinido die 3. Person (<i>pidió, durmieron</i>).</p>
+<div class="note t"><span class="tag">Merke</span>Bei <i>nosotros</i> sieht das Verb <b>immer</b> aus wie der Infinitiv: <i>poder → podemos</i>, <i>querer → queremos</i>, <i>pedir → pedimos</i>.</div>`},
 
 {g:'Verben',t:'Nur die yo-Form ist unregelmäßig',h:`
 <table>
@@ -112,7 +114,8 @@ const GRAM=[
 <tr><td class="de">vosotros</td><td class="mono">sois</td><td class="mono">estáis</td><td class="mono">vais</td></tr>
 <tr><td class="de">ellos, ustedes</td><td class="mono">son</td><td class="mono">están</td><td class="mono">van</td></tr>
 </table>
-<p><span class="es">hay</span> <span class="gloss">= es gibt.</span> Unveränderlich, Singular wie Plural, und <b>ohne Subjekt</b>: <span class="es">Hay un problema. Hay muchos turistas. ¿Hay wifi?</span></p>`},
+<p><span class="es">hay</span> <span class="gloss">= es gibt.</span> Unveränderlich, Singular wie Plural, und <b>ohne Subjekt</b>: <span class="es">Hay un problema. Hay muchos turistas. ¿Hay wifi?</span></p>
+<div class="note"><span class="tag">Falle</span>Nach <i>hay</i> steht nie <i>el</i> oder <i>la</i>. Gibt es etwas? <span class="es">Hay un banco.</span> Wo ist es? <span class="es">El banco está allí.</span></div>`},
 
 {g:'Verben',t:'ser vs. estar',h:`
 <p><b>ser = was etwas ist. estar = wie oder wo es gerade ist.</b></p>
@@ -137,7 +140,8 @@ const GRAM=[
 <li><span class="es">Ella tiene sueño.</span> <span class="gloss">Sie ist müde.</span></li>
 <li><span class="es">Yo tengo miedo / prisa.</span> <span class="gloss">Angst / Eile</span></li>
 <li><span class="es">Usted tiene razón.</span> <span class="gloss">Sie haben recht.</span></li>
-</ul>`},
+</ul>
+<div class="note"><span class="tag">Falle</span>„Sehr“ heißt hier <b>immer</b> <i>mucho</i>, nie <i>muy</i>, weil <i>hambre</i> und <i>calor</i> Substantive sind: <span class="es">Tengo mucha hambre. Tenemos mucho calor.</span></div>`},
 
 {g:'Verben',t:'Fünf Bausteine',h:`
 <p>Damit deckst du drei Zeitformen ab, ohne sie zu lernen.</p>
@@ -148,7 +152,8 @@ const GRAM=[
 <li><span class="es">poder</span> + Inf. <span class="gloss">können — ¿Usted puede repetir?</span></li>
 <li><span class="es">acabar de</span> + Inf. <span class="gloss">gerade eben — Yo acabo de llegar.</span></li>
 </ul>
-<p><b>Gerundium:</b> <span class="mono">-ar → -ando</span>, <span class="mono">-er/-ir → -iendo</span>. Unregelmäßig: <span class="mono">ir → yendo · decir → diciendo · dormir → durmiendo · pedir → pidiendo · oír → oyendo</span></p>`},
+<p><b>Gerundium:</b> <span class="mono">-ar → -ando</span>, <span class="mono">-er/-ir → -iendo</span>. Unregelmäßig: <span class="mono">ir → yendo · decir → diciendo · dormir → durmiendo · pedir → pidiendo · oír → oyendo</span></p>
+<div class="note"><span class="tag">Falle</span>Die <i>-ando</i>-Form <b>nur</b> für das, was genau jetzt läuft. „Ich fliege morgen“ ist <span class="es">Vuelo mañana</span>, nicht <i>estoy volando</i>.</div>`},
 {g:'Verben',t:'Vergangenheit — Indefinido & Imperfecto',h:`
 <p><b>Indefinido</b> — abgeschlossene Einzelhandlung, bringt die Geschichte voran.<br>
 <b>Imperfecto</b> — Zustand, Gewohnheit, Kulisse, „damals war es so".</p>
@@ -173,7 +178,8 @@ const GRAM=[
 <p><b>Starke Indefinido-Stämme</b> — Endungen ohne Akzent: <span class="mono">-e, -iste, -o, -imos, -isteis, -ieron</span></p>
 <p class="words"><b>tener</b> <span>tuve</span> · <b>estar</b> <span>estuve</span> · <b>poder</b> <span>pude</span> · <b>poner</b> <span>puse</span> · <b>saber</b> <span>supe</span> · <b>hacer</b> <span>hice, él hizo</span> · <b>querer</b> <span>quise</span> · <b>venir</b> <span>vine</span> · <b>decir</b> <span>dije, ellos dijeron</span> · <b>traer</b> <span>traje, ellos trajeron</span> · <b>ir/ser</b> <span>fui</span> · <b>dar</b> <span>di</span> · <b>ver</b> <span>vi</span></p>
 <p><b>Imperfecto</b> ist fast völlig regelmäßig — nur drei Ausnahmen: <span class="mono">ser → era · ir → iba · ver → veía</span></p>
-<p><span class="es">Ayer nosotros fuimos a la playa. Hacía calor y el hotel era bonito.</span> <span class="gloss">Gestern gingen wir an den Strand. Es war heiß und das Hotel war schön.</span></p>`},
+<p><span class="es">Ayer nosotros fuimos a la playa. Hacía calor y el hotel era bonito.</span> <span class="gloss">Gestern gingen wir an den Strand. Es war heiß und das Hotel war schön.</span></p>
+<div class="note t"><span class="tag">Merke</span><i>fui</i> gehört zu <i>ser</i> <b>und</b> <i>ir</i>. Folgt ein <i>a</i>, ist es <b>gehen</b>: <span class="es">Fui a la playa.</span> Ohne <i>a</i> ist es meist <b>sein</b>: <span class="es">Fue un buen día.</span></div>`},
 
 {g:'Verben',t:'Futur & Konditional',h:`
 <p>Beide hängen die Endung an den <b>ganzen Infinitiv</b> — für alle drei Verbklassen identisch. Einfachste Zeiten des Spanischen.</p>
@@ -188,7 +194,8 @@ const GRAM=[
 </table>
 <p><b>Zehn unregelmäßige Stämme</b> — die Endungen bleiben gleich:</p>
 <p class="words"><b>tener</b> <span>tendr-</span> · <b>poder</b> <span>podr-</span> · <b>poner</b> <span>pondr-</span> · <b>salir</b> <span>saldr-</span> · <b>venir</b> <span>vendr-</span> · <b>decir</b> <span>dir-</span> · <b>hacer</b> <span>har-</span> · <b>querer</b> <span>querr-</span> · <b>saber</b> <span>sabr-</span> · <b>haber</b> <span>habr-</span></p>
-<p>Im Alltag ersetzt <span class="es">ir a</span> + Infinitiv das Futur fast immer: <span class="es">Vamos a salir a las ocho.</span> Das <b>Konditional</b> brauchst du dagegen aktiv — es ist die höflichste Form einer Bitte: <span class="es">¿Podría ayudarme? Me gustaría un café.</span></p>`},
+<p>Im Alltag ersetzt <span class="es">ir a</span> + Infinitiv das Futur fast immer: <span class="es">Vamos a salir a las ocho.</span> Das <b>Konditional</b> brauchst du dagegen aktiv — es ist die höflichste Form einer Bitte: <span class="es">¿Podría ayudarme? Me gustaría un café.</span></p>
+<div class="note"><span class="tag">Falle</span>Nach <i>si</i> („falls“) steht nie Futur oder Konditional: <span class="es">Si llueve, nos quedamos en el hotel.</span></div>`},
 
 {g:'Verben',t:'Perfekt',h:`
 <p><span class="mono">haber</span> im Präsens + Partizip. Das Partizip verändert sich nie.</p>
@@ -213,7 +220,8 @@ const GRAM=[
 <li><span class="es">¿Podría…?</span> <span class="gloss">Könnten Sie…? — am höflichsten</span></li>
 <li><span class="es">Quisiera… / Me gustaría…</span> <span class="gloss">Ich hätte gern…</span></li>
 <li><span class="es">¿Sería posible…?</span> <span class="gloss">Wäre es möglich…?</span></li>
-</ul>`},
+</ul>
+<div class="note t"><span class="tag">Merke</span>Pronomen hängen am Ja und stehen vor dem Nein: <span class="es">Dígame.</span> Aber: <span class="es">No me diga.</span></div>`},
 
 {g:'Verben',t:'Subjuntivo — das Nötigste',h:`
 <p>Kein Tempus, sondern eine Haltung: erscheint nach Wunsch, Zweifel, Gefühl, Aufforderung und bei Zukunftsbezug nach <i>cuando</i>. Gebildet aus der yo-Form mit umgedrehtem Endvokal — dieselbe Form wie der usted-Imperativ.</p>
@@ -233,7 +241,8 @@ const GRAM=[
 <li><span class="es">Espero que le guste.</span> <span class="gloss">Ich hoffe, es gefällt Ihnen.</span></li>
 <li><span class="es">Cuando lleguemos…</span> <span class="gloss">Wenn wir ankommen…</span></li>
 <li><span class="es">Que tenga un buen día.</span> <span class="gloss">Einen schönen Tag noch.</span></li>
-</ul>`},
+</ul>
+<div class="note t"><span class="tag">Merke</span>Nach <i>ojalá</i> und <i>para que</i> <b>immer</b> Subjuntivo, nach bejahtem <i>creo que</i> <b>immer</b> Indikativ.</div>`},
 
 
 {g:'Substantive & Adjektive',t:'Substantiv, Artikel, Plural',h:`
@@ -263,7 +272,8 @@ const GRAM=[
 <li><span class="mono">bueno → mejor · malo → peor</span></li>
 <li><span class="mono">grande → mayor · pequeño → menor</span> <span class="gloss">bei Alter und Rang; bei Größe meist más grande / más pequeño</span></li>
 </ul>
-<p><b>Adverb</b> aus Adjektiv: weibliche Form + <span class="mono">-mente</span>. <i>rápido → rápidamente, fácil → fácilmente.</i> Im Alltag sagt man oft einfach das Adjektiv: <span class="es">Hable más despacio.</span></p>`},
+<p><b>Adverb</b> aus Adjektiv: weibliche Form + <span class="mono">-mente</span>. <i>rápido → rápidamente, fácil → fácilmente.</i> Im Alltag sagt man oft einfach das Adjektiv: <span class="es">Hable más despacio.</span></p>
+<div class="note"><span class="tag">Falle</span><i>mejor</i> und <i>peor</i> nie mit <i>más</i>. Und vor Zahlen heißt „mehr als“ <i>más <b>de</b></i>: <span class="es">más de cien dólares</span>.</div>`},
 
 {g:'Substantive & Adjektive',t:'Possessiv & Demonstrativ',h:`
 <p><span class="mono">mi · tu · su · nuestro</span> — Plural durch <span class="mono">-s</span>: <span class="es">Yo tengo mis maletas.</span> Nur <i>nuestro</i> (und <i>vuestro</i>) hat eine weibliche Form: <span class="es">Nosotros tenemos nuestra habitación.</span></p>
@@ -341,7 +351,8 @@ const GRAM=[
 <li><span class="es">A ella le gustan los monos.</span> <span class="gloss">Sie mag Affen.</span></li>
 </ul>
 <p class="gloss">Betontes Pronomen mit <b>a</b>: a mí, a ti, a él/ella/usted, a nosotros, a vosotros, a ellos/ustedes. Es steht zusätzlich zu <i>me, te, le, nos, os, les</i> — nie an dessen Stelle.</p>
-<p class="words"><span>Genauso:</span> <b>encantar</b> <span>lieben</span> · <b>interesar</b> <span>interessieren</span> · <b>parecer</b> <span>scheinen</span> · <b>doler</b> <span>wehtun</span> · <b>faltar</b> <span>fehlen</span> · <b>quedar</b> <span>passen, übrig sein</span></p>`},
+<p class="words"><span>Genauso:</span> <b>encantar</b> <span>lieben</span> · <b>interesar</b> <span>interessieren</span> · <b>parecer</b> <span>scheinen</span> · <b>doler</b> <span>wehtun</span> · <b>faltar</b> <span>fehlen</span> · <b>quedar</b> <span>passen, übrig sein</span></p>
+<div class="note t"><span class="tag">Merke</span>Für Dinge und Tätigkeiten <b>immer</b> <i>gustar</i>, nie <i>querer</i>. Jemanden nett finden ist <span class="es">Me cae bien.</span> Jemanden lieb haben ist <span class="es">Lo quiero mucho.</span> oder <span class="es">La quiero mucho.</span></div>`},
 
 {g:'Satzbau',t:'Fragen & Verneinung',h:`
 <table>

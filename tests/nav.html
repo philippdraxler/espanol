@@ -21,7 +21,7 @@ t('Zurück mindestens 48 px hoch', ev("document.querySelector('.secbar .back').o
 ev("nav('voc')"); t('Wortschatz: 6 Bereiche und Reisesätze', ev("vis('.secrow').length===6&&vis('#tripBtn').length===1"));
 ev("nav('gram')"); t('Tabwechsel behält das Kapitel', ev("refTitle.textContent==='Objektpronomen'"));
 ev("bk()"); t('Zurück zum Bereich', ev("refTitle.textContent==='Satzbau'&&vis('#ref > details').length===4")); ev("bk()"); t('Zurück zur Übersicht', ev("vis('.secrow').length===5"));
-ev("document.querySelector('.secrow[data-sec^=Tipps]').click()"); t('Tipps: 20 Kapitel, 3 Zwischentitel', ev("vis('#ref > details').length===TIPPS.length&&vis('.parthead').length===3"));
+ev("document.querySelector('.secrow[data-sec^=Tipps]').click()"); t('Tipps: alle Kapitel, 4 Zwischentitel', ev("vis('#ref > details').length===TIPPS.length&&vis('.parthead').length===4"));
 ev("find('ayudarme')"); t('Suche geht über alle Bereiche und öffnet den Abschnitt', ev("vis('#ref > details[open]').some(d=>d.dataset.t==='Objektpronomen')&&vis('.body details[open]').length>=1&&!vis('.secbar').length"));
 ev("vis('#ref > details > summary')[0].click()"); t('Suche: Treffer lassen sich zuklappen', ev("!vis('#ref > details')[0].open"));
 ev("find('xyzxyz')"); t('Nichts gefunden', ev("vis('.empty').length===1"));

@@ -143,7 +143,7 @@ ref.addEventListener('click',e=>{
    Alle Kapitel stehen immer als <details> in #ref; applyFilter blendet ein, was zur Ebene gehört. Bei der Suche gilt die Ebene nicht. */
 const VIEW={gram:{sec:null,chap:null,y:[0,0]},voc:{sec:null,chap:null,y:[0,0]}};
 const TABNAME={gram:'Grammatik',voc:'Wortschatz'};
-const SECSUB={'Grundlagen':'Aussprache, Personalpronomen','Verben':'Präsens, Vergangenheit, Imperativ','Substantive & Adjektive':'Artikel, Plural, Steigerung','Satzbau':'Objektpronomen, gustar, por/para',[TT]:'Redewendungen, falsche Freunde',
+const SECSUB={'Grundlagen':'Aussprache, Personalpronomen','Verben':'Präsens, Vergangenheit, Imperativ','Substantive & Adjektive':'Artikel, Plural, Steigerung','Satzbau':'Objektpronomen, gustar, por/para',[TT]:'Faustregeln, Redewendungen, falsche Freunde',
   'A1 · Grundwortschatz':'Begrüßung, Ort, Zeit, Farben','A1 · Zahlen, Datum, Uhrzeit':'Auch Jahreszeiten und Wetter','A1–A2 · Situationen':'Restaurant, Unterkunft, Notfall','A2 · Ausdrucksweise':'Redewendungen, Tico-Spanisch',
   'Aufbau A2 · Menschen & Alltag':'Gefühle, Beruf, Wohnen, Küche','Aufbau B1 · Reise & Gespräch':'Mietwagen, Tiere, Probleme lösen'};
 const secName=g=>g.replace(/^.*? · /,''), secLvl=g=>g.includes(' · ')?g.split(' · ')[0]:'';
@@ -1647,7 +1647,7 @@ async function finishConnect(){
   await syncNow();
 }
 $('syNow').onclick=()=>syncNow();
-const APP_VERSION='2026-12-28 · 47';
+const APP_VERSION='2026-12-28 · 48';
 function relDay(d){ if(d<0) return 'noch nie gelernt'; const n=today()-d; return n===0?'heute gelernt':n===1?'gestern gelernt':'zuletzt vor '+n+' Tagen'; }
 function renderDiag(){
   $('verInfo').textContent='App '+APP_VERSION;

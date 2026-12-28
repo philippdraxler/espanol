@@ -6,8 +6,99 @@ const TIPPS=(()=>{
 const tab=(head,rows)=>'<table>'+(head?'<tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map((x,i)=>'<td class="'+(i?'de':'mono')+'">'+x+'</td>').join('')+'</tr>').join('')+'</table>';
 const ph=rows=>'<ul class="phr">'+rows.map(r=>'<li><span class="es">'+r[0]+'</span> <span class="gloss">'+r[1]+'</span></li>').join('')+'</ul>';
 const note=(tag,x)=>'<div class="note'+(tag==='Falle'?'':' t')+'"><span class="tag">'+tag+'</span>'+x+'</div>';
-const R='Tipps & Tricks: Redewendungen', G='Tipps & Tricks: Grammatik', W='Tipps & Tricks: Deutsch → Spanisch';
+const F='Tipps & Tricks: Faustregeln', R='Tipps & Tricks: Redewendungen', G='Tipps & Tricks: Grammatik', W='Tipps & Tricks: Deutsch → Spanisch';
 return [
+
+{g:F,t:'Mögen, lieben, wollen: welches Verb?',h:
+'<p><b>Für Dinge und Tätigkeiten immer <i>gustar</i>.</b> Bei Menschen entscheidet, was du meinst.</p>'+
+tab(['Verb','wofür','Beispiel'],[
+['gustar','Dinge und Tätigkeiten','<i>Me gusta el café. Me gusta nadar.</i>'],
+['encantar','dasselbe, stärker: „liebe ich“','<i>Me encanta la playa.</i>'],
+['caer bien','Menschen, die du nett findest','<i>Ella me cae bien.</i>'],
+['querer a','Menschen, die dir nahestehen','<i>Quiero mucho a mi familia.</i>'],
+['amar a','die große Liebe','<i>Amo a mi esposa.</i>'],
+['querer + Inf.','etwas tun wollen','<i>Quiero nadar.</i>'],
+['me gustaría + Inf.','etwas gern tun würden','<i>Me gustaría nadar.</i>'],
+['preferir','lieber mögen','<i>Prefiero el té.</i>']])+
+note('Falle','<i>Usted me gusta</i> heißt „ich stehe auf Sie“. Nett finden ist <span class="es">Usted me cae bien.</span>')+
+note('Falle','<i>encantar</i> ist schon die Höchststufe, also nie mit <i>mucho</i>. Steigern lässt sich nur <span class="es">Me gusta mucho.</span>')+
+note('Merke','<i>Quiero nadar</i>: ich will jetzt. <i>Me gusta nadar</i>: ich mache es überhaupt gern.')},
+
+{g:F,t:'Zwei Verben, eine Regel',h:
+'<p>Deutsch hat oft ein Wort, Spanisch zwei. Je eine Regel reicht zum Entscheiden.</p>'+
+tab(['Verb','nimmst du für','Beispiel'],[
+['saber + Inf.','können, weil gelernt','<i>Sé nadar.</i>'],
+['poder + Inf.','können, weil möglich oder erlaubt','<i>Hoy no puedo nadar.</i>'],
+['saber','Fakten wissen','<i>Sé dónde está.</i>'],
+['conocer','Menschen und Orte kennen','<i>Conozco San José.</i>'],
+['decir','sagen: ein Inhalt folgt','<i>Dice que sí.</i>'],
+['hablar','sprechen: Sprache, Thema, Person','<i>Hablo un poco de español.</i>'],
+['pedir','um etwas bitten, bestellen','<i>Pedimos la cuenta.</i>'],
+['preguntar','eine Frage stellen','<i>Pregunto el precio.</i>'],
+['jugar','Spiele und Sport','<i>Jugamos fútbol.</i>'],
+['tocar','Instrumente; anfassen','<i>Toco la guitarra.</i>'],
+['hay','ob es etwas gibt','<i>¿Hay un banco por aquí?</i>'],
+['estar','wo etwas Bestimmtes ist','<i>¿Dónde está el banco?</i>'],
+['probar','Essen kosten','<i>¿Puedo probar el queso?</i>'],
+['probarse','Kleidung anprobieren','<i>¿Me puedo probar la camisa?</i>'],
+['sentarse','sich setzen','<i>Me siento aquí.</i>'],
+['sentirse','sich fühlen','<i>Me siento bien.</i>']])+
+note('Falle','„Ich komme!“ heißt <span class="es">¡Ya voy!</span>, nicht <i>vengo</i>. <i>venir</i> geht immer dorthin, wo der Sprecher gerade ist, <i>ir</i> überall sonst hin.')+
+note('Falle','Nach <i>hay</i> steht nie <i>el</i> oder <i>la</i>: <span class="es">Hay un problema</span>, aber <span class="es">El problema está aquí.</span>')+
+note('Merke','<b>tomar</b> passt für Getränke, Bus, Fotos, Tabletten und Sonne: <span class="es">Tomamos un café. Tomamos el bus. Tomé una foto.</span>')},
+
+{g:F,t:'Kleine Wörter: immer oder nie',h:
+'<p>Diese Regeln gelten praktisch ohne Ausnahme.</p>'+
+tab(['Wort','Regel','Beispiel'],[
+['otro','nie mit <i>un</i>','<i>Otra cerveza, por favor.</i>'],
+['medio','nie mit <i>un</i>','<i>Media hora. Medio kilo.</i>'],
+['mejor, peor','nie mit <i>más</i>','<i>Este hotel es mejor.</i>'],
+['muy','vor Adjektiv und Adverb','<i>muy caro, muy bien</i>'],
+['mucho','vor Substantiv, nach dem Verb','<i>mucha gente, llueve mucho</i>'],
+['tan … como','Vergleich mit Adjektiv','<i>tan grande como aquí</i>'],
+['tanto … como','Vergleich mit Substantiv, angeglichen','<i>tantos turistas como aquí</i>'],
+['más de','vor Zahlen','<i>más de cien dólares</i>'],
+['más que','beim Vergleichen','<i>más caro que ayer</i>'],
+['la gente','immer Einzahl','<i>La gente es amable.</i>'],
+['cada','verändert sich nie','<i>cada día, cada noche</i>'],
+['todo el · todos los','ganz · jeder','<i>todo el día</i> den ganzen Tag, <i>todos los días</i> jeden Tag'],
+['conmigo','nie <i>con mí</i>','<i>¿Viene conmigo?</i>']])+
+note('Falle','Steht <i>nada, nadie, nunca</i> <b>hinter</b> dem Verb, muss <i>no</i> davor: <span class="es">No viene nadie.</span> Steht es <b>vor</b> dem Verb, fällt <i>no</i> weg: <span class="es">Nadie viene.</span>')+
+note('Merke','Über jemanden mit Artikel, zu jemandem ohne: <span class="es">El señor Mora no está.</span> Aber: <span class="es">Buenos días, señor Mora.</span>')},
+
+{g:F,t:'Verbformen: was worauf folgt',h:
+'<p>Oft verrät das Wort davor schon die richtige Form.</p>'+
+tab(['Nach …','steht immer','Beispiel'],[
+['antes de, después de, para, sin','Infinitiv','<i>antes de salir, sin pagar</i>'],
+['quiero, puedo, debo','Infinitiv','<i>Quiero pagar.</i>'],
+['tengo que, hay que','Infinitiv','<i>Hay que esperar.</i>'],
+['ojalá','Subjuntivo','<i>Ojalá no llueva.</i>'],
+['para que','Subjuntivo','<i>para que no se pierda</i>'],
+['creo que (bejaht)','Indikativ','<i>Creo que está cerrado.</i>'],
+['haber','Partizip auf <i>-o</i>, unverändert','<i>Hemos comido.</i>'],
+['estar','Partizip angeglichen','<i>La tienda está cerrada.</i>']])+
+'<p><b>Wo steht das Pronomen?</b> Vor dem gebeugten Verb. Angehängt wird es an Infinitiv, Gerundium und bejahten Imperativ.</p>'+
+ph([['Lo quiero comprar.','Ich will es kaufen.'],['Quiero comprarlo.','dasselbe, genauso richtig'],['Dígame.','Sagen Sie mir.'],['No me diga.','Sagen Sie bloß. (verneint: wieder davor)']])+
+note('Falle','Nach <i>si</i> („falls“) steht nie das Futur: <span class="es">Si llueve, nos quedamos en el hotel.</span>')+
+note('Falle','Ein deutsches „das Schwimmen“ ist nie <i>nadando</i>, sondern der Infinitiv: <span class="es">Nadar aquí es peligroso.</span>')},
+
+{g:F,t:'Zahlen und Zeit ohne Nachdenken',h:
+tab(['Spanisch','Regel','Beispiel'],[
+['mil','nie mit <i>un</i> davor','<i>mil colones</i>'],
+['cien','genau 100, auch vor <i>mil</i>','<i>cien dólares, cien mil</i>'],
+['ciento','101 bis 199','<i>ciento veinte</i>'],
+['y','nur zwischen Zehner und Einer','<i>treinta y cinco</i>, aber <i>ciento cinco</i>'],
+['doscientos, -as','Hunderter richten sich nach dem Substantiv','<i>doscientas personas</i>'],
+['uno → un','vor männlichem Substantiv','<i>un día, veintiún días</i>'],
+['a las …','Uhrzeit, zu der etwas passiert','<i>El bus sale a las ocho.</i>'],
+['de la mañana','mit Uhrzeit','<i>a las seis de la mañana</i>'],
+['por la mañana','ohne Uhrzeit','<i>Salimos por la mañana.</i>'],
+['el lunes','am (kommenden) Montag','<i>Llegamos el lunes.</i>'],
+['los lunes','montags, jeden Montag','<i>Cierran los lunes.</i>'],
+['en enero, en 2027','Monate und Jahre mit <i>en</i>','<i>Viajamos en enero.</i>'],
+['vez','„Mal“ beim Zählen','<i>una vez, dos veces</i>']])+
+note('Falle','Alter immer mit <i>tener</i> und <i>años</i>: <span class="es">Tengo treinta años.</span> <i>Soy treinta</i> gibt es nicht.')+
+note('Merke','<i>un millón</i> verhält sich wie ein Substantiv und verlangt <i>de</i>: <span class="es">un millón de colones.</span>')},
 
 {g:R,t:'Redewendungen wörtlich genommen',h:
 '<p>Wer das Bild dahinter kennt, muss die Wendung nicht auswendig lernen. Mittlere Spalte: was wirklich dasteht.</p>'+
