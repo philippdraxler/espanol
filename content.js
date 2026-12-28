@@ -291,14 +291,21 @@ const GRAM=[
 <li><span class="es">Le traigo la cuenta.</span> <span class="gloss">Ich bringe Ihnen die Rechnung. (wem?)</span></li>
 <li><span class="es">Les mandamos fotos.</span> <span class="gloss">Wir schicken ihnen Fotos. (wem?)</span></li>
 </ul>
+<details><summary>„Sie“: warum nicht te?</summary>
 <div class="note"><span class="tag">Falle</span><b>le und lo heißen oft „Sie“.</b> <i>usted</i> ist grammatisch 3. Person, deshalb sagt man zu einem Fremden nie <i>te</i>, sondern <i>lo / la / le</i>. <span class="es">Lo llamo después.</span> <span class="gloss">Ich rufe Sie später an.</span> <span class="es">¿Le gusta?</span> <span class="gloss">Gefällt es Ihnen?</span> Ohne Zusammenhang kann <i>le</i> also „ihm“, „ihr“ oder „Ihnen“ heißen.</div>
+</details>
+<details><summary>Das doppelte Pronomen</summary>
 <p><b>Das Pronomen ist doppelt da.</b> Steht die Person ausgeschrieben im Satz, bleibt <i>le / les</i> trotzdem stehen. Das klingt für Deutsche überflüssig, ist aber der Normalfall:</p>
 <ul class="phr">
 <li><span class="es">Le pregunto al chofer.</span> <span class="gloss">Ich frage den Fahrer.</span></li>
 <li><span class="es">Les llevamos café a los suegros.</span> <span class="gloss">Wir bringen den Schwiegereltern Kaffee mit.</span></li>
 <li><span class="es">A mi esposa le gustan los perezosos.</span> <span class="gloss">Meiner Frau gefallen die Faultiere.</span></li>
 </ul>
+</details>
+<details><summary>Anderer Fall als im Deutschen</summary>
 <div class="note"><span class="tag">Falle</span><b>Manche Verben haben einen anderen Fall als im Deutschen.</b> <i>preguntar</i> fragen → wem: <span class="es">le pregunto</span> (dt. „ich frage ihn“). <i>ayudar</i> helfen → wen: <span class="es">lo ayudo</span> (dt. „ich helfe ihm“). <i>esperar</i> warten auf → wen: <span class="es">lo esperamos abajo</span>. <i>llamar</i> anrufen → wen: <span class="es">la llamo mañana</span>.</div>
+</details>
+<details><summary>Stellung im Satz</summary>
 <p><b>Stellung.</b> Das Pronomen steht vor dem konjugierten Verb. An Infinitiv und Gerundium darf es angehängt werden, an den bejahten Imperativ muss es angehängt werden. Beim verneinten Imperativ steht es wieder davor.</p>
 <ul class="phr">
 <li><span class="es">No lo entiendo.</span> <span class="gloss">vor dem Verb</span></li>
@@ -307,14 +314,21 @@ const GRAM=[
 <li><span class="es">Dígame. · Ayúdeme, por favor.</span> <span class="gloss">bejahter Imperativ: angehängt</span></li>
 <li><span class="es">No me diga. · No lo toque.</span> <span class="gloss">verneint: davor</span></li>
 </ul>
+</details>
+<details><summary>Zwei Pronomen: se lo</summary>
 <p><b>Zwei Pronomen.</b> Wem vor wen: <span class="es">¿Me lo puede traer?</span> <span class="gloss">Können Sie es mir bringen?</span> Treffen <i>le / les</i> auf <i>lo, la, los, las</i>, wird daraus <b>se</b>, nie <i>le lo</i>:</p>
 <ul class="phr">
 <li><span class="es">Le traigo la cuenta → Se la traigo.</span> <span class="gloss">Ich bringe sie Ihnen.</span></li>
 <li><span class="es">Ahorita se lo traigo.</span> <span class="gloss">Ich bringe es Ihnen gleich.</span></li>
 <li><span class="es">Se la cambiamos.</span> <span class="gloss">Wir tauschen es (das Zimmer) für Sie um.</span></li>
 </ul>
+</details>
+<details><summary>lo ohne Bezugswort</summary>
 <p><b>lo ohne Bezugswort</b> heißt „es, das“ für einen ganzen Gedanken: <span class="es">No lo sé.</span> <span class="gloss">Ich weiß es nicht.</span> <span class="es">Lo siento.</span> <span class="gloss">Es tut mir leid.</span> <span class="es">Ya lo sabemos.</span> <span class="gloss">Das wissen wir schon.</span></p>
+</details>
+<details><summary>Die drei Aufgaben von se</summary>
 <div class="note"><span class="tag">Falle</span><b>se hat drei Aufgaben.</b> Reflexiv: <span class="es">se llama</span> er heißt (nennt sich). Unpersönlich: <span class="es">se puede</span> man kann. Ersatz für <i>le / les</i>: <span class="es">se lo doy</span> ich gebe es ihm. Nur die dritte gehört zu diesem Kapitel.</div>
+</details>
 <div class="note t"><span class="tag">Tico</span>In Costa Rica hört man für „Sie“ oft auch <i>le</i> statt <i>lo / la</i>, besonders höflich: <span class="es">¿Le ayudo?</span> statt <span class="es">¿Lo ayudo?</span> Beides ist richtig und wird verstanden. Für dich gilt: <i>lo / la</i> für wen, <i>le</i> für wem, dann liegst du nie falsch.</div>`},
 
 {g:'Satzbau',t:'gustar — rückwärts gebaut',h:`

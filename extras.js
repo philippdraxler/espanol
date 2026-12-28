@@ -47,7 +47,7 @@ function xClose(){ xEl.innerHTML=''; renderPick(); show('pick'); }
 function openTip(title){
   qEl.value=''; document.querySelector('nav [data-tab=gram]').click();
   const d=[...document.querySelectorAll('#ref details.gram')].find(x=>x.dataset.t===title); if(!d) return;
-  d.open=true; scrollTo({top:d.getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight-6});
+  VIEW.gram.y=[0,0]; goTo(d.dataset.sec,title);
 }
 
 /* ---------- 1. Hörmodus ---------- */

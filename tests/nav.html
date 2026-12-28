@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>nav</title><body>
+<iframe id="app" src="../index.html" style="width:390px;height:800px"></iframe>
+<script src="harness.js"></script>
+<script>
+/* Grammatik und Wortschatz: Übersicht → Bereich → Kapitel, Suche, Wortlisten */
+const fr=document.getElementById('app');
+fr.onload=()=>setTimeout(run,300);
+function run(){
+const w=fr.contentWindow, ev=c=>w.eval(c); w.onerror=m=>t('iframe-Fehler: '+m,false);
+ev("window.SAID=[];speak=x=>SAID.push(x);window.vis=s=>[...document.querySelectorAll(s)].filter(e=>e.getClientRects().length);window.nav=k=>document.querySelector('nav [data-tab='+k+']').click();window.find=x=>{qEl.value=x;qEl.dispatchEvent(new Event('input'))};window.bk=()=>document.querySelector('.secbar .back').click()");
+t('Grammatik: 5 Bereiche, keine Kapitel', ev("vis('.secrow').length===5&&!vis('#ref > details').length&&!vis('.secbar').length&&!vis('.empty').length"));
+t('Bereiche decken alle Kapitel ab', ev("[...document.querySelectorAll('.secc')].reduce((a,x)=>a+ +x.textContent.split(' · ').pop(),0)===GRAM.length+TIPPS.length"));
+ev("document.querySelector('.secrow[data-sec=Satzbau]').click()");
+t('Bereich: nur seine Kapitel, zu', ev("vis('#ref > details').length===4&&!vis('#ref > details[open]').length&&!vis('.secrow').length&&refTitle.textContent==='Satzbau'"));
+ev("vis('#ref > details > summary')[0].click()");
+t('Kapitel: allein und offen', ev("vis('#ref > details').length===1&&vis('#ref > details > .body').length===1&&refTitle.textContent==='Objektpronomen'&&!vis('.searchrow').length"));
+t('Langes Kapitel: 7 Abschnitte, zu', ev("vis('.body details').length===7&&!vis('.body details[open]').length"));
+ev("vis('.body details > summary')[2].click()");
+t('Abschnitt klappt auf, Kapitel bleibt', ev("vis('.body details[open]').length===1&&VIEW.gram.chap==='Objektpronomen'"));
+t('Zurück mindestens 48 px hoch', ev("document.querySelector('.secbar .back').offsetHeight>=48"));
+ev("nav('voc')"); t('Wortschatz: 6 Bereiche und Reisesätze', ev("vis('.secrow').length===6&&vis('#tripBtn').length===1"));
+ev("nav('gram')"); t('Tabwechsel behält das Kapitel', ev("refTitle.textContent==='Objektpronomen'"));
+ev("bk()"); t('Zurück zum Bereich', ev("refTitle.textContent==='Satzbau'&&vis('#ref > details').length===4")); ev("bk()"); t('Zurück zur Übersicht', ev("vis('.secrow').length===5"));
+ev("document.querySelector('.secrow[data-sec^=Tipps]').click()"); t('Tipps: 20 Kapitel, 3 Zwischentitel', ev("vis('#ref > details').length===TIPPS.length&&vis('.parthead').length===3"));
+ev("find('ayudarme')"); t('Suche geht über alle Bereiche und öffnet den Abschnitt', ev("vis('#ref > details[open]').some(d=>d.dataset.t==='Objektpronomen')&&vis('.body details[open]').length>=1&&!vis('.secbar').length"));
+ev("vis('#ref > details > summary')[0].click()"); t('Suche: Treffer lassen sich zuklappen', ev("!vis('#ref > details')[0].open"));
+ev("find('xyzxyz')"); t('Nichts gefunden', ev("vis('.empty').length===1"));
+ev("find('')"); t('Suche leeren: wieder im Bereich', ev("vis('#ref > details').length===TIPPS.length&&!vis('#ref details[open]').length"));
+ev("nav('gram')"); t('Tab noch einmal: Übersicht', ev("vis('.secrow').length===5"));
+ev("nav('voc');goTo('A1 · Grundwortschatz','Menge & Grad')"); t('Wortliste: Spalten', ev("vis('.wl li').length===20||vis('.wl li').length===VOC.find(x=>x.t==='Menge & Grad').h.split('</b>').length-1"));
+ev("vis('.wl b')[0].click()"); t('Wort antippen liest vor', ev("SAID.pop()==='muy'"));
+t('Wortlisten: kein Text verloren', ev("(()=>{const z=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/[·:\\s]/g,'')};return VOC.every(v=>z(v.h)===z([...document.querySelectorAll('#ref > details.voc')].find(d=>d.dataset.t===v.t).querySelector('.body').innerHTML))})()"));
+t('Kein Fließtext mehr im Wortschatz', ev("!document.querySelector('.voc p.words')"));
+ev("nav('verb')"); t('Verben unverändert als Liste', ev("vis('#ref > details').length===VERBS.length&&!vis('.secrow').length&&vis('.searchrow').length===1"));
+ev("vis('#ref > details > summary')[0].click()"); t('Verb klappt auf', ev("vis('#ref > details')[0].open"));
+ev("openTip(TIPPS[3].t)"); t('Kapitel von außen öffnen', ev("tab==='gram'&&refTitle.textContent.length>0&&vis('#ref > details.show')[0].dataset.t===TIPPS[3].t"));
+done();
+}
+</script>

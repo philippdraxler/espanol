@@ -16,7 +16,7 @@ Statische PWA für GitHub Pages, kein Build-Schritt, keine Abhängigkeiten.
 | `verbcore.js` | Verbtrainer, reine Logik: Formen aus `VERBS` lesen (`vtCards`), Antwort prüfen (`vtCheck`), Bewertungsstufe (`vtGradeOf`) | bei Änderungen am Trainer |
 | `tipcore.js` | Tippkarten, reine Logik: getipptes Wort prüfen (`tipCheck` → ok · near · wrong), Eignung (`tipEligible`) | bei Änderungen an den Tippkarten |
 | `verbtrainer.js` | Verbtrainer, Planung (`vtPlan`, `vtGrade`) und Übungsbildschirm (Tab „Konjugieren“) | bei Änderungen am Trainer |
-| `tests/` | Testseiten (`verbcore`, `verbstate`, `verbui`, `verbregress`, `tipcore`, `tipstate`, `tipui`, `extras`, `sw`), siehe unten | beim Ändern von Trainer oder Tippkarten laufen lassen |
+| `tests/` | Testseiten (`verbcore`, `verbstate`, `verbui`, `verbregress`, `tipcore`, `tipstate`, `tipui`, `extras`, `nav`, `sw`), siehe unten | beim Ändern von Trainer oder Tippkarten laufen lassen |
 | `sw.js` | Service Worker | bei Änderungen an Dateiliste/Caching |
 | `opt-worker.js` | Worker für den FSRS-Optimierer | selten |
 | `fsrs/` | fsrs-browser 6.6 (WASM, angepasst, siehe `fsrs/LIESMICH.md`) | nie von Hand ändern |
@@ -27,6 +27,7 @@ Statische PWA für GitHub Pages, kein Build-Schritt, keine Abhängigkeiten.
 - Gestaltung „Rueda“: Farben nur als Variablen aus `style.css` (`--pri` Añil, `--saf` Safran-Fläche, `--gold` Safran als Textfarbe, `--alert`, `--ok`; Text auf `--saf` immer `--on-saf`). Schrift Bricolage Grotesque variabel (`fonts/bricolage.woff2`, Lizenz `fonts/OFL.txt`): liegt im Cache-zuerst-Zweig des Service Workers, bei Änderung der Datei `CACHE` hochzählen. Höhen von Kopf und Tableiste misst `app.js` in `--hdr`/`--nav`; keine festen Pixelabstände dafür. Das Rad kommt aus `ruedaSvg(gefüllt,gesamt,{cls,label,classes})`.
 - Der Service Worker darf Fremd-Adressen (api.github.com) nie cachen: sonst friert der Lernpartner-Stand ein. Seite, Skripte und Stile: erst Netz, nach `NET_WAIT` (4 s) die Kopie, falls es eine gibt; gespeichert werden nur gute Antworten (`res.ok`, bei `.js`/`.css` kein HTML). Test: `tests/sw.html`.
 - Lernstand und Planung (`SRS`, FSRS-6, Abgleich, `q.log`, Problemkarten, Tagesplan, Optimierer): vor Änderungen `docs/lernlogik.md` lesen. Immer beachten: neue `SRS`-Felder in den Abgleich (`mergeInto`, `cardNewer`) aufnehmen; nach Regel- oder Parameteränderung `rescheduleFromLog()`; `q.log` nie in Gist oder Wiederherstellungspunkte; `q.*`-Schlüssel haben je Profil das Präfix `P:<id>:`.
+- Grammatik und Wortschatz: Übersicht (`#secs`) → Bereich → Kapitel, Zustand je Tab in `VIEW`, Wechsel nur über `goTo(bereich,kapitel)`. Bereich = `g` aus den Daten (`secOf`), Untertitel in `SECSUB`: bei neuem oder umbenanntem Bereich nachziehen. `p.words` im Wortschatz wird nur in der Anzeige zur Liste (`wordList`). Lange Kapitel: Abschnitte als `<details>` im Kapitel-HTML; Kapitel selbst daher immer mit `#ref > details` ansprechen. Test: `tests/nav.html`.
 - Beispielsätze, Tippkarten, Verbtrainer: vor Änderungen `docs/abfrage-und-trainer.md` lesen. Immer beachten: Beispielsätze und Tippkarten ändern nur Darstellung bzw. Bewertungsvorschlag, Karte, Planung und Protokoll bleiben gleich; `vb:`-Karten stehen nicht in `allCards()`, `q.log`, `day()`.
 
 ## Prüfen ohne iPhone
@@ -37,4 +38,5 @@ Im Projektordner `python -m http.server 8765`, dann je Seite `chrome --headless=
 - `sw` (Service Worker mit Attrappen), `verbregress` (Vokabelabfrage unverändert, Neuladen)
 - Verbtrainer: `verbcore` (reine Logik), `verbstate` (Lernstand, Planung, Abgleich; lädt die App im iframe), `verbui` (Bedienung)
 - `extras` (zusätzliche Übungen, auch Datenprüfung: Kapiteltitel in `TIPQ`/`TIPLINK` müssen in `TIPPS` stehen)
+- `nav` (Grammatik und Wortschatz: Ebenen, Zurück, Suche, Wortlisten)
 - Tippkarten: `tipcore` (Prüflogik), `tipstate` (Auswahl `tipWanted`/`tipAnswer`), `tipui` (Bedienung, auch im Modus „Im Satz“)

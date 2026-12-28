@@ -29,29 +29,45 @@ document.getElementById('theme').onclick=()=>{
 
 /* ===================== Aufbau ===================== */
 const ref=document.getElementById('ref');
-let counter=0;
-function build(list,cls,numbered){
+/* Bereich eines Kapitels: die drei Tipps-Gruppen bilden zusammen einen, im Wortschatz steht die Stufe getrennt vom Namen */
+const TT='Tipps & Tricks';
+const secOf=g=>g.startsWith(TT)?TT:g;
+function build(list,cls){
   let group=null;
   list.forEach(s=>{
     if(s.g!==group){
       group=s.g;
       const h=document.createElement('div');
-      h.className='parthead'; h.textContent=group; h.dataset.head=cls;
+      h.className='parthead'; h.textContent=group.replace(TT+': ',''); h.dataset.head=cls; h.dataset.sec=secOf(group);
       ref.appendChild(h);
     }
     const d=document.createElement('details');
-    d.className=cls; d.dataset.t=s.t;
-    const badge = numbered
-      ? '<span class="num">'+String(++counter).padStart(2,'0')+'</span>'+s.t
-      : '<span class="num inf">'+s.t+'</span><span class="vsub">'+s.sub+'</span>';
-    d.innerHTML='<summary>'+badge+'</summary><div class="body">'+s.h+'</div>';
+    d.className=cls; d.dataset.t=s.t; d.dataset.sec=secOf(group);
+    d.innerHTML='<summary>'+(cls==='verb'?'<span class="num inf">'+s.t+'</span><span class="vsub">'+s.sub+'</span>':s.t)+'</summary><div class="body">'+s.h+'</div>';
+    if(cls==='voc') d.querySelectorAll('p.words').forEach(wordList);
     ref.appendChild(d);
   });
 }
-build(GRAM,'gram',true);
-if(typeof TIPPS!=='undefined') build(TIPPS,'gram',true);      // fehlt nur bei einem noch zwischengespeicherten alten index.html
-build(VOC,'voc',true);
-build(VERBS,'verb',false);
+/* Wörter als Liste: Spanisch links, Deutsch rechts. Nur Anzeige — die Karten liest wordsFrom weiter aus den Daten. */
+function wordList(p){
+  const segs=p.innerHTML.split(' · ').map(h=>{ const t=document.createElement('div'); t.innerHTML=h; return t; });
+  if(!segs.every(t=>t.querySelector('span'))) return;              // unbekannte Form: Fließtext lassen
+  const box=document.createElement('div'); let ul=null, short=true;
+  segs.forEach(t=>{
+    const lead=[...t.querySelectorAll('b')].find(b=>/:\s*$/.test(b.textContent));
+    if(lead){ const h=document.createElement('p'); h.innerHTML='<b>'+lead.textContent.replace(/:\s*$/,'')+'</b>'; box.appendChild(h); lead.remove(); ul=null; }
+    if(!ul){ ul=document.createElement('ul'); ul.className='words wl'; box.appendChild(ul); }
+    const sp=t.querySelector('span'), li=document.createElement('li'), b=document.createElement('b'); sp.remove(); t.querySelectorAll('br').forEach(x=>x.remove());
+    b.textContent=t.textContent.replace(/\s+/g,' ').trim(); if(sp.textContent.length>5) short=false;
+    li.append(b,' ',sp); ul.appendChild(li);
+  });
+  if(short) box.querySelectorAll('ul').forEach(u=>u.classList.add('two'));      // Zahlen: zwei Paare je Zeile
+  p.replaceWith(...box.childNodes);
+}
+build(GRAM,'gram');
+if(typeof TIPPS!=='undefined') build(TIPPS,'gram');      // fehlt nur bei einem noch zwischengespeicherten alten index.html
+build(VOC,'voc');
+build(VERBS,'verb');
 
 /* ===================== Aussprache ===================== */
 const TTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
@@ -122,18 +138,59 @@ ref.addEventListener('click',e=>{
   speak(c.textContent.trim(),el);
 });
 
-/* ===================== Sprungmarken ===================== */
+/* ===================== Bereiche und Kapitel =====================
+   Grammatik und Wortschatz haben drei Ebenen: Übersicht (#secs) → Bereich → Kapitel. VIEW merkt je Tab, wo man ist.
+   Alle Kapitel stehen immer als <details> in #ref; applyFilter blendet ein, was zur Ebene gehört. Bei der Suche gilt die Ebene nicht. */
+const VIEW={gram:{sec:null,chap:null,y:[0,0]},voc:{sec:null,chap:null,y:[0,0]}};
+const TABNAME={gram:'Grammatik',voc:'Wortschatz'};
+const SECSUB={'Grundlagen':'Aussprache, Personalpronomen','Verben':'Präsens, Vergangenheit, Imperativ','Substantive & Adjektive':'Artikel, Plural, Steigerung','Satzbau':'Objektpronomen, gustar, por/para',[TT]:'Redewendungen, falsche Freunde',
+  'A1 · Grundwortschatz':'Begrüßung, Ort, Zeit, Farben','A1 · Zahlen, Datum, Uhrzeit':'Auch Jahreszeiten und Wetter','A1–A2 · Situationen':'Restaurant, Unterkunft, Notfall','A2 · Ausdrucksweise':'Redewendungen, Tico-Spanisch',
+  'Aufbau A2 · Menschen & Alltag':'Gefühle, Beruf, Wohnen, Küche','Aufbau B1 · Reise & Gespräch':'Mietwagen, Tiere, Probleme lösen'};
+const secName=g=>g.replace(/^.*? · /,''), secLvl=g=>g.includes(' · ')?g.split(' · ')[0]:'';
+const secsEl=document.createElement('div'); secsEl.id='secs'; ref.before(secsEl);
+const secBar=document.createElement('div'); secBar.className='secbar'; secBar.hidden=true; secBar.innerHTML='<button type="button" class="back"></button>';
+document.querySelector('header .wrap').appendChild(secBar);
+const refTitle=document.createElement('h2'); refTitle.className='xh reft'; refTitle.tabIndex=-1; refTitle.hidden=true; ref.before(refTitle);
+const searching=()=>!!qEl.value.trim();
+function paintView(){ applyFilter(); renderJump(); }
+function goTo(sec,chap,y){                 // eine Ebene tiefer oder zurück; merkt sich die Scrollstelle der verlassenen Ebene
+  const V=VIEW[tab], from=V.chap?2:V.sec?1:0; if(from<2) V.y[from]=scrollY;
+  V.sec=sec; V.chap=chap; paintView(); scrollTo({top:y||0});
+  if(!refTitle.hidden) refTitle.focus({preventScroll:true});
+}
+secBar.firstChild.onclick=()=>{ if(TTS) speechSynthesis.cancel(); const V=VIEW[tab]; if(V.chap) goTo(V.sec,null,V.y[1]); else goTo(null,null,V.y[0]); };
+ref.addEventListener('click',e=>{          // Kapitelzeile im Bereich öffnet die Kapitelseite statt aufzuklappen
+  const s=e.target.closest('summary'); if(!s || !VIEW[tab] || searching() || s.parentNode.parentNode!==ref) return;
+  e.preventDefault(); goTo(s.parentNode.dataset.sec,s.parentNode.dataset.t);
+});
 const jumpEl=document.getElementById('jump');
 function renderJump(){
-  const TT='Tipps & Tricks', isT=h=>h.textContent.startsWith(TT), all=[...document.querySelectorAll('.parthead')].filter(h=>h.dataset.head===tab);
-  const heads=[...all.filter(isT).slice(0,1),...all.filter(h=>!isT(h))];      // drei Tipps-Abschnitte, ein Knopf, ganz vorn: sonst liegt er außerhalb des Bildschirms
+  const V=VIEW[tab], term=searching(), deep=V&&!term&&V.sec;
+  /* Verben: Sprungknöpfe wie bisher */
+  const heads=[...document.querySelectorAll('.parthead')].filter(h=>h.dataset.head===tab);
   jumpEl.innerHTML='';
-  heads.forEach(h=>{const b=document.createElement('button');b.textContent=isT(h)?TT:h.textContent;
+  if(tab==='verb') heads.forEach(h=>{const b=document.createElement('button');b.textContent=h.textContent;
     b.onclick=()=>{const top=h.getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight-6;scrollTo({top,behavior:'smooth'})};
     jumpEl.appendChild(b)});
-  jumpEl.hidden = tab==='quiz' || !!qEl.value.trim() || heads.length<2;
-  const tripB=document.getElementById('tripBtn'); if(tripB) tripB.hidden = tab!=='voc' || !!qEl.value.trim();
-  document.getElementById('ttshint').hidden = !TTS || tab==='quiz' || tab==='gram' || tab==='vt';
+  jumpEl.hidden = tab!=='verb' || term || heads.length<2;
+  /* Übersicht der Bereiche */
+  secsEl.hidden = !V || term || !!V.sec;
+  if(!secsEl.hidden){
+    secsEl.innerHTML='';
+    [...new Set(heads.map(h=>h.dataset.sec))].forEach(g=>{
+      const n=document.querySelectorAll('#ref > details.'+tab+'[data-sec="'+g+'"]').length, b=document.createElement('button'), l=secLvl(g);
+      b.type='button'; b.className='secrow'; b.dataset.sec=g;
+      b.innerHTML='<span class="secn"><b>'+secName(g)+'</b><small>'+(SECSUB[g]||'')+'</small></span><span class="secc">'+(l?l+' · ':'')+n+'</span>';
+      b.setAttribute('aria-label',secName(g)+(l?', Stufe '+l:'')+', '+n+' Kapitel');
+      b.onclick=()=>goTo(g,null); secsEl.appendChild(b);
+    });
+  }
+  /* Bereich oder Kapitel: großer Zurück-Knopf im Kopf, Titel über dem Inhalt */
+  secBar.hidden=!deep; refTitle.hidden=!deep;
+  if(deep){ secBar.firstChild.textContent=V.chap?secName(V.sec):TABNAME[tab]; refTitle.innerHTML=V.chap?document.querySelector('#ref > details.show > summary').innerHTML:secName(V.sec); }
+  document.querySelector('.searchrow').style.display = tab==='quiz'||tab==='vt'||(deep&&V.chap)?'none':'block';
+  const tripB=document.getElementById('tripBtn'); if(tripB) tripB.hidden = tab!=='voc' || !!deep || term;
+  document.getElementById('ttshint').hidden = !TTS || !(tab==='verb' || (tab==='voc' && (term || (deep&&V.chap))));
 }
 
 /* ===================== Tabs ===================== */
@@ -141,12 +198,12 @@ let tab='gram';
 const quizEl=document.getElementById('quiz');
 document.querySelectorAll('nav button').forEach(b=>{
   b.onclick=()=>{
+    if(b.dataset.tab===tab && VIEW[tab]) VIEW[tab].sec=VIEW[tab].chap=null;      // noch einmal auf den Tab: zurück zur Übersicht
     tab=b.dataset.tab;
     document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
     ref.style.display = tab==='quiz'||tab==='vt'?'none':'block';
     quizEl.style.display = tab==='quiz'?'block':'none';
     const vtEl0=document.getElementById('vtrain'); if(vtEl0) vtEl0.style.display = tab==='vt'?'block':'none';   // fehlt in einem noch zwischengespeicherten alten index.html
-    document.querySelector('.searchrow').style.display = tab==='quiz'||tab==='vt'?'none':'block';
     document.getElementById('q').placeholder = tab==='verb'
       ? 'Verb suchen — z. B. volver oder schlafen'
       : 'Suchen — deutsch oder spanisch';
@@ -166,19 +223,26 @@ let lastTerm='';
 function applyFilter(){
   if(tab==='quiz') return;
   const term=norm(qEl.value.trim());
-  const cleared = lastTerm && !term; lastTerm=term;
+  const cleared = lastTerm && !term, V=VIEW[tab]; lastTerm=term;
   clearBtn.style.display=qEl.value?'block':'none';
   let hits=0;
-  document.querySelectorAll('#ref details').forEach(d=>{
+  document.querySelectorAll('#ref > details').forEach(d=>{
+    d.classList.remove('show');
     const inTab = d.classList.contains(tab);
     if(!inTab){d.style.display='none';return}
+    if(cleared) d.querySelectorAll('details').forEach(x=>x.open=false);
+    if(!term && V){                                     // nur, was zur Ebene gehört
+      const on = V.chap ? d.dataset.t===V.chap : d.dataset.sec===V.sec;
+      d.style.display=on?'':'none'; d.open=on&&!!V.chap; d.classList.toggle('show',d.open); hits++; return;
+    }
     if(!term){d.style.display=''; if(cleared) d.open=false; hits++; return}   // Tabwechsel lässt Geöffnetes offen
     const match=norm(d.textContent).includes(term);
     d.style.display=match?'':'none';
-    if(match){d.open=true;hits++}
+    if(match){d.open=true;hits++; d.querySelectorAll('details').forEach(x=>x.open=norm(x.textContent).includes(term));}
   });
   document.querySelectorAll('.parthead').forEach(h=>{
-    h.style.display=(h.dataset.head===tab && !term)?'':'none';
+    const multi=V && !V.chap && h.dataset.sec===V.sec && h.dataset.sec===TT;      // Zwischentitel nur im Bereich Tipps & Tricks
+    h.style.display=(h.dataset.head===tab && !term && (!V || multi))?'':'none';
   });
   if(!empty){empty=document.createElement('div');empty.className='empty';ref.appendChild(empty)}
   empty.style.display=hits?'none':'block';
@@ -1583,7 +1647,7 @@ async function finishConnect(){
   await syncNow();
 }
 $('syNow').onclick=()=>syncNow();
-const APP_VERSION='2026-12-28 · 46';
+const APP_VERSION='2026-12-28 · 47';
 function relDay(d){ if(d<0) return 'noch nie gelernt'; const n=today()-d; return n===0?'heute gelernt':n===1?'gestern gelernt':'zuletzt vor '+n+' Tagen'; }
 function renderDiag(){
   $('verInfo').textContent='App '+APP_VERSION;
