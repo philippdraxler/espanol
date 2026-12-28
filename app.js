@@ -402,6 +402,37 @@ function logReview(key,t,G,el,mode,toEs,ms){
   L.e.push([t,ki,G,el,mode,toEs?1:0,Math.min(600000,Math.max(0,Math.round(ms)))]);
   logSave();
 }
+/* Protokoll aus einer Datei ergänzen (Sicherung .json oder Export .csv): nur q.log, Karten und Planung bleiben unberührt.
+   Nötig, weil q.log nicht in die Cloud geht — neues Gerät oder neue Adresse der App heißt sonst: Vorgeschichte weg. */
+function logParse(text){                  // → [[Kartenschlüssel, Tag, Bewertung, Abstand, Art, Richtung, ms], …]
+  const M=['plan','redo','frei','zusatz']; let rows;
+  if(/^\s*\{/.test(text)){
+    const d=JSON.parse(text), raw=d.app==='espanol-de-bolsillo' && d.store && d.store['q.log'];
+    if(!raw) throw new Error('In dieser Datei steckt kein Abfrageprotokoll');
+    const L=JSON.parse(raw); if(!L||!Array.isArray(L.k)||!Array.isArray(L.e)) throw new Error('Protokoll in der Datei ist beschädigt');
+    rows=L.e.map(e=>[L.k[e[1]],e[0],e[2],e[3],e[4],e[5],e[6]]);
+  }else{
+    const Z=text.replace(/^\uFEFF/,'').split(/\r?\n/); if(!/^card_id,card,day,date,rating,elapsed_days,mode,/.test(Z[0])) throw new Error('Das ist weder eine Sicherung noch ein Protokoll dieser App');
+    rows=Z.slice(1).filter(Boolean).map(z=>{ const m=z.match(/^\d+,"((?:[^"]|"")*)",(\d+),[^,]*,(\d+),(-?\d+),(\w+),(\d+),(\d+)$/);
+      return m?[m[1].replace(/""/g,'"'),+m[2],+m[3],+m[4],M.includes(m[5])?M.indexOf(m[5]):+m[5],+m[6],+m[7]]:[]; });
+  }
+  const t=today();
+  if(!rows.length || rows.some(r=>typeof r[0]!=='string' || !r.slice(1).every(Number.isInteger) || r[1]>t+1 || r[2]<1 || r[2]>3 || r[3]<-1))
+    throw new Error('Protokoll in der Datei ist leer oder beschädigt');
+  return rows;
+}
+function logMerge(rows){                  // Vereinigung ohne Doppelte, nach Tagen geordnet; gibt die Zahl neuer Einträge zurück
+  const L=logLoad(), id=r=>JSON.stringify(r), have=new Map();
+  const mine=L.e.map(e=>[L.k[e[1]],e[0],e[2],e[3],e[4],e[5],e[6]]);
+  mine.forEach(r=>have.set(id(r),(have.get(id(r))||0)+1));
+  const add=rows.filter(r=>{ const k=id(r), n=have.get(k)||0; if(n){ have.set(k,n-1); return false; } return true; });
+  if(!add.length) return 0;
+  const all=add.concat(mine).sort((a,b)=>a[1]-b[1] || (a[3]===0)-(b[3]===0));     // am selben Tag: erst die Abfrage, dann die Wiederholungen
+  const ix=new Map(), N={k:[],e:[]};
+  all.forEach(([k,...r])=>{ let i=ix.get(k); if(i===undefined){ i=N.k.length; N.k.push(k); ix.set(k,i); } N.e.push([r[0],i,...r.slice(1)]); });
+  localStorage.setItem(nsk('q.log'),JSON.stringify(N));      // wirft bei vollem Speicher: dann bleibt das alte Protokoll
+  LOG=N; LOGIX=ix; return add.length;
+}
 let deckKind=loadJ('q.kind','s'), autoSpeak=loadJ('q.auto',false), dirMode=loadJ('q.dir','auto');
 const DIR_HINT={
   auto:'Neue Karten: erst Spanisch → Deutsch, ab der ersten Wiederholung ins Spanische. Ab Stufe 4 gelegentlich zurück.',
@@ -518,7 +549,9 @@ function spreadBacklog(){
 /* Neuberechnung aus dem Abfrageprotokoll: spielt für jede seit Protokollbeginn abgefragte Karte alle Bewertungen
    mit den aktuellen Regeln (und Parametern) erneut durch. Ausgangszustand: neu, oder — bei Karten aus der
    Leitner-Zeit — geschätzt aus dem Abstand zur vorherigen Abfrage. Karten, deren letzter Stand nicht von
-   diesem Gerät stammt, bleiben unberührt. Gibt die Zahl geänderter Karten zurück. */
+   diesem Gerät stammt, bleiben unberührt; ebenso Karten mit Lücke im Protokoll (Vorgeschichte oder Zwischenstück
+   fehlt, z. B. nach Umzug der App): Ihr gespeicherter Zustand ist besser als eine Schätzung. Gibt die Zahl geänderter Karten zurück. */
+const FSRS_DAY=Math.floor(Date.UTC(2026,9,15)/864e5);         // Beginn von FSRS und Protokoll
 function rescheduleFromLog(){
   const L=logLoad(); if(!L.e.length) return 0;
   const by=new Map(); L.e.forEach(e=>{ const k=L.k[e[1]]; if(!by.has(k)) by.set(k,[]); by.get(k).push(e); });
@@ -526,20 +559,22 @@ function rescheduleFromLog(){
   by.forEach((E,key)=>{
     const cur=SRS.c[key], last=E[E.length-1];
     if(!cur || !(cur.b>0) || cur.r!==last[0] || cur.fr!==cur.r) return;
-    const first=E[0], lapsesIn=E.filter(e=>e[2]===1&&e[4]!==1).length;
+    const first=E[0]; if(first[3]>=0 && first[0]-first[3]>=FSRS_DAY) return;
+    const lapsesIn=E.filter(e=>e[2]===1&&e[4]!==1).length;
     let x;
     if(first[3]<0) x={b:0,due:0,l:0};
     else { let b=1; for(let i=2;i<=MAX;i++) if(INT[i]<=first[3]) b=i;
       x={b,due:first[0],l:Math.max(0,(cur.l||0)-lapsesIn),r:first[0]-first[3]}; }
-    let due=cur.due, touched=false;
-    E.forEach(([t,,G,,mode])=>{
+    let due=cur.due, touched=false, gap=false;
+    E.forEach(([t,,G,el,mode])=>{
       if(mode===2 && G>1) return;                          // freies Üben: Erfolg plant nichts
+      if(touched && el!==t-x.r) gap=true;
       const m=fsrsNext(x,G,t);
       x={...x,s:+m.s.toFixed(3),d:+m.d.toFixed(3),b:stageOfS(m.s),r:t,fr:t};
       if(G===1 && mode!==1) x.l=(x.l||0)+1;
       due = G===1 ? t+1 : t+ivlOf(x.s,key,t); touched=true;          // Fehler: morgen (wie grade)
     });
-    if(!touched) return;
+    if(!touched || gap) return;
     if(x.s!==cur.s || x.d!==cur.d || due!==cur.due){
       SRS.c[key]={...cur,s:x.s,d:x.d,b:x.b,due,r:x.r,fr:x.r,u:now}; n++; }
   });
@@ -565,8 +600,11 @@ function optSeqs(){                       // vollständige Kartenverläufe (erst
   L.e.forEach(e=>{ if(e[4]===2 && e[2]>1) return;            // freies Üben: Erfolg zählt nicht (wie in der Planung)
     let a=by.get(e[1]); if(!a){ a=[]; by.set(e[1],a); } a.push(e); });
   const seqs=[];
-  by.forEach((E,ci)=>{ if(E[0][3]>=0) return;                 // vor dem Protokoll begonnen: Vorgeschichte fehlt
-    seqs.push({ci,days:E.map(e=>e[0]),g:E.map(e=>e[2])}); });
+  by.forEach((E,ci)=>{ let q=null;                            // vor dem Protokoll begonnen: Vorgeschichte fehlt
+    E.forEach(([d,,G,el])=>{
+      if(el<0) seqs.push(q={ci,days:[],g:[]});                // neu (oder zurückgesetzt): neuer Verlauf
+      else if(q && el!==d-q.days[q.days.length-1]) q=null;    // Lücke im Protokoll: ab hier unbrauchbar
+      if(q){ q.days.push(d); q.g.push(G); } }); });
   return seqs;
 }
 function optItems(seqs,maxDay){           // Eingabe für computeParameters: jeder Verlauf bis zu einer Wiederholung über eine Tagesgrenze
@@ -617,12 +655,13 @@ async function optimize(src){
     if(ds.length<100) throw new Error('erst '+ds.length+' auswertbare Wiederholungen, nötig sind 100');
     const cut=ds[Math.floor(ds.length*.8)], nTest=ds.filter(d=>d>=cut).length;
     let ll0=null, ll1=null, test=0, ok=true;
+    const tol=ds.length<((SRS.wi||{}).items||0)?0:.002;       // weniger Daten als bei der letzten Übernahme: nur bei echter Verbesserung
     if(nTest>=40 && ds.length-nTest>=100){
       const wT=await optFit(optItems(seqs,cut));
       if(!validW(wT)) throw new Error('Optimierer lieferte ungültige Werte');
       const a=optLoss(cur,seqs,cut), b=optLoss(wT,seqs,cut);
-      ll0=a.ll; ll1=b.ll; test=a.n; ok=b.ll<=a.ll+.002;
-    }
+      ll0=a.ll; ll1=b.ll; test=a.n; ok=b.ll<=a.ll+tol;
+    }else if(validW(SRS.w)) throw new Error('erst '+ds.length+' auswertbare Wiederholungen, für den Vergleich mit deinen jetzigen Werten sind etwa 200 nötig');
     let w=null;
     if(ok){
       w=await optFit(optItems(seqs,Infinity));
@@ -1111,6 +1150,9 @@ function optRender(){
   else s.push(N<OPT_MIN ? 'Ab '+OPT_MIN+' Bewertungen rechnet die App aus deinem Abfrageprotokoll eigene Werte aus (jetzt '+N+').'
     : 'Dein Protokoll hat '+N+' Bewertungen — genug für eigene Werte.');
   const fresh=(o.ts||0)>(SRS.wu||0);
+  const lost=own && wi.src!=='hand' && wi.n>N;                 // Protokoll kürzer als bei der Übernahme: Umzug oder neues Gerät
+  if(lost) s.push('Auf diesem Gerät '+(N?'liegen nur '+N+' Bewertungen (seit '+fmtDay(logLoad().e[0][0])+')':'liegt noch kein Protokoll')
+    +', die früheren fehlen. Deine Werte gelten weiter. Für eine neue Berechnung unten bei „Lernstand als Datei“ das alte Protokoll ergänzen.');
   if(o.err && fresh) s.push('Letzte Berechnung am '+fmtDay(o.day)+' nicht möglich: '+o.err+'.');
   else if(o.ok===false && o.ll0!=null && fresh) s.push('Letzte Berechnung am '+fmtDay(o.day)+': keine Verbesserung ('+llText(o.ll0,o.ll1)+'), Werte behalten.');
   if(!auto) s.push('Automatik aus.');
@@ -1647,7 +1689,7 @@ async function finishConnect(){
   await syncNow();
 }
 $('syNow').onclick=()=>syncNow();
-const APP_VERSION='2026-12-28 · 49';
+const APP_VERSION='2026-12-28 · 50';
 function relDay(d){ if(d<0) return 'noch nie gelernt'; const n=today()-d; return n===0?'heute gelernt':n===1?'gestern gelernt':'zuletzt vor '+n+' Tagen'; }
 function renderDiag(){
   $('verInfo').textContent='App '+APP_VERSION;
@@ -1732,6 +1774,22 @@ $('logOut').onclick=async()=>{
   const L=logLoad(); if(!L.e.length){ bkMsg('Noch keine Abfragen protokolliert — das beginnt mit diesem Update.'); return; }
   const name='espanol-protokoll-'+slug(curProfile().name)+'-'+new Date().toISOString().slice(0,10)+'.csv';
   await giveFile(name,logCsv(),'text/csv','Español – Abfrageprotokoll',()=>{},L.e.length+' Bewertungen exportiert.');
+};
+$('logIn').onclick=()=>$('logFile').click();
+$('logFile').onchange=async e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  try{
+    const rows=logParse(await readText(f)), d=rows.map(r=>r[1]).sort((a,b)=>a-b);
+    if(!confirm(rows.length+' Bewertungen vom '+fmtDay(d[0])+' bis '+fmtDay(d[d.length-1])+' in das Protokoll von „'+curProfile().name+'“ übernehmen? Karten und Lernstand bleiben, wie sie sind.')) return;
+    const n=logMerge(rows), N=logLoad().e.length; optRender();
+    const msg=n?n+' Bewertungen ergänzt, jetzt '+N+'.':'Alles schon vorhanden, nichts ergänzt.';
+    bkMsg(msg);
+    if(n && SRS.wauto!==false && N>=OPT_MIN){
+      bkMsg(msg+' Abstände werden neu berechnet …');
+      try{ const r=await optimize('auto'); if(r) bkMsg(msg+(r.ok?' Neue Werte übernommen'+(r.moved?', '+r.moved+' Karten neu eingeplant.':'.'):' Keine Verbesserung gegenüber den jetzigen Werten, sie bleiben.')); }
+      catch(x){ bkMsg(msg+' Berechnung nicht möglich: '+(x&&x.message||x)+'.'); }
+    }
+  }catch(err){ bkMsg('Protokoll nicht ergänzt: '+(err&&err.message||err),true); }
 };
 const readText=f=>f.text?f.text():new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsText(f)});
 $('bkIn').onclick=()=>$('bkFile').click();

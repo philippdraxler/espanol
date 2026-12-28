@@ -16,7 +16,7 @@ Statische PWA für GitHub Pages, kein Build-Schritt, keine Abhängigkeiten.
 | `verbcore.js` | Verbtrainer, reine Logik: Formen aus `VERBS` lesen (`vtCards`), Antwort prüfen (`vtCheck`), Bewertungsstufe (`vtGradeOf`) | bei Änderungen am Trainer |
 | `tipcore.js` | Tippkarten, reine Logik: getipptes Wort prüfen (`tipCheck` → ok · near · wrong), Eignung (`tipEligible`) | bei Änderungen an den Tippkarten |
 | `verbtrainer.js` | Verbtrainer, Planung (`vtPlan`, `vtGrade`) und Übungsbildschirm (Tab „Konjugieren“) | bei Änderungen am Trainer |
-| `tests/` | Testseiten (`verbcore`, `verbstate`, `verbui`, `verbregress`, `tipcore`, `tipstate`, `tipui`, `extras`, `nav`, `sw`), siehe unten | beim Ändern von Trainer oder Tippkarten laufen lassen |
+| `tests/` | Testseiten (`verbcore`, `verbstate`, `verbui`, `verbregress`, `tipcore`, `tipstate`, `tipui`, `extras`, `nav`, `optlog`, `sw`), siehe unten | beim Ändern von Trainer oder Tippkarten laufen lassen |
 | `sw.js` | Service Worker | bei Änderungen an Dateiliste/Caching |
 | `opt-worker.js` | Worker für den FSRS-Optimierer | selten |
 | `fsrs/` | fsrs-browser 6.6 (WASM, angepasst, siehe `fsrs/LIESMICH.md`) | nie von Hand ändern |
@@ -40,4 +40,5 @@ Im Projektordner `python -m http.server 8765`, dann je Seite `chrome --headless=
 - Verbtrainer: `verbcore` (reine Logik), `verbstate` (Lernstand, Planung, Abgleich; lädt die App im iframe), `verbui` (Bedienung)
 - `extras` (zusätzliche Übungen, auch Datenprüfung: Kapiteltitel in `TIPQ`/`TIPLINK` müssen in `TIPPS` stehen)
 - `nav` (Grammatik und Wortschatz: Ebenen, Zurück, Suche, Wortlisten)
+- `optlog` (Protokoll ergänzen, Lücken im Protokoll, Optimierer nach Protokollverlust); rechnet im Worker, daher mit echter Zeit öffnen (z. B. Playwright), nicht mit `--virtual-time-budget`
 - Tippkarten: `tipcore` (Prüflogik), `tipstate` (Auswahl `tipWanted`/`tipAnswer`), `tipui` (Bedienung, auch im Modus „Im Satz“)
