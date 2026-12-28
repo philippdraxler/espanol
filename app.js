@@ -415,7 +415,7 @@ function logParse(text){                  // → [[Kartenschlüssel, Tag, Bewert
     rows=L.e.map(e=>[L.k[e[1]],e[0],e[2],e[3],e[4],e[5],e[6]]);
   }else{
     const Z=text.replace(/^\uFEFF/,'').split(/\r?\n/); if(!/^card_id,card,day,date,rating,elapsed_days,mode,/.test(Z[0])) throw new Error('Das ist weder eine Sicherung noch ein Protokoll dieser App');
-    rows=Z.slice(1).filter(Boolean).map(z=>{ const m=z.match(/^\d+,"((?:[^"]|"")*)",(\d+),[^,]*,(\d+),(-?\d+),(\w+),(\d+),(\d+)$/);
+    rows=Z.slice(1).filter(Boolean).map(z=>{ const m=z.match(/^\d+,"((?:[^"]|"")*)",(\d+),[^,]*,(\d+),(-?\d+),(\w+),(\d+),(-?\d+)$/);
       return m?[m[1].replace(/""/g,'"'),+m[2],+m[3],+m[4],M.includes(m[5])?M.indexOf(m[5]):+m[5],+m[6],+m[7]]:[]; });
   }
   const t=today();
@@ -429,11 +429,14 @@ function logMerge(rows){                  // Vereinigung ohne Doppelte, nach Tag
   mine.forEach(r=>have.set(id(r),(have.get(id(r))||0)+1));
   const add=rows.filter(r=>{ const k=id(r), n=have.get(k)||0; if(n){ have.set(k,n-1); return false; } return true; });
   if(!add.length) return 0;
-  const all=add.concat(mine).sort((a,b)=>a[1]-b[1] || (a[3]===0)-(b[3]===0));     // am selben Tag: erst die Abfrage, dann die Wiederholungen
+  // ms = −1: aus dem Cloud-Verlauf nachgerechnet. Gibt es für Karte und Tag echte Einträge, gelten nur die.
+  const real=new Set(); add.concat(mine).forEach(r=>{ if(r[6]>=0) real.add(r[1]+'|'+r[0]); });
+  const keep=r=>r[6]>=0||!real.has(r[1]+'|'+r[0]), before=mine.length;
+  const all=add.concat(mine).filter(keep).sort((a,b)=>a[1]-b[1] || (a[3]===0)-(b[3]===0));     // am selben Tag: erst die Abfrage, dann die Wiederholungen
   const ix=new Map(), N={k:[],e:[]};
   all.forEach(([k,...r])=>{ let i=ix.get(k); if(i===undefined){ i=N.k.length; N.k.push(k); ix.set(k,i); } N.e.push([r[0],i,...r.slice(1)]); });
   localStorage.setItem(nsk('q.log'),JSON.stringify(N));      // wirft bei vollem Speicher: dann bleibt das alte Protokoll
-  LOG=N; LOGIX=ix; return add.length;
+  LOG=N; LOGIX=ix; return Math.max(0,N.e.length-before);
 }
 let deckKind=loadJ('q.kind','s'), autoSpeak=loadJ('q.auto',false), dirMode=loadJ('q.dir','auto');
 const DIR_HINT={
@@ -1159,7 +1162,7 @@ function optRender(){
   const lost=optLost(), ev=optEvN(), few=ev<optNeed() && (lost || N>=OPT_MIN);
   if(lost) s.push('Das Protokoll auf diesem Gerät '+(N?'beginnt erst am '+fmtDay(logLoad().e[0][0]):'ist noch leer')+', das frühere fehlt. Deine Werte gelten weiter.');
   if(few) s.push('Stand jetzt: '+N+' Bewertungen, davon '+ev+' von '+optNeed()+' nötigen auswertbar. Es zählen nur Wiederholungen an einem späteren Tag bei Karten, deren erste Abfrage im Protokoll steht'
-    +(lost?'. Schneller geht es unten mit „Altes Protokoll ergänzen“.':'.'));
+    +(lost?'. Schneller geht es unten mit „Protokoll aus der Cloud“ oder „aus Datei“.':'.'));
   if(o.err && fresh && !/auswertbare/.test(o.err)) s.push('Letzte Berechnung am '+fmtDay(o.day)+' nicht möglich: '+o.err+'.');
   else if(o.ok===false && o.ll0!=null && fresh) s.push('Letzte Berechnung am '+fmtDay(o.day)+': keine Verbesserung ('+llText(o.ll0,o.ll1)+'), Werte behalten.');
   if(!auto) s.push('Automatik aus.');
@@ -1782,6 +1785,92 @@ $('logOut').onclick=async()=>{
   const name='espanol-protokoll-'+slug(curProfile().name)+'-'+new Date().toISOString().slice(0,10)+'.csv';
   await giveFile(name,logCsv(),'text/csv','Español – Abfrageprotokoll',()=>{},L.e.length+' Bewertungen exportiert.');
 };
+async function logGrown(n,msg){            // nach dem Ergänzen: melden und, wenn genug da ist, gleich neu rechnen
+  bkMsg(msg);
+  if(!n || SRS.wauto===false || optEvN()<optNeed()) return;
+  bkMsg(msg+' Abstände werden neu berechnet …');
+  try{ const r=await optimize('auto'); if(r) bkMsg(msg+(r.ok?' Neue Werte übernommen'+(r.moved?', '+r.moved+' Karten neu eingeplant.':'.'):' Keine Verbesserung gegenüber den jetzigen Werten, sie bleiben.')); }
+  catch(x){ bkMsg(msg+' Berechnung nicht möglich: '+(x&&x.message||x)+'.'); }
+}
+/* ---- Protokoll aus dem Verlauf des Gists nachrechnen ----
+   GitHub bewahrt jede Fassung des Gists. Zwischen zwei Fassungen ändern sich s und d einer Karte nur durch Bewertungen;
+   welche es waren, ergibt sich durch Durchprobieren mit denselben Formeln (gdSolve). Eine Fassung je Tag reicht meist,
+   bei offenen Karten werden alle Fassungen des Tages geholt. Nicht eindeutige Karten bleiben weg (Lücke, siehe optSeqs). */
+const GD_SEQ=(()=>{ const L=[[3],[2],[1]]; for(let n=0,a=[1];n<REDO_MAX;n++){ L.push([...a,3],[...a,2]); a=[...a,1]; L.push(a); } return L; })();   // ein Durchgang: gewusst, oder Fehler + Wiederholungen
+function gdRun(m,seq,el,w){               // wie reviewState, mit denselben Rundungen
+  seq.forEach((G,i)=>{ const y=fsrsStep(w,m,G,i?0:Math.max(0,el)); m={s:+y.s.toFixed(3),d:+y.d.toFixed(3)}; });
+  return m;
+}
+function gdSolve(m0,r0,B,w,lo,dl){        // → [[Tag, Folge], …] oder null. m0 = Zustand davor (null = neu), r0 = letzte Abfrage, dl = neue Fehler
+  const hit=m=>Math.abs(m.s-B.s)<=.0011 && Math.abs(m.d-B.d)<=.0011, err=q=>q[0]===1?1:0;
+  for(const q of GD_SEQ) if(err(q)===dl && hit(gdRun(m0,q,m0?B.r-r0:0,w))) return [[B.r,q]];
+  let one=null;                                              // zwei Durchgänge: Tag ohne Abgleich, oder zweimal am selben Tag
+  for(let t=Math.max(lo,m0?r0:lo);t<=B.r;t++) for(const q of GD_SEQ){
+    const m=gdRun(m0,q,m0?t-r0:0,w);
+    for(const p of GD_SEQ){ if(t===B.r && p[0]!==1) continue;   // zweiter Durchgang am selben Tag ändert nur bei Fehler etwas
+      if(err(q)+err(p)===dl && hit(gdRun(m,p,B.r-t,w))){ if(one) return null; one=[[t,q],[B.r,p]]; } } }
+  return one;
+}
+function gdDiff(A,B,lo,hist){             // Bewertungen zwischen zwei Lernständen; hist: bisher Nachgerechnetes je Karte
+  const rows=[]; let open=0; const wA=validW(A.w)?A.w:W_DEF, wB=validW(B.w)?B.w:W_DEF, same=wA.join()===wB.join();
+  Object.entries(B.c||{}).forEach(([key,b])=>{
+    if(key.startsWith('vb:') || !(b.b>0) || b.s===undefined || b.fr!==b.r) return;
+    const a=(A.c||{})[key], old=!!(a && a.b>0);
+    if(old && (b.r<a.r || (b.r===a.r && ((b.s===a.s && b.d===a.d) || !same)))) return;     // nichts passiert oder nur neu geplant
+    if(old && (a.s===undefined || a.fr!==a.r)) return;       // Leitner-Zeit: Vorgeschichte ohnehin unbekannt
+    const dl=(b.l||0)-(old?a.l||0:0), r0=old?a.r:null, tries=[];
+    tries.push([old?{s:a.s,d:a.d}:null,wA]);
+    if(!same){ tries.push([old?{s:a.s,d:a.d}:null,wB]);
+      const h=hist.get(key); if(old && h){ let m=null, r=0; h.forEach(([t,q])=>{ m=gdRun(m,q,m?t-r:0,wB); r=t; }); if(r===a.r) tries.push([m,wB]); } }   // Werte an diesem Tag gewechselt
+    let sol=null; for(const [m,w] of tries){ sol=gdSolve(m,r0,b,w,lo,dl); if(sol) break; }
+    if(!sol){ open++; return; }
+    let r=r0; sol.forEach(([t,q],n)=>{ q.forEach((G,i)=>{ rows.push([key,t,G,r===null?-1:t-r,i?1:n&&t===r?2:0,1,-1]); r=t; }); });
+    rows.sols=(rows.sols||[]).concat([[key,!old,sol]]);
+  });
+  return {rows,open};
+}
+async function gdRebuild(say){            // → {rows, open, from, days}
+  const vers=[]; for(let p=1;p<=30;p++){ const r=await gh('/gists/'+SYNC.gist+'/commits?per_page=100&page='+p); vers.push(...r); if(r.length<100) break; }
+  const dayOf=v=>{ const n=new Date(v.committed_at); return Math.floor((n-n.getTimezoneOffset()*6e4)/864e5); };
+  vers.sort((a,b)=>a.committed_at<b.committed_at?-1:1);
+  const by=new Map(); vers.forEach(v=>{ const d=Math.max(FSRS_DAY-1,dayOf(v)); if(!by.has(d)) by.set(d,[]); by.get(d).push(v.version); });
+  const name=curProfile().name, load=async ver=>{            // Lernstand dieser Person in einer Fassung
+    const g=await gh('/gists/'+SYNC.gist+'/'+ver), F=g.files||{};
+    for(const [fn,v] of Object.entries(F)) if(LEARN_RE.test(fn)&&v.truncated&&v.raw_url) v.content=await (await fetch(v.raw_url)).text();
+    const L=learnerFiles(g), f=L.find(x=>x.file===myFile())||L.find(x=>x.name===name); return f&&f.srs&&f.srs.c?f.srs:null; };
+  const days=[...by.keys()].sort((a,b)=>a-b), ends=[]; const rows=[], hist=new Map(); let open=0, prev=null, prevDay=0, from=null;
+  for(let i=0;i<days.length;i+=4){
+    say('Verlauf wird gelesen … '+Math.min(days.length,i+4)+' von '+days.length+' Tagen');
+    ends.push(...await Promise.all(days.slice(i,i+4).map(d=>load(by.get(d)[by.get(d).length-1]))));
+  }
+  const keep=D=>{ rows.push(...D.rows); (D.rows.sols||[]).forEach(([k,neu,sol])=>{ if(neu) hist.set(k,[]); if(hist.has(k)) hist.get(k).push(...sol); }); };
+  for(let i=0;i<days.length;i++){ const d=days[i], cur=ends[i]; if(!cur) continue;
+    if(!prev){ prev=cur; prevDay=d; from=d; continue; }
+    const D=gdDiff(prev,cur,prevDay-1,hist), V=by.get(d);
+    if(D.open && V.length>1){                                // Tag genauer ansehen
+      say('Tag '+(i+1)+' von '+days.length+' wird genau geprüft …');
+      let p=prev, pd=prevDay, o=0; for(const ver of V){ const c=ver===V[V.length-1]?cur:await load(ver); if(!c) continue;
+        const E=gdDiff(p,c,pd-1,hist); keep(E); o+=E.open; p=c; pd=d; }
+      open+=o;
+    }else{ keep(D); open+=D.open; }
+    prev=cur; prevDay=d;
+  }
+  return {rows,open,from,days:days.length};
+}
+let gdBusy=false;
+$('logCloud').onclick=async()=>{
+  if(gdBusy) return;
+  if(!SYNC||!SYNC.gist||SYNC.choosing){ bkMsg('Dafür muss der Cloud-Sync verbunden sein.',true); return; }
+  gdBusy=true; $('logCloud').disabled=true;
+  try{
+    const R=await gdRebuild(m=>bkMsg(m));
+    if(!R.rows.length){ bkMsg(R.from===null?'Im Cloud-Verlauf steht kein Lernstand von dir.':'Der Cloud-Verlauf beginnt am '+fmtDay(R.from)+' und enthält keine nachrechenbaren Bewertungen.',true); return; }
+    const n=logMerge(R.rows), N=logLoad().e.length; optRender();
+    await logGrown(n,'Cloud-Verlauf ab '+fmtDay(R.from)+': '+(n?n+' Bewertungen ergänzt, jetzt '+N+' ('+optEvN()+' auswertbar).':'nichts Neues gefunden.')
+      +(R.open?' '+R.open+' Änderungen waren nicht eindeutig und fehlen.':''));
+  }catch(e){ bkMsg('Cloud-Verlauf nicht lesbar: '+(e&&e.message||e),true); }
+  finally{ gdBusy=false; $('logCloud').disabled=false; }
+};
 $('logIn').onclick=()=>$('logFile').click();
 $('logFile').onchange=async e=>{
   const f=e.target.files[0]; e.target.value=''; if(!f) return;
@@ -1789,13 +1878,7 @@ $('logFile').onchange=async e=>{
     const rows=logParse(await readText(f)), d=rows.map(r=>r[1]).sort((a,b)=>a-b);
     if(!confirm(rows.length+' Bewertungen vom '+fmtDay(d[0])+' bis '+fmtDay(d[d.length-1])+' in das Protokoll von „'+curProfile().name+'“ übernehmen? Karten und Lernstand bleiben, wie sie sind.')) return;
     const n=logMerge(rows), N=logLoad().e.length; optRender();
-    const msg=n?n+' Bewertungen ergänzt, jetzt '+N+'.':'Alles schon vorhanden, nichts ergänzt.';
-    bkMsg(msg);
-    if(n && SRS.wauto!==false && N>=OPT_MIN){
-      bkMsg(msg+' Abstände werden neu berechnet …');
-      try{ const r=await optimize('auto'); if(r) bkMsg(msg+(r.ok?' Neue Werte übernommen'+(r.moved?', '+r.moved+' Karten neu eingeplant.':'.'):' Keine Verbesserung gegenüber den jetzigen Werten, sie bleiben.')); }
-      catch(x){ bkMsg(msg+' Berechnung nicht möglich: '+(x&&x.message||x)+'.'); }
-    }
+    await logGrown(n,n?n+' Bewertungen ergänzt, jetzt '+N+'.':'Alles schon vorhanden, nichts ergänzt.');
   }catch(err){ bkMsg('Protokoll nicht ergänzt: '+(err&&err.message||err),true); }
 };
 const readText=f=>f.text?f.text():new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsText(f)});

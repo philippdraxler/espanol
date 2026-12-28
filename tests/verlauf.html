@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><title>verlauf</title><body>
+<iframe id="app" src="../index.html" style="width:400px;height:800px"></iframe>
+<script src="harness.js"></script>
+<script>
+const fr=document.getElementById('app');
+fr.onload=()=>setTimeout(run,300);
+async function run(){
+const w=fr.contentWindow, ev=c=>w.eval(c), j=c=>JSON.parse(w.eval('JSON.stringify('+c+')'));
+let seed=11; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647; w.rnd=rnd;
+// 60 Übungstage mit der echten Abfrage, nach jeder zweiten Runde eine Gist-Fassung; Tage 20 und 33 ohne Abgleich; ab Tag 30 andere FSRS-Werte
+const REV=[]; let calls=0; w.REV=REV;
+const D0=Date.UTC(2026,9,16,11); w.NOW=D0; ev('window._dn=Date.now; Date.now=()=>NOW');
+const other=()=>JSON.stringify({name:'Partner',srs:{c:{x:{b:1,s:1,d:5,r:1,fr:1}},hist:{}}});
+const push=()=>{ REV.push({version:'v'+REV.length,committed_at:new Date(w.NOW).toISOString(),me:ev('payload()'),ot:other()}); };
+ev(`localStorage.clear(); LOG=null; SRS={c:{},day:{d:today(),n:0,ok:0,nw:0},hist:{},ok:{},rn:{},rok:{}}; SYNC=null; minutes=20; newPerDay=10;`);
+push();
+for(let d=0;d<60;d++){
+  w.NOW=D0+d*864e5; ev('SRS.spreadDay=null; quizEnter()');
+  for(let r=0;r<8;r++){ w.NOW+=6e5;
+    ev(`(()=>{ startRound('T',()=>allCards(),${r===6}?'cram':'normal'); let i=0; while(R&&R.queue.length&&i++<80){ R.shownAt=NOW-4000; const p=rnd(); grade(p<.18?0:p<.4?1:2); } })()`);
+    if(d===30 && r===3) ev(`SRS.w=W_DEF.map((x,i)=>i<4?+(x*.6).toFixed(4):x); SRS.wu=NOW; rescheduleFromLog(); saveQ()`);
+    if(r%2 && d!==20 && d!==33) push(); }
+}
+const truth=j(`logLoad().e.filter(e=>!(e[4]===2&&e[2]>1)).map(e=>[logLoad().k[e[1]],e[0],e[2],e[3]])`), evTrue=ev('optEvN()');
+// Umzug: Protokoll weg, letzte zwei Tage liegen neu vor
+const T=ev('today()'); w.TAIL=j('logLoad().e.map(e=>[logLoad().k[e[1]],e[0],e[2],e[3],e[4],e[5],e[6]])').filter(e=>e[1]>=T-1);
+ev(`localStorage.removeItem(nsk('q.log')); LOG=null; logMerge(TAIL); SYNC={token:'t',gist:'g',file:'espanol-lernstand-ich.json'}`);
+const c0=JSON.stringify(j('SRS.c'));
+w.fetch=async u=>{ calls++; const J=o=>({ok:true,status:200,json:async()=>JSON.parse(JSON.stringify(o)),text:async()=>''}); let m;
+  if(m=u.match(/\/gists\/g\/commits\?per_page=100&page=(\d+)/)) return J([...REV].reverse().slice((m[1]-1)*100,m[1]*100).map(({version,committed_at})=>({version,committed_at})));
+  if(m=u.match(/\/gists\/g\/v(\d+)$/)) return J({files:{'espanol-lernstand-ich.json':{content:REV[m[1]].me},'espanol-lernstand-partner.json':{content:REV[m[1]].ot}}});
+  throw new Error('unerwartet: '+u); };
+const R=await ev('gdRebuild(()=>{})'); w.RR=R.rows;
+const key=e=>e.slice(0,4).join('|'), have=new Map(); truth.forEach(e=>have.set(key(e),(have.get(key(e))||0)+1));
+let wrong=0; R.rows.forEach(e=>{ const k=key(e), n=have.get(k)||0; if(n) have.set(k,n-1); else wrong++; });
+const share=(R.rows.length-wrong)/truth.length;
+t('Nachgerechnet ≥ 95 % ('+(share*100).toFixed(1)+' %)', share>=.95);
+t('Falsch ≤ 0,5 % ('+wrong+' von '+R.rows.length+')', wrong<=R.rows.length*.005);
+t('Sparsam: '+calls+' Abrufe für '+REV.length+' Fassungen', calls<REV.length);
+const n1=ev('logMerge(RR)');
+t('Ergänzt, Karten unverändert', n1>0 && JSON.stringify(j('SRS.c'))===c0);
+t('Echte Einträge haben Vorrang', ev(`logLoad().e.filter(e=>e[0]>=${T-1}&&e[6]<0).every(e=>!TAIL.some(x=>x[0]===logLoad().k[e[1]]&&x[1]===e[0]))`));
+t('Zweimal: nichts doppelt', ev('logMerge(RR)')===0);
+const evN=ev('optEvN()'); t('Auswertbar '+evN+' von '+evTrue, evN>=evTrue*.9);
+t('CSV hin und zurück mit nachgerechneten Einträgen', ev(`logParse(logCsv()).length===logLoad().e.length`));
+// Bedienung: Knopf rechnet danach neu
+ev(`localStorage.removeItem(nsk('q.log')); LOG=null; logMerge(TAIL); delete SRS.w; SRS.wauto=true`);
+await ev(`$('logCloud').onclick()`);
+const msg=ev(`$('bkMsg').textContent`); t('Knopf: Meldung und Berechnung', /Bewertungen ergänzt/.test(msg) && /(Neue Werte übernommen|Keine Verbesserung)/.test(msg));
+// Gist erst nach dem Umzug angelegt
+REV.splice(0,REV.length-1); REV[0].version='v0'; ev(`localStorage.removeItem(nsk('q.log')); LOG=null`); await ev(`$('logCloud').onclick()`);
+t('Neues Gist: klare Meldung', /beginnt am/.test(ev(`$('bkMsg').textContent`)));
+document.body.dataset.info=JSON.stringify({truth:truth.length,rows:R.rows.length,wrong,open:R.open,calls,msg,neu:ev(`$('bkMsg').textContent`)});
+done();
+}
+</script>
