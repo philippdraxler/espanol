@@ -24,6 +24,9 @@ html[data-theme=dark]{--bg:#1F2E31;--card:#2A3B3F;--ink:#E9EFED;--soft:#A3B5B5;-
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
+/* iOS, vom Home-Bildschirm gestartet: Ist eine Seite kürzer als der Bildschirm, rechnet iOS die Höhe der Statusleiste ab und
+   die feste Tableiste rutscht um genau dieses Stück nach oben. Darum ist jede Seite mindestens so viel höher. Im Browser ist der Wert 0. */
+html{min-height:calc(100% + env(safe-area-inset-top))}
 body{
   background:var(--bg); color:var(--ink);
   font:16px/1.5 var(--font); font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased;
