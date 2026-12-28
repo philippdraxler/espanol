@@ -11,10 +11,12 @@ Statische PWA für GitHub Pages, kein Build-Schritt, keine Abhängigkeiten.
 | `examples.js` | ~140 KB Daten: `EX` = 2 Beispielsätze je Vokabelkarte (Schlüssel wie `c.key`, Zielwort in `[ ]` in ES und DE) | nur bei Inhaltsänderung, per Grep nach Schlüssel |
 | `tipps.js` | Daten: Kapitel „Tipps & Tricks“ (`TIPPS`, gleiche Form wie `GRAM`), steht im Tab Grammatik hinter `GRAM` | nur bei Inhaltsänderung |
 | `escenas.js` | „Bild des Tages“: 14 gezeichnete Szenen (`ESCENAS`), Auswahl nach Tag (`escenaOf`); angezeigt von `paintDay` in `app.js`, Bewegungen als `e-…`-Klassen in `style.css`; Meilensteine zeigen weiter das Rad | bei Änderungen am Tagesbild |
+| `uebungen.js` | Daten der zusätzlichen Übungen: `DIALOGE` (Szenen), `TIPQ` (Fragen je Tipps-Kapitel), `REISE`, `TIPLINK` (Merkhilfen) | nur bei Inhaltsänderung |
+| `extras.js` | Hörkarten, Merkhilfe, Szenen, Tipps üben, Reisesätze, Album; Schalter je Profil in `q.extras` | bei Änderungen daran, vorher `docs/abfrage-und-trainer.md` |
 | `verbcore.js` | Verbtrainer, reine Logik: Formen aus `VERBS` lesen (`vtCards`), Antwort prüfen (`vtCheck`), Bewertungsstufe (`vtGradeOf`) | bei Änderungen am Trainer |
 | `tipcore.js` | Tippkarten, reine Logik: getipptes Wort prüfen (`tipCheck` → ok · near · wrong), Eignung (`tipEligible`) | bei Änderungen an den Tippkarten |
 | `verbtrainer.js` | Verbtrainer, Planung (`vtPlan`, `vtGrade`) und Übungsbildschirm (Tab „Konjugieren“) | bei Änderungen am Trainer |
-| `tests/` | Testseiten (`verbcore`, `verbstate`, `verbui`, `verbregress`, `tipcore`, `tipstate`, `tipui`, `sw`), siehe unten | beim Ändern von Trainer oder Tippkarten laufen lassen |
+| `tests/` | Testseiten (`verbcore`, `verbstate`, `verbui`, `verbregress`, `tipcore`, `tipstate`, `tipui`, `extras`, `sw`), siehe unten | beim Ändern von Trainer oder Tippkarten laufen lassen |
 | `sw.js` | Service Worker | bei Änderungen an Dateiliste/Caching |
 | `opt-worker.js` | Worker für den FSRS-Optimierer | selten |
 | `fsrs/` | fsrs-browser 6.6 (WASM, angepasst, siehe `fsrs/LIESMICH.md`) | nie von Hand ändern |
@@ -34,4 +36,5 @@ Lokal `python -m http.server`, Seite im Browser öffnen, `fetch` auf `api.github
 Im Projektordner `python -m http.server 8765`, dann je Seite `chrome --headless=new --user-data-dir=<neuer Ordner> --virtual-time-budget=30000 --dump-dom http://localhost:8765/tests/<seite>.html`; im Ergebnis muss `data-result="PASS …"` stehen. `<neuer Ordner>` bei jedem Lauf wechseln, damit `localStorage` leer ist.
 - `sw` (Service Worker mit Attrappen), `verbregress` (Vokabelabfrage unverändert, Neuladen)
 - Verbtrainer: `verbcore` (reine Logik), `verbstate` (Lernstand, Planung, Abgleich; lädt die App im iframe), `verbui` (Bedienung)
+- `extras` (zusätzliche Übungen, auch Datenprüfung: Kapiteltitel in `TIPQ`/`TIPLINK` müssen in `TIPPS` stehen)
 - Tippkarten: `tipcore` (Prüflogik), `tipstate` (Auswahl `tipWanted`/`tipAnswer`), `tipui` (Bedienung, auch im Modus „Im Satz“)

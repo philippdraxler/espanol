@@ -1,0 +1,78 @@
+<!doctype html><meta charset="utf-8"><title>extras</title><body>
+<iframe id="app" src="../index.html" style="width:400px;height:800px"></iframe>
+<script src="harness.js"></script>
+<script>
+/* Zusätzliche Übungen: Hörkarten, Merkhilfe, Szenen, Tipps üben, Reisesätze, Album, Schalter, Abgleich */
+const fr=document.getElementById('app');
+fr.onload=()=>setTimeout(run,300);
+function run(){
+const w=fr.contentWindow, ev=c=>w.eval(c), hid=id=>ev("$('"+id+"').hidden"), txt=id=>ev("$('"+id+"').textContent"), click=s=>ev("document.querySelector("+JSON.stringify(s)+").click()");
+w.onerror=m=>t('iframe-Fehler: '+m,false);
+ev("SRS.c={};SRS.hist={};delete SRS.dlg;delete SRS.tq;localStorage.removeItem(nsk('q.extras'));localStorage.removeItem(nsk('q.trip'));exMode='word';tipMode='off';autoSpeak=false;dirMode='auto';window.SAID=[];speak=(x)=>SAID.push(x)");
+/* Daten */
+t('Tipps-Fragen: Kapitel gibt es', ev("TIPQ.every(c=>TIPPS.some(x=>x.t===c.t))"));
+t('Tipps-Fragen: Kennungen eindeutig', ev("new Set(TQ.map(x=>x.id)).size===TQ.length"));
+t('Merkhilfen: Kapitel gibt es', ev("TIPLINK.every(l=>!l[2]||TIPPS.some(x=>x.t===l[2]))"));
+t('Szenen: abwechselnd aufgebaut, mit Lösung', ev("DIALOGE.every(d=>d.z.every(z=>z[0]==='t'?z[1]&&z[2]:z[1]&&z[2]&&Array.isArray(z[3])))"));
+const show=(k,x)=>ev("SRS.c={};SRS.c["+JSON.stringify(k)+"]={b:2,due:0,l:0,s:5,d:5,r:today()-5,fr:today()-5,..."+JSON.stringify(x||{})+"};startRound('T',()=>allCards().filter(c=>c.key==="+JSON.stringify(k)+"),'normal')");
+/* Hörkarten */
+const K='w:la cuchara';
+show(K); t('Standard: keine Hörkarte', ev("R.queue[0].hear")===false && ev("R.toEs")===true);
+ev("setX('hear','all')"); show(K);
+t('Hörkarte: Text verdeckt', !txt('qprompt').includes('cuchara') && ev("R.hearP")!==null && hid('qans'));
+t('Hörkarte: Richtung → DE, vorgelesen', ev("R.toEs")===false && ev("SAID[SAID.length-1]")==='la cuchara');
+click('.hearbig'); t('Anhören deckt nicht auf', hid('qans'));
+click('[data-h=text]'); t('Text zeigen: Wort da, Lösung verdeckt', txt('qprompt')==='la cuchara' && hid('qans'));
+show(K); ev("$('card').click()"); t('Aufdecken zeigt Wort und Lösung', txt('qprompt')==='la cuchara' && !hid('qans') && txt('qanstxt').length>0);
+ev("$('again').click()"); t('Wiederholung bleibt Hörkarte', ev("R.queue[0].redo")===1 && ev("R.queue[0].hear")===true && ev("R.hearP")!==null);
+t('Protokoll: Richtung → DE', ev("(()=>{const e=logLoad().e;return !e[e.length-1][5]})()"));
+show(K,{b:0}); t('Neue Karte: Text sichtbar', ev("R.queue[0].hear")===false);
+ev("setX('hear','off')");
+/* Merkhilfe */
+show('w:el hombro',{l:4,k:0}); ev("$('card').click()"); t('Problemkarte: Verwechslung wird gezeigt', !hid('qhint') && txt('qhint').includes('el hombre'));
+show(K); ev("$('card').click()"); t('Normale Karte: keine Merkhilfe', hid('qhint'));
+show('w:darse cuenta de',{l:4,k:0}); ev("$('card').click()"); t('Problemkarte: Tipp mit Kapitel', txt('qhint').includes('Mehr dazu'));
+click('#qhint button'); t('„Mehr dazu“ öffnet das Kapitel', ev("tab")==='gram' && ev("[...document.querySelectorAll('#ref details.gram')].find(d=>d.dataset.t===TL.rede).open"));
+click('nav [data-tab=quiz]'); t('Zurück: Runde läuft weiter', !hid('play') && !hid('qans'));
+ev("setX('hint','off')"); show(K,{l:4,k:0}); ev("$('card').click()"); t('Merkhilfe aus', hid('qhint'));
+ev("setX('hint','miss')"); show(K); ev("$('card').click()"); t('+ Fehler: erster Versuch ohne', hid('qhint')); ev("$('again').click();$('card').click()"); t('+ Fehler: Wiederholung mit', !hid('qhint'));
+ev("$('got').click();renderPick();show('pick')");
+/* Schalter */
+t('Startseite: vier Knöpfe', ev("$('xrow').children.length")===4);
+ev("setX('dlg',false);setX('album',false)"); t('Abgeschaltet: zwei Knöpfe', ev("$('xrow').children.length")===2);
+ev("setX('trip',false);setX('tipq',false)"); t('Alles aus: Zeile weg', hid('xrow') && ev("[...document.querySelectorAll('.tqlink')].every(b=>b.hidden)"));
+ev("['dlg','album','trip','tipq'].forEach(k=>setX(k,true))");
+const n0=ev("JSON.stringify([SRS.hist,SRS.day,logLoad().e.length,Object.keys(SRS.c).length])");
+/* Szenen: alle durchspielen */
+let okAll=true, D=ev("DIALOGE.map(d=>d.id)");
+D.forEach(id=>{ ev("dlgStart(DIALOGE.find(d=>d.id==='"+id+"'))"); let g=0;
+  while(ev("!!$('dsol')") && g++<30){ ev("$('dsol').click()"); ev(g===1?"$('dno').click()":"$('dok').click()"); }
+  if(ev("$('turn').textContent")==='Szene abschließen') click('#turn button');
+  const n=ev("DIALOGE.find(d=>d.id==='"+id+"').z.filter(z=>z[0]==='u').length"); if(ev("SRS.dlg['"+id+"'].b")!==n-1 || !ev("!!$('dre')")) okAll=false; });
+t('Szenen: alle bis zum Ende spielbar, Ergebnis gespeichert', okAll);
+ev("setX('dtxt','hear');dlgStart(DIALOGE[0])"); t('Erst hören: Text verdeckt', !ev("TTS") || ev("document.querySelector('.bub.t .bes').hidden"));
+click('nav [data-tab=voc]'); click('nav [data-tab=quiz]'); t('Szene übersteht Tabwechsel', !hid('xtra'));
+/* Tipps üben */
+ev("tqList()"); t('Tipps üben: alle Kapitel wählbar', ev("document.querySelectorAll('#xl .deck').length")===ev("TIPQ.length"));
+ev("tqChapter(TIPQ[0].t)"); const nq=ev("TIPQ[0].q.length");
+click('.tqo button:not([data-i="0"])'); t('Falsch: Begründung und richtige Antwort', ev("!document.querySelector('.tqw').hidden") && ev("!!document.querySelector('.tqo .good')") && ev("!!document.querySelector('.tqo .wrong')"));
+let g=0; while(ev("!!$('tqn')") && g++<20){ ev("$('tqn').click()"); if(ev("!!document.querySelector('.tqo')")) click('.tqo [data-i="0"]'); }
+t('Runde: Falsches kommt noch einmal', g===nq+1); t('Runde: Ergebnis', ev("document.querySelector('.sumbig').textContent")===(nq-1)+' / '+nq);
+t('Kasten: richtig 1, falsch 0', ev("Object.values(SRS.tq).filter(s=>s[0]===1).length")===nq-1 && ev("Object.values(SRS.tq).filter(s=>s[0]===0).length")===1);
+t('Gemischt: 8 Fragen, Fälliges zuerst', ev("(()=>{const p=tqPick();return p.length===8&&tqSt(p[0])&&tqSt(p[0])[0]===0})()"));
+t('Szenen und Tipps ändern Plan, Serie und Protokoll nicht', ev("JSON.stringify([SRS.hist,SRS.day,logLoad().e.length,Object.keys(SRS.c).length])")===n0);
+/* Reisesätze */
+ev("tripOpen()"); t('Reise: Notfall zuerst', ev("document.querySelector('#xtra .th').textContent")==='Notfall');
+click('.star[data-f="La cuenta, por favor."]'); t('Stern: Meine Sätze', ev("document.querySelectorAll('#xtra .th')[1].textContent")==='Meine Sätze' && ev("loadJ('q.trip',[]).length")===1);
+click('.trow'); t('Groß anzeigen', ev("!!document.querySelector('.bigs')")); click('.bigs .pri'); t('Groß schließen', !ev("!!document.querySelector('.bigs')"));
+/* Album */
+ev("SRS.hist={};SRS.hist[today()]=3;SRS.hist[ALB0-1]=9;albumOpen()"); const inAlb=ev("today()>=ALB0");
+t('Album: Bild von heute, Tage davor zählen nicht', ev("document.querySelectorAll('.alb button').length")===(inAlb?1:0));
+if(inAlb){ click('.alb button'); t('Album: Bild groß', ev("!!document.querySelector('.albbig')")); }
+/* Abgleich */
+ev("window.A={c:{},dlg:{soda:{b:2,c:3}},tq:{a:[1,10],b:[2,20]}};mergeInto(A,{dlg:{soda:{b:5,c:1},hotel:{b:1,c:1}},tq:{a:[0,11],b:[1,20],z:[1,5]}})");
+t('Abgleich: Szenen und Fragen', ev("JSON.stringify([A.dlg,A.tq])")===JSON.stringify([{soda:{b:5,c:3},hotel:{b:1,c:1}},{a:[0,11],b:[2,20],z:[1,5]}]));
+t('Sicherung enthält die Einstellungen', ev("BK_KEYS.includes('q.extras')&&BK_KEYS.includes('q.trip')"));
+done();
+}
+</script>

@@ -40,7 +40,7 @@ function build(list,cls,numbered){
       ref.appendChild(h);
     }
     const d=document.createElement('details');
-    d.className=cls;
+    d.className=cls; d.dataset.t=s.t;
     const badge = numbered
       ? '<span class="num">'+String(++counter).padStart(2,'0')+'</span>'+s.t
       : '<span class="num inf">'+s.t+'</span><span class="vsub">'+s.sub+'</span>';
@@ -76,7 +76,7 @@ function unlockTTS(){
 }
 document.addEventListener('touchend',unlockTTS,{passive:true});
 document.addEventListener('click',unlockTTS);
-function speak(text,el){
+function speak(text,el,rate){
   if(!TTS||!text) return;
   if(!esVoice) pickVoice();
   const t=text.replace(/\s*[\/·]\s*/g,', ').replace(/\s+/g,' ').trim();   // „a / b" → „a, b": kurze Sprechpause
@@ -84,7 +84,7 @@ function speak(text,el){
     const u=new SpeechSynthesisUtterance(t);
     utt=u;                                                   // Referenz halten: Safari verwirft sonst mitten im Satz
     u.lang=esVoice?esVoice.lang:'es-MX'; if(esVoice) u.voice=esVoice;
-    u.rate=.9; u.volume=1; u.pitch=1;
+    u.rate=rate||.9; u.volume=1; u.pitch=1;
     let started=false;
     const done=()=>{ if(el) el.classList.remove('speaking'); if(utt===u) utt=null; };
     u.onstart=()=>{ started=true; ttsLast={ok:true,msg:esVoice?esVoice.name+' ('+esVoice.lang+')':'Standardstimme (es-MX)'}; };
@@ -1004,6 +1004,7 @@ function renderPick(){
     :RET<=.85?'85 %: weniger Wiederholungen, dafür häufiger „Nochmal".':'90 %: der übliche Kompromiss.')
     +' Gilt ab der nächsten Abfrage jeder Karte.';
   optRender(); renderSkips();
+  if(typeof xRender==='function') xRender();
   if(typeof bkStatus==='function') bkStatus();
   renderWho();
   if($('stats').open) renderStats();
@@ -1104,7 +1105,7 @@ $('autoSpeak').onchange=e=>{autoSpeak=e.target.checked;store.set('q.auto',JSON.s
 document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{roundSize=+b.dataset.n;store.set('q.size',JSON.stringify(roundSize));renderPick()});
 document.querySelectorAll('#segnew button').forEach(b=>b.onclick=()=>{newPerDay=+b.dataset.n;store.set('q.newcap',JSON.stringify(newPerDay));renderPick()});
 document.querySelectorAll('#segmin button').forEach(b=>b.onclick=()=>{minutes=+b.dataset.n;store.set('q.minutes',JSON.stringify(minutes));SRS.spreadDay=null;spreadBacklog();renderPick()});
-function show(id){['pick','play','sum','empty'].forEach(x=>$(x).hidden=(x!==id)); scrollTo({top:0});}
+function show(id){['pick','play','sum','empty','xtra'].forEach(x=>{ if($(x)) $(x).hidden=(x!==id); }); scrollTo({top:0});}
 
 /* --- Runde --- */
 let R=null;
@@ -1139,7 +1140,9 @@ function nextCard(){
   if(!R.queue.length) return finish();
   const c=R.queue[0], x=st(c.key);
   R.shownAt=Date.now();
-  const toEs = c.redo ? c.toEs : chooseDir(c,x); // Wiederholung in derselben Richtung wie der Fehlversuch
+  if(c.hear===undefined) c.hear=typeof hearWanted==='function'&&hearWanted(c,x);     // Hörkarte: einmal je Karte entschieden, Richtung immer → DE
+  R.hearP=null; if($('qhint')) $('qhint').hidden=true;
+  const toEs = c.redo ? c.toEs : c.hear ? false : chooseDir(c,x); // Wiederholung in derselben Richtung wie der Fehlversuch
   R.toEs=toEs;
   if(c.tip===undefined) c.tip=tipWanted(c,x,toEs);                     // einmal je Karte entschieden; Wiederholungen erben es
   R.tipSug=null;
@@ -1185,7 +1188,8 @@ function nextCard(){
   // Lautsprecher: Spanisch nur hörbar, wenn es schon sichtbar ist
   $('qspk').hidden=!TTS; $('qspk').disabled=toEs;
   $('qspk').onclick=e=>{e.stopPropagation(); speak(R.say,toEs?$('qanstxt'):$('qprompt'))};
-  if(autoSpeak && !toEs) speak(R.say,$('qprompt'));
+  if(c.hear) hearCard();
+  else if(autoSpeak && !toEs) speak(R.say,$('qprompt'));
   [0,1,2].forEach(g=>$('iv'+g).textContent=fmtIvl(nextIvl(c,g)));
   const card=$('card'); card.classList.remove('enter'); void card.offsetWidth; card.classList.add('enter');
   const done=R.total-R.queue.filter(q=>!q.redo).length;
@@ -1208,6 +1212,8 @@ function fmtIvl(n){
 function reveal(){
   if(!$('qans').hidden) return;
   if(R && R.queue[0] && R.queue[0].tip && R.tipSug===null) return;     // Tippkarte: erst prüfen, dann aufdecken
+  if(R.hearP) hearShow();
+  if(typeof hintShow==='function') hintShow(R.queue[0],st(R.queue[0].key));
   $('qans').hidden=false; $('qtap').hidden=true;
   $('qspk').disabled=false;
   if(autoSpeak && R.toEs) speak(R.say||R.queue[0].it[1],$('qanstxt'));
@@ -1458,6 +1464,8 @@ function mergeInto(T,rem){               // pro Karte gewinnt der neuere Stand, 
   if(rem.flame!==undefined && (T.flame===undefined || rem.flame>T.flame)) T.flame=rem.flame;
   if(rem.everBroken) T.everBroken=true;
   if(rem.vnw && (!T.vnw || rem.vnw.d>T.vnw.d || (rem.vnw.d===T.vnw.d && rem.vnw.n>T.vnw.n))){ T.vnw=rem.vnw; n++; }   // neue Verbkarten heute
+  for(const [k,r] of Object.entries(rem.dlg||{})){ const l=(T.dlg=T.dlg||{})[k]; if(!l||r.b>l.b||r.c>l.c){ T.dlg[k]={b:Math.max(r.b,l?l.b:0),c:Math.max(r.c,l?l.c:0)}; n++; } }   // Szenen: bestes Ergebnis
+  for(const [k,r] of Object.entries(rem.tq||{})){ const l=(T.tq=T.tq||{})[k]; if(!l||r[1]>l[1]||(r[1]===l[1]&&r[0]>l[0])){ T.tq[k]=r; n++; } }                                     // Tipps-Fragen: späterer Tag
   return n;
 }
 const mergeRemote=rem=>mergeInto(SRS,rem);
@@ -1574,7 +1582,7 @@ async function finishConnect(){
   await syncNow();
 }
 $('syNow').onclick=()=>syncNow();
-const APP_VERSION='2026-12-28 · 44';
+const APP_VERSION='2026-12-28 · 45';
 function relDay(d){ if(d<0) return 'noch nie gelernt'; const n=today()-d; return n===0?'heute gelernt':n===1?'gestern gelernt':'zuletzt vor '+n+' Tagen'; }
 function renderDiag(){
   $('verInfo').textContent='App '+APP_VERSION;
@@ -1613,7 +1621,7 @@ addEventListener('online',()=>{ if(SYNC&&SYNC.pending) syncNow(); });
 if(SYNC&&SYNC.gist) setTimeout(syncNow,800);
 
 /* --- Lernstand sichern / wiederherstellen --- */
-const BK_KEYS=['q.srs','q.size','q.newcap','q.kind','q.auto','q.level','q.dir','q.minutes','q.ret','q.log','q.exmode','q.order','q.tip','q.vbforms','q.vbsize','q.vbnew','q.vbacc'];
+const BK_KEYS=['q.srs','q.size','q.newcap','q.kind','q.auto','q.level','q.dir','q.minutes','q.ret','q.log','q.exmode','q.order','q.tip','q.vbforms','q.vbsize','q.vbnew','q.vbacc','q.extras','q.trip'];
 function bkStatus(){
   const last=loadJ('q.backup',null), started=Object.keys(SRS.c).length;
   const days=last===null?null:today()-last;
@@ -1702,6 +1710,7 @@ function fixLeechK(){
   if(n){ saveQ(); scheduleSync(); }
 }
 function quizEnter(){ fixLeechK(); spreadBacklog();
+   if($('xtra') && !$('xtra').hidden) return;                 // offene Szene, Tipps-Runde … nicht verlassen
    if(!R || !$('pick').hidden || !$('sum').hidden || !$('empty').hidden){ renderPick(); show('pick'); } }
 
 /* Eigene Parameter: im Hintergrund prüfen, ob eine Neuberechnung fällig ist — nicht mitten in einer Runde */

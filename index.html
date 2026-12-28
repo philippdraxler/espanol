@@ -60,6 +60,7 @@
         <div class="btnrow"><button class="act" id="whoAdd">+ Profil</button><button class="act" id="whoRen">Umbenennen</button><button class="act warn" id="whoDel">Löschen</button></div>
         <p class="shint">Jedes Profil hat eigenen Lernstand, eigene Serie und eigene Einstellungen. Grammatik, Wortschatz und Verbtabellen sind für alle gleich.</p>
       </div>
+      <div class="xrow" id="xrow" hidden></div>
       <div id="weakslot"></div>
       <div class="kindseg" id="kindseg"></div>
       <div id="decklist"></div>
@@ -120,6 +121,20 @@
         <div class="setrow"><span class="seglabel">Tippen</span>
           <div class="seg" id="segtip"><button data-t="off">Aus</button><button data-t="rare">Selten</button><button data-t="often">Öfter</button></div></div>
         <p class="shint" id="tipHint"></p>
+        <div class="setrow"><span class="seglabel">Hörkarten</span>
+          <div class="seg" data-xk="hear"><button data-v="off">Aus</button><button data-v="rare">Selten</button><button data-v="often">Öfter</button><button data-v="all">Alle</button></div></div>
+        <p class="shint" id="hearHint"></p>
+        <div class="setrow"><span class="seglabel">Merkhilfe</span>
+          <div class="seg" data-xk="hint"><button data-v="off">Aus</button><button data-v="leech">Problemkarten</button><button data-v="miss">+ Fehler</button></div></div>
+        <p class="shint" id="hintHint"></p>
+        <div class="store">
+          <h4>Zusätzliche Übungen auf der Startseite</h4>
+          <label class="toggle">Szenen durchspielen <input type="checkbox" data-xk="dlg" switch></label>
+          <label class="toggle">Tipps üben <input type="checkbox" data-xk="tipq" switch></label>
+          <label class="toggle">Reisesätze <input type="checkbox" data-xk="trip" switch></label>
+          <label class="toggle">Sammelalbum <input type="checkbox" data-xk="album" switch></label>
+          <p class="shint">Gilt nur für dieses Profil. Szenen und Tipps-Fragen zählen nicht zu Tagesplan und Serie.</p>
+        </div>
         <div class="store" id="ttsBox" style="margin-top:4px">
           <div class="strow"><span>Sprachausgabe</span><span id="ttsStat">–</span></div>
           <button class="act" id="ttsTest" style="width:100%">Aussprache testen</button>
@@ -185,7 +200,7 @@
           <div class="qtipbtns"><button type="button" class="act" id="qtipno">Weiß ich nicht</button><button type="submit" class="act pri" id="qtipok">Prüfen</button></div>
         </form>
         <div class="qres" id="qres" role="status" hidden></div>
-        <div class="qans" id="qans" hidden><div class="txt" id="qanstxt"></div><div class="qex" id="qaex" hidden></div></div>
+        <div class="qans" id="qans" hidden><div class="txt" id="qanstxt"></div><div class="qex" id="qaex" hidden></div><div class="qhint" id="qhint" hidden></div></div>
       </div>
       <div class="judge" id="rowJudge" hidden>
         <button class="act warn" id="again">Nochmal<small id="iv0"></small></button>
@@ -194,6 +209,8 @@
       </div>
       <button class="skipbtn" id="qskip">Brauche ich nicht</button>
     </section>
+
+    <section class="screen" id="xtra" hidden></section>
 
     <section class="screen" id="empty" hidden>
       <div class="playtop"><button class="back" id="back2">Themen</button><div class="pdeck" id="edeck"></div></div>
@@ -250,10 +267,12 @@
 <script src="examples.js"></script>
 <script src="tipps.js"></script>
 <script src="escenas.js"></script>
+<script src="uebungen.js"></script>
 <script src="app.js"></script>
 <script src="verbcore.js"></script>
 <script src="tipcore.js"></script>
 <script src="verbtrainer.js"></script>
+<script src="extras.js"></script>
 
 </body>
 </html>
