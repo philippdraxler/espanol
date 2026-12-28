@@ -1,4 +1,4 @@
-const CACHE = 'espanol-v52';
+const CACHE = 'espanol-v53';
 const FILES = ['./', './index.html', './style.css', './content.js', './examples.js', './tipps.js', './escenas.js', './uebungen.js', './extras.js', './app.js', './verbcore.js', './tipcore.js', './verbtrainer.js', './fonts/figtree.woff2', './fonts/literata.woff2', './manifest.webmanifest', './icon-180.png', './icon-512.png',
   './opt-worker.js', './fsrs/fsrs_browser.js', './fsrs/fsrs_browser_bg.wasm',
   './fsrs/snippets/wasm-bindgen-rayon-38edf6e439f6d70d/src/workerHelpers.js'];

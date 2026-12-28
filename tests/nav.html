@@ -18,7 +18,7 @@ t('Langes Kapitel: 7 Abschnitte, zu', ev("vis('.body details').length===7&&!vis(
 ev("vis('.body details > summary')[2].click()");
 t('Abschnitt klappt auf, Kapitel bleibt', ev("vis('.body details[open]').length===1&&VIEW.gram.chap==='Objektpronomen'"));
 t('Zurück mindestens 48 px hoch', ev("document.querySelector('.secbar .back').offsetHeight>=48"));
-ev("nav('voc')"); t('Wortschatz: 6 Bereiche und Reisesätze', ev("vis('.secrow').length===6&&vis('#tripBtn').length===1"));
+ev("nav('voc')"); t('Wortschatz: 7 Bereiche und Reisesätze', ev("vis('.secrow').length===7&&vis('#tripBtn').length===1"));
 ev("nav('gram')"); t('Tabwechsel behält das Kapitel', ev("refTitle.textContent==='Objektpronomen'"));
 ev("bk()"); t('Zurück zum Bereich', ev("refTitle.textContent==='Satzbau'&&vis('#ref > details').length===4")); ev("bk()"); t('Zurück zur Übersicht', ev("vis('.secrow').length===5"));
 ev("document.querySelector('.secrow[data-sec^=Tipps]').click()"); t('Tipps: alle Kapitel, 4 Zwischentitel', ev("vis('#ref > details').length===TIPPS.length&&vis('.parthead').length===4"));

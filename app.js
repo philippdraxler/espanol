@@ -145,7 +145,8 @@ const VIEW={gram:{sec:null,chap:null,y:[0,0]},voc:{sec:null,chap:null,y:[0,0]}};
 const TABNAME={gram:'Grammatik',voc:'Wortschatz'};
 const SECSUB={'Grundlagen':'Aussprache, Personalpronomen','Verben':'Präsens, Vergangenheit, Imperativ','Substantive & Adjektive':'Artikel, Plural, Steigerung','Satzbau':'Objektpronomen, gustar, por/para',[TT]:'Faustregeln, Redewendungen, falsche Freunde',
   'A1 · Grundwortschatz':'Begrüßung, Ort, Zeit, Farben','A1 · Zahlen, Datum, Uhrzeit':'Auch Jahreszeiten und Wetter','A1–A2 · Situationen':'Restaurant, Unterkunft, Notfall','A2 · Ausdrucksweise':'Redewendungen, Tico-Spanisch',
-  'Aufbau A2 · Menschen & Alltag':'Gefühle, Beruf, Wohnen, Küche','Aufbau B1 · Reise & Gespräch':'Mietwagen, Tiere, Probleme lösen'};
+  'Aufbau A2 · Menschen & Alltag':'Gefühle, Beruf, Wohnen, Küche','Aufbau B1 · Reise & Gespräch':'Mietwagen, Tiere, Probleme lösen',
+  'Aufbau B1 · Alltag & Welt':'Kleidung, Studium, Nachrichten, Kultur'};
 const secName=g=>g.replace(/^.*? · /,''), secLvl=g=>g.includes(' · ')?g.split(' · ')[0]:'';
 const secsEl=document.createElement('div'); secsEl.id='secs'; ref.before(secsEl);
 const secBar=document.createElement('div'); secBar.className='secbar'; secBar.hidden=true; secBar.innerHTML='<button type="button" class="back"></button>';
@@ -763,7 +764,8 @@ const PATH_ORDER=[
   'w:Redewendungen','w:Tico-Spanisch','s:Redewendungen & Tico',
   'w:Zeitangaben & Häufigkeit','w:Gefühle & Stimmung','w:Menschen beschreiben','w:Freizeit & Sport',
   'w:Küche & Speisen','w:Wohnen & Haushalt','w:In der Stadt','w:Handy & Technik','w:Beruf & Arbeitsalltag',
-  'w:Mit dem Mietwagen','w:Tiere & Natur Costa Ricas','w:Probleme lösen','w:Meinung & Gespräch'];
+  'w:Mit dem Mietwagen','w:Tiere & Natur Costa Ricas','w:Probleme lösen','w:Meinung & Gespräch',
+  'w:Kleidung & Mode','w:Schule & Studium','w:Beziehungen & Feste','w:Kultur & Medien','w:Bank, Post & Behörden','w:Wichtige Verben B1','w:Gedanken verknüpfen','w:Nachrichten & Gesellschaft','w:Umwelt & Klima'];
 const PATH_LES=12;
 const PATH=(()=>{                                   // {les:[{deck,part,parts,lv,keys}], at:Map key→{pos,les}}
   const id=d=>d.kind+':'+d.name, rank=d=>{const i=PATH_ORDER.indexOf(id(d)); return i<0?PATH_ORDER.length:i;};
@@ -1699,7 +1701,7 @@ async function finishConnect(){
   await syncNow();
 }
 $('syNow').onclick=()=>syncNow();
-const APP_VERSION='2026-12-28 · 52';
+const APP_VERSION='2026-12-28 · 53';
 function relDay(d){ if(d<0) return 'noch nie gelernt'; const n=today()-d; return n===0?'heute gelernt':n===1?'gestern gelernt':'zuletzt vor '+n+' Tagen'; }
 function renderDiag(){
   $('verInfo').textContent='App '+APP_VERSION;
