@@ -391,10 +391,12 @@ function logLoad(){
 }
 function logSave(){
   const L=logLoad();
-  for(let i=0;i<8;i++){
-    try{ localStorage.setItem(nsk('q.log'),JSON.stringify(L)); return; }
-    catch(e){ if(L.e.length<200) return; L.e.splice(0,Math.ceil(L.e.length*.1)); }   // Speicher voll: älteste 10 % opfern
-  }
+  const put=()=>{ try{ localStorage.setItem(nsk('q.log'),JSON.stringify(L)); return true; }catch(e){ return false; } };
+  if(put()) return;
+  for(let sn=loadJ('q.snaps',[]); sn.length>1;){             // Speicher voll: zuerst ältere Wiederherstellungspunkte opfern (einer bleibt)
+    sn=sn.slice(0,-1); try{ localStorage.setItem(nsk('q.snaps'),JSON.stringify(sn)); }catch(e){} if(put()) return; }
+  for(let i=0;i<8 && L.e.length>=200;i++){ L.e.splice(0,Math.ceil(L.e.length*.1)); if(put()) return; }   // dann die ältesten 10 %
+  storeFull();                                               // nie still verlieren
 }
 function logReview(key,t,G,el,mode,toEs,ms){
   const L=logLoad(); let ki=LOGIX.get(key);
@@ -592,7 +594,7 @@ function rescheduleFromLog(){
    Auslöser: ab OPT_MIN Bewertungen, dann bei jeder Verdopplung oder nach OPT_DAYS Tagen (+200 Bewertungen).
    SRS.w Parameter · SRS.wu Zeitpunkt der Änderung (entscheidet beim Abgleich) · SRS.wauto false = Automatik aus ·
    SRS.wi Angaben zur letzten Übernahme (Anzeige). Auslöserstand je Gerät in q.opt {day,n,err,ok}. */
-const OPT_MIN=1000, OPT_DAYS=30;
+const OPT_MIN=1000, OPT_DAYS=30, OPT_EV=100, OPT_EV_CMP=200;    // OPT_EV auswertbare Wiederholungen, OPT_EV_CMP für den Vergleich mit eigenen Werten
 let optBusy=false;
 const validW=w=>Array.isArray(w)&&w.length===21&&w.every(Number.isFinite);
 function optSeqs(){                       // vollständige Kartenverläufe (erste Abfrage im Protokoll = neue Karte)
@@ -607,6 +609,10 @@ function optSeqs(){                       // vollständige Kartenverläufe (erst
       if(q){ q.days.push(d); q.g.push(G); } }); });
   return seqs;
 }
+const optNeed=()=>validW(SRS.w)?OPT_EV_CMP:OPT_EV;
+function optEvN(seqs=optSeqs()){          // auswertbare Wiederholungen: über eine Tagesgrenze, Vorgeschichte bekannt
+  return seqs.reduce((a,q)=>a+q.days.filter((d,i)=>i&&d-q.days[i-1]>=1).length,0); }
+const optLost=()=>validW(SRS.w) && (SRS.wi||{}).src!=='hand' && (SRS.wi||{}).n>logLoad().e.length;   // Protokoll kürzer als bei der Übernahme: Umzug, neues Gerät
 function optItems(seqs,maxDay){           // Eingabe für computeParameters: jeder Verlauf bis zu einer Wiederholung über eine Tagesgrenze
   const r=[],t=[],l=[],c=[];
   seqs.forEach(q=>{ const dt=q.days.map((d,i)=>i?d-q.days[i-1]:0);
@@ -639,9 +645,9 @@ function optFit(D){
 }
 function optDue(){
   const N=logLoad().e.length, t=today(), o=loadJ('q.opt',{});
-  if(SRS.wauto===false || N<OPT_MIN) return false;
+  if(SRS.wauto===false || (N<OPT_MIN && !optLost())) return false;     // nach Protokollverlust nicht erst wieder 1000 abwarten
   if(o.err && o.day===t) return false;                                     // Fehler: frühestens morgen erneut
-  if(!o.n) return true;
+  if(!o.n) return optEvN()>=optNeed();
   return N>=2*o.n || (t-o.day>=OPT_DAYS && N>=o.n+200);
 }
 /* Rechnet und übernimmt, wenn besser. Ergebnis: {ok, ll0, ll1, test, n, items, moved} oder Fehler */
@@ -652,7 +658,7 @@ async function optimize(src){
   try{
     const seqs=optSeqs(), cur=fw().slice();
     const ds=[]; seqs.forEach(q=>q.days.forEach((d,i)=>{ if(i && d-q.days[i-1]>=1) ds.push(d); })); ds.sort((a,b)=>a-b);
-    if(ds.length<100) throw new Error('erst '+ds.length+' auswertbare Wiederholungen, nötig sind 100');
+    if(ds.length<OPT_EV) throw new Error('erst '+ds.length+' auswertbare Wiederholungen, nötig sind '+optNeed());
     const cut=ds[Math.floor(ds.length*.8)], nTest=ds.filter(d=>d>=cut).length;
     let ll0=null, ll1=null, test=0, ok=true;
     const tol=ds.length<((SRS.wi||{}).items||0)?0:.002;       // weniger Daten als bei der letzten Übernahme: nur bei echter Verbesserung
@@ -661,7 +667,7 @@ async function optimize(src){
       if(!validW(wT)) throw new Error('Optimierer lieferte ungültige Werte');
       const a=optLoss(cur,seqs,cut), b=optLoss(wT,seqs,cut);
       ll0=a.ll; ll1=b.ll; test=a.n; ok=b.ll<=a.ll+tol;
-    }else if(validW(SRS.w)) throw new Error('erst '+ds.length+' auswertbare Wiederholungen, für den Vergleich mit deinen jetzigen Werten sind etwa 200 nötig');
+    }else if(validW(SRS.w)) throw new Error('erst '+ds.length+' auswertbare Wiederholungen, für den Vergleich mit deinen jetzigen Werten sind etwa '+OPT_EV_CMP+' nötig');
     let w=null;
     if(ok){
       w=await optFit(optItems(seqs,Infinity));
@@ -1150,13 +1156,14 @@ function optRender(){
   else s.push(N<OPT_MIN ? 'Ab '+OPT_MIN+' Bewertungen rechnet die App aus deinem Abfrageprotokoll eigene Werte aus (jetzt '+N+').'
     : 'Dein Protokoll hat '+N+' Bewertungen — genug für eigene Werte.');
   const fresh=(o.ts||0)>(SRS.wu||0);
-  const lost=own && wi.src!=='hand' && wi.n>N;                 // Protokoll kürzer als bei der Übernahme: Umzug oder neues Gerät
-  if(lost) s.push('Auf diesem Gerät '+(N?'liegen nur '+N+' Bewertungen (seit '+fmtDay(logLoad().e[0][0])+')':'liegt noch kein Protokoll')
-    +', die früheren fehlen. Deine Werte gelten weiter. Für eine neue Berechnung unten bei „Lernstand als Datei“ das alte Protokoll ergänzen.');
-  if(o.err && fresh) s.push('Letzte Berechnung am '+fmtDay(o.day)+' nicht möglich: '+o.err+'.');
+  const lost=optLost(), ev=optEvN(), few=ev<optNeed() && (lost || N>=OPT_MIN);
+  if(lost) s.push('Das Protokoll auf diesem Gerät '+(N?'beginnt erst am '+fmtDay(logLoad().e[0][0]):'ist noch leer')+', das frühere fehlt. Deine Werte gelten weiter.');
+  if(few) s.push('Stand jetzt: '+N+' Bewertungen, davon '+ev+' von '+optNeed()+' nötigen auswertbar. Es zählen nur Wiederholungen an einem späteren Tag bei Karten, deren erste Abfrage im Protokoll steht'
+    +(lost?'. Schneller geht es unten mit „Altes Protokoll ergänzen“.':'.'));
+  if(o.err && fresh && !/auswertbare/.test(o.err)) s.push('Letzte Berechnung am '+fmtDay(o.day)+' nicht möglich: '+o.err+'.');
   else if(o.ok===false && o.ll0!=null && fresh) s.push('Letzte Berechnung am '+fmtDay(o.day)+': keine Verbesserung ('+llText(o.ll0,o.ll1)+'), Werte behalten.');
   if(!auto) s.push('Automatik aus.');
-  else if(o.n && N>=OPT_MIN) s.push('Nächste Berechnung bei '+(2*o.n)+' Bewertungen oder ab '+fmtDay(o.day+OPT_DAYS)+'.');
+  else if(o.n && N>=OPT_MIN && !few) s.push('Nächste Berechnung bei '+(2*o.n)+' Bewertungen oder ab '+fmtDay(o.day+OPT_DAYS)+'.');
   $('optHint').textContent=s.join(' ');
   $('optAuto').checked=auto;
   $('optNow').disabled=optBusy; $('optDef').disabled=optBusy||!own;

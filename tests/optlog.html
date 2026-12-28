@@ -20,9 +20,11 @@ t('Nur neues Protokoll: keine Verläufe (Fehlerbild)', ev('optSeqs().length')===
 // Karten wie aus der Cloud, eigene Werte aus der alten App
 ev(`SRS.w=W_DEF.slice(); SRS.wu=1; SRS.wi={day:today()-45,n:2065,items:866,test:170,ll0:.484,ll1:.475,src:'auto'}; SRS.wauto=true;
   SRS.c={}; E0.concat(E1).forEach(e=>{ SRS.c[e[0]]={b:4,due:today()+3,l:0,s:15.5,d:5,r:e[1],fr:e[1]}; }); optRender()`);
-t('Hinweis auf fehlendes Protokoll', /die früheren fehlen/.test(ev(`$('optHint').textContent`)));
+t('Hinweis auf fehlendes Protokoll', /das frühere fehlt/.test(ev(`$('optHint').textContent`)));
 let err=''; try{ await ev(`optimize('hand')`); }catch(e){ err=e.message; }
 t('Fehler: 0 auswertbar', /erst 0 auswertbare/.test(err));
+t('Anzeige zählt live', /davon 0 von 200/.test(ev(`$('optHint').textContent`)));
+t('Nicht fällig ohne Daten', ev('optDue()')===false);
 const c0=JSON.stringify(j('SRS.c'));
 t('Vorgeschichte fehlt: Planung unberührt', ev('rescheduleFromLog()')===0 && JSON.stringify(j('SRS.c'))===c0);
 
@@ -56,6 +58,16 @@ ev(`LOG=null; localStorage.removeItem(nsk('q.log')); logMerge(E0.filter(e=>e[1]<
 const nW=ev(`optSeqs().reduce((a,q)=>a+q.days.filter((d,i)=>i&&d>q.days[i-1]).length,0)`);
 err=''; try{ await ev(`optimize('hand')`); }catch(e){ err=e.message; }
 t('Wenig Daten ('+nW+'): Werte bleiben', !!err && ev('SRS.wu')===1);
+
+t('Anzeige nachgezogen', new RegExp('davon '+nW+' von 200').test(ev(`$('optHint').textContent`)));
+ev(`localStorage.removeItem(nsk('q.opt')); logMerge(E0.filter(e=>e[1]<today()-47))`);
+t('Nach Protokollverlust ab 200 fällig, nicht erst ab 1000', ev('logLoad().e.length')<1000 && ev('optEvN()')>=200 && ev('optDue()')===true);
+// voller Speicher: Wiederherstellungspunkte weichen, Bewertung bleibt
+ev(`localStorage.setItem(nsk('q.snaps'),JSON.stringify([1,2,3].map(i=>({t:i,r:'x',n:1,s:'y'.repeat(20000)}))));
+  (()=>{ for(const z of [65536,200,1]){ const y='x'.repeat(z); try{ for(let i=0;;i++) localStorage.setItem('fill'+z+'_'+i,y); }catch(e){} } })()`);
+const n0=ev('logLoad().e.length'); ev(`logReview('test',today(),3,-1,0,true,2000)`);
+t('Speicher voll: Bewertung gespeichert', ev(`JSON.parse(localStorage.getItem(nsk('q.log'))).e.length`)===n0+1 && ev(`loadJ('q.snaps',[]).length`)>=1);
+ev(`Object.keys(localStorage).filter(k=>/^fill/.test(k)).forEach(k=>localStorage.removeItem(k)); localStorage.removeItem(nsk('q.snaps'))`);
 
 // vollständig: Berechnung läuft wieder
 ev(`LOG=null; localStorage.removeItem(nsk('q.log')); logMerge(logParse(FULL))`);
