@@ -836,3 +836,10 @@ body.tts #ref .es,body.tts #ref .words b,body.tts #ref td.mono.say{text-decorati
 .tbcard{background:var(--card);border-radius:22px;padding:26px 18px;margin:14px 0;text-align:center} .tbcard .es{display:block;font:500 34px/1.15 var(--lit);color:var(--es);overflow-wrap:anywhere} .tbcard ul{list-style:none;margin:20px 0 0;padding:0} .tbcard li{font-size:19px;padding:6px 0;color:var(--alert);text-decoration:line-through}
 .tbbtn .act{flex:1;min-height:60px;font-size:17px} .tblist .es{color:var(--es)} .tblist li{opacity:.6} .tblist li.ok{opacity:1}
 .simpline{margin:14px 0 0;line-height:1.8}
+
+/* ---------- Wischgesten (wisch.js) ---------- */
+html,body,main,.tripl>.wrap{overflow-x:clip} .qcard{touch-action:pan-y pinch-zoom}
+#swb{position:fixed;top:42%;z-index:60;max-width:62vw;padding:11px 18px;border-radius:24px;background:var(--card);color:var(--soft);font:500 16px/1.25 var(--font);pointer-events:none}
+#swb[hidden]{display:none} #swb.r{left:14px} #swb.l{right:14px}
+#swb.on{background:var(--btn);color:var(--on-btn)} #swb.on.ok{background:var(--ok);color:var(--bg)} #swb.on.bad{background:var(--alert);color:var(--bg)}
+.judge button.swarm{box-shadow:0 0 0 2px var(--pri)}

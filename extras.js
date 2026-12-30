@@ -2,7 +2,7 @@
    Hörmodus, Merkhilfe, Szenen, Tipps üben, Reisesätze, Album. Alles je Profil wählbar (q.extras), Daten in uebungen.js.
    Hörmodus und Merkhilfe ändern in der Abfrage nur die Darstellung; app.js ruft hearWanted/hearCard/hearShow/hintHtml auf.
    Szenen und Tipps-Fragen laufen neben der Vokabelplanung: eigene Felder SRS.dlg und SRS.tq (Abgleich in mergeInto), kein q.log, kein day(), keine Serie. */
-const X_DEF={hear:'off',hint:'leech',dlg:true,tipq:true,album:true,dtxt:'show',sp:true,rd:true,tabu:true,med:false,plv:''};
+const X_DEF={hear:'off',hint:'leech',dlg:true,tipq:true,album:true,dtxt:'show',sp:true,rd:true,tabu:true,med:false,plv:'',swq:true,swn:true};
 let XSTOP=null;                           // räumt den offenen Bildschirm auf (Aufnahme, Uhr), bevor ein anderer kommt
 const xs=()=>({...X_DEF,...loadJ('q.extras',{})});
 function setX(k,v){

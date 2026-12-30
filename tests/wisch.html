@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8"><title>wisch</title><body>
+<iframe id="app" src="../index.html" style="width:390px;height:800px"></iframe>
+<script src="harness.js"></script>
+<script>
+/* Wischgesten mit nachgebauten Berührungen */
+const fr=document.getElementById('app'), wait=ms=>new Promise(r=>setTimeout(r,ms));
+fr.onload=()=>setTimeout(run,300);
+async function run(){
+const w=fr.contentWindow, d=w.document, ev=c=>w.eval(c); w.onerror=m=>t('iframe-Fehler: '+m,false);
+ev("speak=()=>{};window.vis=s=>[...document.querySelectorAll(s)].filter(e=>e.getClientRects().length);window.nav=k=>document.querySelector('nav [data-tab='+k+']').click()");
+/* pts: Wegpunkte [dx,dy] ab Start; liefert, ob die App die Bewegung übernommen hat */
+async function sw(sel,pts,o={}){
+  const el=typeof sel==='string'?ev("vis("+JSON.stringify(sel)+")[0]"):sel, x=o.x??195, y=400; let took=false;
+  const fire=(n,px,py)=>{ const T=new w.Touch({identifier:1,target:el,clientX:px,clientY:py}), end=n==='touchend';
+    const e=new w.TouchEvent(n,{bubbles:true,cancelable:true,touches:end?[]:[T],changedTouches:[T]}); el.dispatchEvent(e); if(e.defaultPrevented) took=true; };
+  fire('touchstart',x,y); let l=[0,0]; for(const p of pts){ fire('touchmove',x+p[0],y+p[1]); l=p; } if(!o.hold){ fire('touchend',x+l[0],y+l[1]); await wait(260); }
+  return took;
+}
+const RE=[[20,2],[80,4],[150,5]], LI=[[-20,2],[-80,4],[-150,5]];
+/* Grammatik */
+t('Übersicht: Wischen tut nichts', !await sw('.secrow',RE)&&ev("vis('.secrow').length===6"));
+ev("goTo('Satzbau',null)"); const L=ev("vis('#ref > details').map(x=>x.dataset.t)");
+ev("goTo('Satzbau',"+JSON.stringify(L[0])+")");
+await sw('#ref .body',LI); t('Links: nächstes Kapitel', ev("VIEW.gram.chap")===L[1]);
+await sw('#ref .body',[[3,30],[60,200]]); t('Senkrecht: nichts', ev("VIEW.gram.chap")===L[1]);
+await sw('#ref .body',[[-20,0],[-50,0]]); t('Kurz gewischt: nichts, Seite steht wieder', ev("VIEW.gram.chap")===L[1]&&ev("ref.style.transform")===''&&ev("swBadge.hidden"));
+await sw('#ref .body',[...LI,[-20,0]]); t('Zurückgezogen: abgebrochen', ev("VIEW.gram.chap")===L[1]);
+await sw('#ref .body',LI,{x:385}); t('Rand gehört dem Browser', ev("VIEW.gram.chap")===L[1]);
+ev("goTo('Satzbau',"+JSON.stringify(L[L.length-1])+")"); await sw('#ref .body',LI); t('Letztes Kapitel: bleibt', ev("VIEW.gram.chap")===L[L.length-1]);
+await sw('#ref .body',RE); t('Rechts: zurück zum Bereich', ev("VIEW.gram.chap===null&&VIEW.gram.sec==='Satzbau'"));
+await sw('#ref > details',RE); t('Rechts: zurück zur Übersicht', ev("VIEW.gram.sec===null"));
+ev("goTo('Satzbau',"+JSON.stringify(L[0])+");window.B=vis('#ref .body')[0];B.insertAdjacentHTML('afterbegin','<div id=wide style=\"overflow-x:auto;width:200px\"><p style=\"width:900px\">x</p></div>')");
+t('Breite Tabelle verschiebt sich selbst', !await sw('#wide p',LI)&&ev("VIEW.gram.chap")===L[0]);
+ev("setX('swn',false)"); await sw('#ref .body',RE); t('Schalter aus: kein Zurück', ev("VIEW.gram.chap")===L[0]); ev("setX('swn',true)");
+/* Reisesätze */
+ev("nav('voc');tripOpen()"); await sw('.tripl .xp',RE); t('Reisesätze: zurück', ev("!document.querySelector('.tripl')&&tab==='voc'"));
+/* Abfrage */
+ev("nav('quiz');tipMode='off';SRS.c={};window.K=allCards().filter(c=>c.key.startsWith('w:')).slice(0,3).map(c=>c.key)");
+ev("startRound('T',()=>allCards().filter(c=>K.includes(c.key)),'normal');window.k0=R.queue[0].key");
+t('Runde läuft', ev("!$('play').hidden&&R.queue.length===3"));
+await sw('#card',RE); t('Vor dem Aufdecken: keine Bewertung', ev("R.queue[0].key===k0&&$('qans').hidden"));
+ev("$('card').click()"); await wait(250);
+await sw('#card',RE,{hold:true}); t('Beim Ziehen: Saß angezeigt', ev("swBadge.textContent==='Saß'&&!swBadge.hidden&&$('got').classList.contains('swarm')"));
+ev("swClear()"); await wait(200); t('Abbruch bewertet nicht', ev("R.queue[0].key===k0&&!SRS.c[k0]"));
+await sw('#card',RE); t('Rechts: Saß', ev("SRS.c[k0].b>0&&R.first===1&&R.queue.length===2&&$('qans').hidden"));
+t('Nächste Karte steht gerade', ev("$('card').style.transform===''&&$('card').style.opacity===''&&swBadge.hidden&&!vis('.swarm').length"));
+ev("window.k1=R.queue[0].key;$('card').click()"); await sw('#card',LI);
+t('Links: Nochmal, Karte kommt wieder', ev("SRS.c[k1].l===1&&R.queue.length===2&&R.queue[1].key===k1&&R.queue[1].redo===1"));
+t('Protokoll: genau zwei Bewertungen, 3 und 1', ev("logLoad().e.slice(-2).map(x=>x[2]).join()")==='3,1' && ev("logLoad().e.length")===2);
+ev("setX('swq',false);window.k2=R.queue[0].key;$('card').click()"); await sw('#card',RE); t('Schalter aus: keine Bewertung', ev("R.queue[0].key===k2")); ev("setX('swq',true)");
+/* Zusätzliche Bildschirme */
+ev("tqList()"); await sw('#xtra .xp',RE); t('Tipps-Liste: zurück zur Startseite', ev("!$('pick').hidden"));
+ev("tqChapter(TIPQ[0].t)"); await sw('#xtra .tqcard',RE); t('Laufende Fragen: Wischen verlässt nicht', ev("!!vis('.tqcard').length"));
+ev("vis('.tqo button').find(b=>b.dataset.i==='0').click()"); const q1=ev("vis('.qcount')[0].textContent"); await sw('#xtra .tqcard',LI); t('Beantwortet: links = Weiter', ev("vis('.qcount')[0].textContent")!==q1&&!ev("$('tqn')"));
+done();
+}
+</script>

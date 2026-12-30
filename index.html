@@ -143,6 +143,13 @@
           <label class="toggle">Medizinische Kapitel und Szenen <input type="checkbox" data-xk="med" switch></label>
           <p class="shint">Anamnese, Prämedikation, OP und Notfall als eigene Stufe „Med“, im Wortschatz, in den Szenen und beim Sprechen. Gilt nur für dieses Profil. Ausschalten blendet die Karten aus, ihr Lernstand bleibt.</p>
         </div>
+        <div class="store">
+          <h4>Wischgesten</h4>
+          <label class="toggle">Karten bewerten <input type="checkbox" data-xk="swq" switch></label>
+          <p class="shint">Nach dem Aufdecken: nach rechts wischen heißt Saß, nach links Nochmal. Knapp bleibt ein Knopf.</p>
+          <label class="toggle">Blättern und zurück <input type="checkbox" data-xk="swn" switch></label>
+          <p class="shint">Nach rechts wischen geht zurück. Nach links geht es weiter: zum nächsten Kapitel oder zur nächsten Frage. Gilt nur für dieses Profil.</p>
+        </div>
         <div class="store" id="ttsBox" style="margin-top:4px">
           <div class="strow"><span>Sprachausgabe</span><span id="ttsStat">–</span></div>
           <button class="act" id="ttsTest" style="width:100%">Aussprache testen</button>
@@ -286,6 +293,7 @@
 <script src="verbtrainer.js"></script>
 <script src="extras.js"></script>
 <script src="praxis.js"></script>
+<script src="wisch.js"></script>
 
 </body>
 </html>

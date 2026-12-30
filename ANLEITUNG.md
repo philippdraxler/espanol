@@ -47,12 +47,18 @@ Der Tab **Konjugieren** übt Verbformen: Du tippst alle Personen einer Form (z. 
 - **Tageslimit:** eigene Zahl neuer Karten pro Tag (Standard 2) und eigene Rundengröße (Standard 5); sie hängen nicht am Zeitbudget der Vokabelabfrage.
 - Die Serie zählt mit, Trefferquote und Abfrageprotokoll bleiben bei den Vokabeln. Der Lernstand wird wie alles andere synchronisiert und gesichert.
 
+## Wischgesten
+
+- **Abfrage**, nach dem Aufdecken: nach rechts = *Saß*, nach links = *Nochmal*. *Knapp* bleibt ein Knopf.
+- **Sonst:** nach rechts = zurück, nach links = nächstes Kapitel bzw. nächste Frage.
+- Ausgelöst wird beim Loslassen; wer den Finger zurückzieht, bricht ab. Beides lässt sich in den Einstellungen der Abfrage je Profil abschalten.
+
 ## Aktualisieren
 
 Neue Datei mit gleichem Namen hochladen und überschreiben. Damit der Service Worker
 die neue Fassung ausliefert, in `sw.js` die erste Zeile hochzählen:
 
-    const CACHE = 'espanol-v55';
+    const CACHE = 'espanol-v56';
 
 Ohne diese Änderung bleibt auf dem iPhone die alte Fassung im Zwischenspeicher.
 

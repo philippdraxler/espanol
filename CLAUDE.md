@@ -15,10 +15,11 @@ Statische PWA für GitHub Pages, kein Build-Schritt, keine Abhängigkeiten.
 | `extras.js` | Hörkarten, Merkhilfe, Szenen, Tipps üben, Album, Reisesätze (Knopf im Tab Wortschatz); Schalter je Profil in `q.extras` | bei Änderungen daran, vorher `docs/abfrage-und-trainer.md` |
 | `textos.js` | Daten für das freie Üben: `SPRECH`, `LESE` (mit `LWORT`, `LWFORM`), `TABU`; Aufbau steht im Dateikopf | nur bei Inhaltsänderung |
 | `praxis.js` | Sprechaufgabe, Lesetexte mit eigenen Karten, Umschreiben zu zweit | bei Änderungen daran, vorher `docs/abfrage-und-trainer.md` |
+| `wisch.js` | Wischgesten: `swActs` legt je Bildschirm fest, was rechts und links bedeuten; Schalter `swq`, `swn` in `q.extras` | bei neuen Bildschirmen mit Zurück- oder Weiter-Knopf |
 | `verbcore.js` | Verbtrainer, reine Logik: Formen aus `VERBS` lesen (`vtCards`), Antwort prüfen (`vtCheck`), Bewertungsstufe (`vtGradeOf`) | bei Änderungen am Trainer |
 | `tipcore.js` | Tippkarten, reine Logik: getipptes Wort prüfen (`tipCheck` → ok · near · wrong), Eignung (`tipEligible`) | bei Änderungen an den Tippkarten |
 | `verbtrainer.js` | Verbtrainer, Planung (`vtPlan`, `vtGrade`) und Übungsbildschirm (Tab „Konjugieren“) | bei Änderungen am Trainer |
-| `tests/` | Testseiten (`verbcore`, `verbstate`, `verbui`, `verbregress`, `tipcore`, `tipstate`, `tipui`, `extras`, `praxis`, `nav`, `optlog`, `verlauf`, `sw`), siehe unten | beim Ändern von Trainer oder Tippkarten laufen lassen |
+| `tests/` | Testseiten (`verbcore`, `verbstate`, `verbui`, `verbregress`, `tipcore`, `tipstate`, `tipui`, `extras`, `praxis`, `nav`, `wisch`, `optlog`, `verlauf`, `sw`), siehe unten | beim Ändern von Trainer oder Tippkarten laufen lassen |
 | `sw.js` | Service Worker | bei Änderungen an Dateiliste/Caching |
 | `opt-worker.js` | Worker für den FSRS-Optimierer | selten |
 | `fsrs/` | fsrs-browser 6.6 (WASM, angepasst, siehe `fsrs/LIESMICH.md`) | nie von Hand ändern |
@@ -31,6 +32,7 @@ Statische PWA für GitHub Pages, kein Build-Schritt, keine Abhängigkeiten.
 - Lernstand und Planung (`SRS`, FSRS-6, Abgleich, `q.log`, Problemkarten, Tagesplan, Optimierer): vor Änderungen `docs/lernlogik.md` lesen. Immer beachten: neue `SRS`-Felder in den Abgleich (`mergeInto`, `cardNewer`) aufnehmen; nach Regel- oder Parameteränderung `rescheduleFromLog()`; `q.log` nie in Gist oder Wiederherstellungspunkte; `q.*`-Schlüssel haben je Profil das Präfix `P:<id>:`.
 - Grammatik und Wortschatz: Übersicht (`#secs`) → Bereich → Kapitel, Zustand je Tab in `VIEW`, Wechsel nur über `goTo(bereich,kapitel)`. Bereich = `g` aus den Daten (`secOf`), Stufe eines Wortschatzkapitels steht im Gruppennamen (`Aufbau B1 · …`), siehe `docs/lernlogik.md`. Untertitel in `SECSUB`: bei neuem oder umbenanntem Bereich nachziehen. Bereiche mit Zwischentiteln (`g` = „Bereich: Zwischentitel“) stehen in `MULTI`. `p.words` im Wortschatz wird nur in der Anzeige zur Liste (`wordList`). Lange Kapitel: Abschnitte als `<details>` im Kapitel-HTML; Kapitel selbst daher immer mit `#ref > details` ansprechen. Test: `tests/nav.html`.
 - Hinweise (Falle, Merke, Tico) stehen direkt an der Stelle, zu der sie gehören, nicht gesammelt am Kapitelende: `tr.nr` / `li.nr` unter der Zeile, sonst nach dem Absatz; in `tipps.js` einfach `note(…)` zwischen die Zeilen von `tab` / `dtab` / `ph` setzen (`dtab` = erste Spalte Deutsch, Spanisch mit `E(…)`; bei `tab` nie als erste Zeile, die gibt die Spaltenzahl vor). Ein Kasten = ein Gedanke.
+- Wischgesten (`wisch.js`): drücken nur vorhandene Knöpfe, nie eigene Bewertungs- oder Navigationslogik. Laufende Übungen und Aufnahmen stehen in `SW_KEEP`, dort verlässt Wischen den Bildschirm nicht.
 - Beispielsätze, Tippkarten, Verbtrainer: vor Änderungen `docs/abfrage-und-trainer.md` lesen. Immer beachten: Beispielsätze und Tippkarten ändern nur Darstellung bzw. Bewertungsvorschlag, Karte, Planung und Protokoll bleiben gleich; `vb:`-Karten stehen nicht in `allCards()`, `q.log`, `day()`.
 
 ## Prüfen ohne iPhone
@@ -43,6 +45,7 @@ Im Projektordner `python -m http.server 8765`, dann je Seite `chrome --headless=
 - `extras` (zusätzliche Übungen, auch Datenprüfung: Kapiteltitel in `TIPQ`/`TIPLINK` müssen in `TIPPS` stehen)
 - `praxis` (Sprechen, Lesen, eigene Karten, Umschreiben, Klinik-Stufe, Subjuntivo Imperfecto; prüft auch, dass jedes Wort der Lesetexte nachschlagbar ist)
 - `nav` (Grammatik und Wortschatz: Ebenen, Zurück, Suche, Wortlisten; Abfrage: Stufen A1–B2)
+- `wisch` (Wischgesten mit nachgebauten Berührungen: bewerten, abbrechen, blättern, Scrollen, Tabellen, Schalter)
 - `verlauf` (Protokoll aus dem Gist-Verlauf nachrechnen, mit nachgebautem Gist; ebenfalls echte Zeit)
 - `optlog` (Protokoll ergänzen, Lücken im Protokoll, Optimierer nach Protokollverlust); rechnet im Worker, daher mit echter Zeit öffnen (z. B. Playwright), nicht mit `--virtual-time-budget`
 - Tippkarten: `tipcore` (Prüflogik), `tipstate` (Auswahl `tipWanted`/`tipAnswer`), `tipui` (Bedienung, auch im Modus „Im Satz“)
