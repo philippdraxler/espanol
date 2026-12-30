@@ -343,6 +343,38 @@ note('Merke','Drei Sätze, die du sofort brauchen kannst: <span class="es">¡Que
 '<p>Und nur, wenn sich das <b>Subjekt ändert</b>. Bleibt es gleich, reicht der Infinitiv:</p>'+
 ph([['Quiero ir.','Ich will gehen. (ich – ich)'],['Quiero que usted vaya.','Ich will, dass Sie gehen. (ich – Sie)']])},
 
+{g:G,t:'Irreale Sätze: wenn ich wäre, hätte, könnte',h:
+'<p>Drei Sorten von „wenn“. Entscheidend ist, <b>wie wahrscheinlich</b> die Sache ist.</p>'+
+tab(['Beispiel','wenn-Teil','anderer Teil'],[
+['Si llueve, me quedo.','<b>möglich:</b> Präsens','Präsens oder Futur'],
+['Si lloviera, me quedaría.','<b>unwahrscheinlich oder ausgedacht:</b> Subjuntivo Imperfecto','Konditional'],
+['Si hubiera llovido, me habría quedado.','<b>vorbei und nicht passiert:</b> <i>hubiera</i> + Partizip','<i>habría</i> + Partizip'],
+note('Falle','Deutsch sagt oft zweimal „würde“ oder „hätte“, Spanisch wechselt die Form. Merkvers: <b>Nach <i>si</i> steht nie <i>-ría</i>.</b>')])+
+'<p><b>Die Form</b> kommt immer aus der <i>ellos</i>-Form des Indefinido: <i>-ron</i> weg, <i>-ra</i> dran.</p>'+
+tab(['tener','Deutsch'],[['yo tuviera','ich hätte'],['tú tuvieras','du hättest'],['él, usted tuviera','er hätte, Sie hätten'],['nosotros tuviéramos','wir hätten'],['vosotros tuvierais','ihr hättet'],['ellos, ustedes tuvieran','sie hätten, ihr hättet']])+
+'<p><b>Diese acht brauchst du ständig:</b></p>'+
+tab(null,[['fuera','wäre (ser), ginge (ir)'],['estuviera','wäre (estar)'],['tuviera','hätte'],['pudiera','könnte'],['supiera','wüsste'],['quisiera','wollte, möchte'],['hiciera','machte, täte'],['hubiera','hätte (Hilfsverb), gäbe es']])+
+'<p><b>Ohne <i>si</i>, gleiche Form:</b></p>'+
+ph([['Ojalá pudiera quedarme.','Könnte ich doch bleiben!'],
+note('Merke','<i>Ojalá pueda</i>: hoffentlich kann ich, es ist noch offen. <i>Ojalá pudiera</i>: könnte ich doch, es geht wohl nicht.'),
+['Habla como si fuera de aquí.','Er spricht, als wäre er von hier.'],['Yo que usted, no lo haría.','An Ihrer Stelle würde ich es nicht tun.'],['Si no fuera por usted, estaríamos perdidos.','Ohne Sie wären wir verloren.'],['¿Y si fuéramos al mar?','Und wenn wir ans Meer führen?']])},
+
+{g:G,t:'„Er sagte, dass …“: indirekte Rede',h:
+'<p>Steht das Verb des Sagens in der Vergangenheit (<i>dijo, me contó, preguntó</i>), rückt alles eine Zeit zurück.</p>'+
+tab(['gesagt','wiedergegeben','Regel'],[
+['«Estoy cansado.»',E('Dijo que estaba cansado.'),'Präsens → Imperfecto'],
+note('Falle','Das deutsche „er sei müde“ verleitet zum Subjuntivo. Beim bloßen Berichten steht er im Spanischen <b>nie</b>.'),
+['«Llegué ayer.»',E('Dijo que había llegado el día anterior.'),'Indefinido → <i>había</i> + Partizip'],
+['«Lo llamaré.»',E('Dijo que me llamaría.'),'Futur → Konditional'],
+['«Espere aquí.»',E('Me dijo que esperara ahí.'),'Aufforderung → Subjuntivo Imperfecto'],
+note('Merke','Genau hier entscheidet die Form über den Sinn: <span class="es">Dijo que venía</span> er sagte, er komme. <span class="es">Dijo que viniera</span> er sagte, ich solle kommen.'),
+['«¿Tiene hambre?»',E('Me preguntó si tenía hambre.'),'Ja-Nein-Frage → <i>si</i>'],
+['«¿Dónde vive?»',E('Me preguntó dónde vivía.'),'Fragewort bleibt, mit Akzent']])+
+'<p><b>Auch Zeit und Ort wandern mit:</b></p>'+
+tab(null,[['hoy → ese día','heute → an dem Tag'],['ayer → el día anterior','gestern → am Tag davor'],['mañana → al día siguiente','morgen → am nächsten Tag'],['aquí → ahí, allí','hier → dort']])+
+'<p><b>Gilt das Gesagte noch,</b> bleibt die Zeit oft stehen: <i>Me dijo que es médico.</i></p>'+
+ph([['Me contó que se había casado.','Sie hat mir erzählt, dass sie geheiratet hat.'],['Me pidió que le ayudara.','Er bat mich, ihm zu helfen.'],['Dicen que va a llover.','Es soll regnen. (Präsens: nichts rückt)']])},
+
 {g:W,t:'Deutsche Wörter ohne Gegenstück',h:
 '<p>Für diese Wörter gibt es keine Vokabel, sondern eine Konstruktion.</p>'+
 '<p><b>werden</b> — je nachdem, wie die Veränderung kommt</p>'+

@@ -92,7 +92,7 @@ function unlockTTS(){
 }
 document.addEventListener('touchend',unlockTTS,{passive:true});
 document.addEventListener('click',unlockTTS);
-function speak(text,el,rate){
+function speak(text,el,rate,cb){            // cb: nach dem regulären Ende (Vorlesen Satz für Satz)
   if(!TTS||!text) return;
   if(!esVoice) pickVoice();
   const t=text.replace(/\s*[\/·]\s*/g,', ').replace(/\s+/g,' ').trim();   // „a / b" → „a, b": kurze Sprechpause
@@ -104,7 +104,7 @@ function speak(text,el,rate){
     let started=false;
     const done=()=>{ if(el) el.classList.remove('speaking'); if(utt===u) utt=null; };
     u.onstart=()=>{ started=true; ttsLast={ok:true,msg:esVoice?esVoice.name+' ('+esVoice.lang+')':'Standardstimme (es-MX)'}; };
-    u.onend=done;
+    u.onend=()=>{ const mine=utt===u; done(); if(cb&&mine) cb(); };
     u.onerror=e=>{ ttsLast={ok:false,msg:'Fehler: '+(e&&e.error||'unbekannt')}; done(); };
     if(el) el.classList.add('speaking');
     speechSynthesis.speak(u);
@@ -138,6 +138,9 @@ ref.addEventListener('click',e=>{
   speak(c.textContent.trim(),el);
 });
 
+/* Klinik-Spanisch eingeschaltet? Steht so früh, weil schon die Kapitelübersicht danach fragt; Rest bei MEDL */
+let MED=(()=>{ try{ return !!(JSON.parse(store.get('q.extras')||'{}')||{}).med; }catch(e){ return false; } })();
+
 /* ===================== Bereiche und Kapitel =====================
    Grammatik und Wortschatz haben drei Ebenen: Übersicht (#secs) → Bereich → Kapitel. VIEW merkt je Tab, wo man ist.
    Alle Kapitel stehen immer als <details> in #ref; applyFilter blendet ein, was zur Ebene gehört. Bei der Suche gilt die Ebene nicht. */
@@ -146,7 +149,7 @@ const TABNAME={gram:'Grammatik',voc:'Wortschatz'};
 const SECSUB={'Grundlagen':'Aussprache, Personalpronomen','Verben':'Präsens, Vergangenheit, Imperativ','Substantive & Adjektive':'Artikel, Plural, Steigerung','Satzbau':'Objektpronomen, gustar, por/para',[TT]:'Faustregeln, Redewendungen, falsche Freunde',[FS]:'Umschreiben, nachfragen, Akzent, Alltag',
   'A1 · Grundwortschatz':'Begrüßung, Ort, Zeit, Farben','A1 · Zahlen, Datum, Uhrzeit':'Auch Jahreszeiten und Wetter','A1–A2 · Situationen':'Restaurant, Unterkunft, Notfall','A2 · Ausdrucksweise':'Redewendungen, Tico-Spanisch',
   'Aufbau A2 · Menschen & Alltag':'Gefühle, Beruf, Wohnen, Küche','Aufbau B1 · Reise & Gespräch':'Mietwagen, Tiere, Probleme lösen',
-  'Aufbau B1 · Alltag & Welt':'Kleidung, Studium, Nachrichten, Kultur','Aufbau B2 · Diskutieren & Nuancen':'Argumente, Verantwortung, Gefühle'};
+  'Aufbau B1 · Alltag & Welt':'Kleidung, Studium, Nachrichten, Kultur','Aufbau B2 · Diskutieren & Nuancen':'Argumente, Verantwortung, Gefühle','Med · Anästhesie & Notfall':'Anamnese, Aufklärung, OP, Intensiv'};
 const secName=g=>g.replace(/^.*? · /,''), secLvl=g=>g.includes(' · ')?g.split(' · ')[0]:'';
 const secsEl=document.createElement('div'); secsEl.id='secs'; ref.before(secsEl);
 const secBar=document.createElement('div'); secBar.className='secbar'; secBar.hidden=true; secBar.innerHTML='<button type="button" class="back"></button>';
@@ -178,7 +181,7 @@ function renderJump(){
   secsEl.hidden = !V || term || !!V.sec;
   if(!secsEl.hidden){
     secsEl.innerHTML='';
-    [...new Set(heads.map(h=>h.dataset.sec))].forEach(g=>{
+    [...new Set(heads.map(h=>h.dataset.sec))].filter(g=>MED||!/^Med ·/.test(g)).forEach(g=>{
       const n=document.querySelectorAll('#ref > details.'+tab+'[data-sec="'+g+'"]').length, b=document.createElement('button'), l=secLvl(g);
       b.type='button'; b.className='secrow'; b.dataset.sec=g;
       b.innerHTML='<span class="secn"><b>'+secName(g)+'</b><small>'+(SECSUB[g]||'')+'</small></span><span class="secc">'+(l?l+' · ':'')+n+'</span>';
@@ -230,7 +233,7 @@ function applyFilter(){
   document.querySelectorAll('#ref > details').forEach(d=>{
     d.classList.remove('show');
     const inTab = d.classList.contains(tab);
-    if(!inTab){d.style.display='none';return}
+    if(!inTab || (!MED && /^Med ·/.test(d.dataset.sec))){d.style.display='none';return}
     if(cleared) d.querySelectorAll('details').forEach(x=>x.open=false);
     if(!term && V){                                     // nur, was zur Ebene gehört
       const on = V.chap ? d.dataset.t===V.chap : d.dataset.sec===V.sec;
@@ -453,8 +456,9 @@ const EX_HINT={
   show:'Wie bisher; nach dem Aufdecken erscheint ein Beispielsatz mit Übersetzung.',
   cloze:'Ins Spanische: deutscher Satz mit markiertem Wort — selbst ins Spanische übersetzen, der spanische Satz erscheint erst nach dem Aufdecken. Ins Deutsche: spanischer Satz, das markierte Wort übersetzen. Zwei Sätze pro Wort wechseln sich ab.'};
 const EXD=typeof EX==='object'?EX:{};
+const myEx=k=>{ const m=(SRS.my||{})[k]; return m&&m.s?[[m.s,m.t+' · ['+m.de+']']]:null; };      // eigene Karte aus einem Lesetext: ihr Satz
 function exPick(c){                       // abwechselnd nach Zahl der Lerntage dieser Karte; am selben Tag immer derselbe Satz
-  const L=EXD[c.key]; if(!L||!L.length) return null;
+  const L=EXD[c.key]||myEx(c.key); if(!L||!L.length) return null;
   const Lg=logLoad(), ki=LOGIX.get(c.key), t=today(), days=new Set();
   if(ki!==undefined) for(const e of Lg.e) if(e[1]===ki && e[0]<t) days.add(e[0]);
   const n=days.size;
@@ -735,21 +739,31 @@ const LEVELS=[
   {id:'b1',name:'B1',sub:'Selbstständig'},
   {id:'b2',name:'B2',sub:'Fortgeschritten'},
 ];
+/* Klinik-Spanisch (Gruppen „Med · …“) ist eine Zusatzstufe und nur mit dem Schalter q.extras.med da: Karten, Kapitel, Szenen.
+   Ausgeschaltet bleibt der Lernstand erhalten. MED wird von setX (extras.js) nachgeführt. */
+const MEDL={id:'med',name:'Med',sub:'Klinik'};
+const levelsOn=()=>MED?[...LEVELS,MEDL]:LEVELS;
+const lvOf=id=>[...LEVELS,MEDL,{id:'my',name:'Eigene',sub:'aus den Lesetexten'}].find(l=>l.id===id);
 const LV_A2=new Set(['Natur & Ausflüge','Gesundheit & Notfall','Hochzeitsreise',                                          // Wörter
   'Ausflüge & Natur','Hochzeitsreise & Smalltalk','Grammatik-Muster','Redewendungen & Tico']);                            // Sätze
-const levelOf=(g,name)=>{ const m=/\b(?:A1|A2|B1|B2)\b(?!–)/.exec(g.replace(/A1–A2/,'')); return m?m[0].toLowerCase():LV_A2.has(name)?'a2':'a1'; };
-const levelRank=id=>LEVELS.findIndex(L=>L.id===id)+1;
+const levelOf=(g,name)=>{ if(/^Med ·/.test(g)) return 'med'; const m=/\b(?:A1|A2|B1|B2)\b(?!–)/.exec(g.replace(/A1–A2/,'')); return m?m[0].toLowerCase():LV_A2.has(name)?'a2':'a1'; };
+const levelRank=id=>id==='med'?LEVELS.length+1:LEVELS.findIndex(L=>L.id===id)+1;
 /* Gespeicherte Stufe prüfen. Bis v53 gab es nur basis (A1–A2) und aufbau (A2–B1): basis → alle, damit nichts Begonnenes
    aus der Tagesrunde fällt (Neues kommt auch dort A1 zuerst), aufbau → a2. Ohne Lernstand beginnt man bei a1. */
-function normLevel(l){ return l==='alle'||LEVELS.some(L=>L.id===l)?l:l==='aufbau'?'a2':Object.keys(SRS.c||{}).length?'alle':'a1'; }
+function normLevel(l){ return l==='alle'||levelsOn().some(L=>L.id===l)?l:l==='med'?'alle':l==='aufbau'?'a2':Object.keys(SRS.c||{}).length?'alle':'a1'; }
 level=normLevel(level);
-const WORD_DECKS=VOC.map((b,i)=>{const lv=levelOf(b.g,b.t), adv=/^Aufbau/.test(b.g); return {id:'w'+i,name:b.t,kind:'w',lv,lvl:levelRank(lv),
+const WORD_DECKS=VOC.map((b,i)=>{const lv=levelOf(b.g,b.t), adv=/^(Aufbau|Med)/.test(b.g); return {id:'w'+i,name:b.t,kind:'w',lv,lvl:levelRank(lv),
   items:wordsFrom(b.h,adv)
     .filter(([de,es])=>!SENT_KEYS.has(nk(es)))            // steht schon als Satzkarte
     .map(([de,es])=>[de.split(' — ')[0],es])}})            // Erklärung nach „—" gehört nicht in die Frage
   .filter(d=>d.items.length>=4);
 SENT_DECKS.forEach(d=>{d.kind='s'; d.lv=levelOf('',d.name); d.lvl=levelRank(d.lv);});
-const ALL=[...SENT_DECKS,...WORD_DECKS];
+/* Eigene Karten: beim Lesen übernommene Wörter, SRS.my {kartenschlüssel:{es,de,s Satz,t Übersetzung,u Zeit,x entfernt}}.
+   Schlüssel wie bei Wortkarten (w:…): Kommt das Wort später in den Wortschatz, läuft derselbe Lernstand dort weiter. */
+const MY_DECK={id:'my',name:'Meine Wörter',kind:'w',lv:'my',lvl:0,
+  get items(){ return Object.values(SRS.my||{}).filter(m=>!m.x).sort((a,b)=>a.u-b.u).map(m=>[m.de,m.es]); }};
+const ALL=[...SENT_DECKS,...WORD_DECKS,MY_DECK];
+const decksOn=()=>MED?ALL:ALL.filter(d=>d.lv!=='med');
 /* Lernpfad: feste Reihenfolge, in der neue Karten kommen (statt zufällig). Stapel als 'Art:Name',
    Wörter eines Themas vor den passenden Sätzen. Jeder Stapel wird in Lektionen zu höchstens PATH_LES Karten
    geteilt (gleich groß, Reihenfolge wie im Wortschatz). Nicht aufgeführte Stapel kommen ans Ende ihrer Stufe —
@@ -773,11 +787,12 @@ const PATH_ORDER=[
   'w:Küche & Speisen','w:Wohnen & Haushalt','w:In der Stadt','w:Handy & Technik','w:Beruf & Arbeitsalltag',
   'w:Mit dem Mietwagen','w:Tiere & Natur Costa Ricas','w:Probleme lösen','w:Meinung & Gespräch',
   'w:Kleidung & Mode','w:Schule & Studium','w:Beziehungen & Feste','w:Kultur & Medien','w:Bank, Post & Behörden','w:Wichtige Verben B1','w:Gedanken verknüpfen','w:Nachrichten & Gesellschaft','w:Umwelt & Klima',
-  'w:Wichtige Verben B2','w:Argumentieren & Abwägen','w:Gefühle & Zwischentöne','w:Verantwortung im Beruf'];
+  'w:Wichtige Verben B2','w:Argumentieren & Abwägen','w:Gefühle & Zwischentöne','w:Verantwortung im Beruf',
+  'w:Anamnese','w:Prämedikation & Aufklärung','w:OP & Aufwachraum','w:Notfall & Intensivstation'];
 const PATH_LES=12;
 const PATH=(()=>{                                   // {les:[{deck,part,parts,lv,keys}], at:Map key→{pos,les}}
   const id=d=>d.kind+':'+d.name, rank=d=>{const i=PATH_ORDER.indexOf(id(d)); return i<0?PATH_ORDER.length:i;};
-  const decks=ALL.slice().sort((a,b)=>(a.lvl||1)-(b.lvl||1)||rank(a)-rank(b));
+  const decks=ALL.filter(d=>d!==MY_DECK).sort((a,b)=>(a.lvl||1)-(b.lvl||1)||rank(a)-rank(b));
   const les=[], at=new Map(); let pos=0;
   decks.forEach(d=>{
     const keys=d.items.map(it=>d.kind+':'+it[1]).filter(k=>!at.has(k));   // doppelte Karten zählen beim ersten Stapel
@@ -791,7 +806,8 @@ const PATH=(()=>{                                   // {les:[{deck,part,parts,lv
   });
   return {les,at};
 })();
-const pathPos=c=>{const p=PATH.at.get(c.key); return p?p.pos:1e9;};
+const pathPos=c=>{if(c.lv==='my') return -1;                  // selbst ausgesucht: kommt vor dem Lernpfad
+  const p=PATH.at.get(c.key); return p?p.pos:1e9;};
 /* Reihenfolge pro Profil: path = Lernpfad · mix = zufällig innerhalb der Stufe (A1 vor A2 vor B1 vor B2) */
 let orderMode=loadJ('q.order','path'); if(!['path','mix'].includes(orderMode)) orderMode='path';
 const ORDER_HINT={
@@ -810,14 +826,14 @@ function pathNow(cards){
   return {done:false,no:k+1,n:L.length,deck:l.deck,kind:l.kind,part:l.part,parts:l.parts,
           begun:l.keys.filter(x=>!fresh.has(x)).length,size:l.keys.length};
 }
-const cardsRaw=d=>d.items.map(it=>({it,key:d.kind+':'+it[1],deck:d.name,lvl:d.lvl||1,lv:d.lv||'a1'}));
+const cardsRaw=d=>d.items.map(it=>({it,key:d.kind+':'+it[1],deck:d.name,lvl:d.lvl??1,lv:d.lv||'a1'}));
 /* „Brauche ich nicht": Karte mit x=1 im Lernstand. Sie fällt aus allen Kartenlisten heraus — keine Abfrage,
    keine Fälligkeit, zählt nirgends mit. Ihr Lernstand bleibt erhalten; Zurückholen in den Einstellungen. */
 const isSkipped=key=>!!(SRS.c[key]&&SRS.c[key].x);
 const cardsOf=d=>cardsRaw(d).filter(c=>!isSkipped(c.key));
 // Gleiche Karte in mehreren Stapeln (z. B. „la cuenta") nur einmal zählen und abfragen
-const allCards=()=>{const seen=new Set();return ALL.flatMap(cardsOf).filter(c=>!seen.has(c.key)&&seen.add(c.key))};
-const skippedCards=()=>{const seen=new Set();return ALL.flatMap(cardsRaw).filter(c=>isSkipped(c.key)&&!seen.has(c.key)&&seen.add(c.key))};
+const allCards=()=>{const seen=new Set();return decksOn().flatMap(cardsOf).filter(c=>!seen.has(c.key)&&seen.add(c.key))};
+const skippedCards=()=>{const seen=new Set();return decksOn().flatMap(cardsRaw).filter(c=>isSkipped(c.key)&&!seen.has(c.key)&&seen.add(c.key))};
 const begunN=c=>Object.entries(c||{}).filter(([k,x])=>x&&x.b>0&&!x.x&&!k.startsWith('vb:')).length;   // begonnene Karten ohne ausgeblendete
 
 /* --- Rundenzusammenstellung --- */
@@ -859,14 +875,14 @@ function deckRow(name,getCards,opts={}){
   b.onclick=()=>startRound(name,getCards,'normal');
   return b;
 }
-const scopeCards=()=>allCards().filter(c=>level==='alle'||c.lv===level);
-const levelName=()=>level==='alle'?'Alle Stufen':LEVELS.find(l=>l.id===level).name;
+const scopeCards=()=>allCards().filter(c=>level==='alle'||c.lv===level||c.lv==='my');      // eigene Wörter gehören zu jeder Stufe
+const levelName=()=>level==='alle'?'Alle Stufen':lvOf(level).name;
 function lvHead(id){                          // Zwischentitel „A1 Einstieg“; auch in „Tipps üben“
-  const L=LEVELS.find(l=>l.id===id), h=document.createElement('h3'); h.className='th lvh'; h.innerHTML=L.name+' <small>'+L.sub+'</small>'; return h;
+  const L=lvOf(id), h=document.createElement('h3'); h.className='th lvh'; h.innerHTML=L.name+' <small>'+L.sub+'</small>'; return h;
 }
 function deckGroups(){                       // Sätze und Wörter der gewählten Stufe; bei „Alle“ nach Stufe sortiert
-  const F=D=>D.filter(d=>level==='alle'||d.lv===level).sort((a,b)=>a.lvl-b.lvl);
-  return [{k:'s',name:'Sätze',decks:F(SENT_DECKS)},{k:'w',name:'Wörter',decks:F(WORD_DECKS)}].filter(g=>g.decks.length);
+  const F=D=>D.filter(d=>d.lv===level||(level==='alle'&&(MED||d.lv!=='med'))).sort((a,b)=>a.lvl-b.lvl);
+  return [{k:'s',name:'Sätze',decks:F(SENT_DECKS)},{k:'w',name:'Wörter',decks:[...(MY_DECK.items.length?[MY_DECK]:[]),...F(WORD_DECKS)]}].filter(g=>g.decks.length);
 }
 /* --- Lernende --- */
 const curProfile=()=>PROFILES.find(x=>x.id===CUR);
@@ -991,7 +1007,7 @@ function renderStats(){
   // Wissensstand je Stufe
   h+='<h4>Wissensstand</h4>';
   const uniq=f=>{const seen=new Set();return allCards().filter(c=>f(c)&&!seen.has(c.key)&&seen.add(c.key))};
-  LEVELS.forEach(L=>{ const cs=uniq(c=>c.lv===L.id), n=[0,0,0,0]; cs.forEach(c=>n[stageOf(st(c.key).b)]++);
+  [...levelsOn(),...(MY_DECK.items.length?[lvOf('my')]:[])].forEach(L=>{ const cs=uniq(c=>c.lv===L.id), n=[0,0,0,0]; cs.forEach(c=>n[stageOf(st(c.key).b)]++);
     h+='<div class="st-lv"><div><span><b>'+L.name+'</b> · '+(cs.length-n[0])+' / '+cs.length+' begonnen</span><span>'
       +'Sicher '+n[3]+' · Gefestigt '+n[2]+' · Lernphase '+n[1]+'</span></div>'+stageBar(cs)+'</div>'; });
   // Trefferquote je Woche: nur Wiederholungen (ohne neue Karten, ohne freies Üben) — Vergleich mit der Zielretention
@@ -1038,7 +1054,7 @@ function renderPick(){
   const nNew=Math.min(fresh,newLeft()), sk=streak(), t=today();
   // Stufenkacheln
   const uniq=f=>{const seen=new Set();return allCards().filter(c=>f(c)&&!seen.has(c.key)&&seen.add(c.key))};
-  const tiles=[...LEVELS.map(L=>({id:L.id,name:L.name,sub:L.sub,cards:uniq(c=>c.lv===L.id)})),
+  const tiles=[...levelsOn().map(L=>({id:L.id,name:L.name,sub:L.sub,cards:uniq(c=>c.lv===L.id)})),
                {id:'alle',name:'Alle',sub:'gemischt',cards:allCards()}];
   $('levels').innerHTML='';
   tiles.forEach(T=>{const b=document.createElement('button');b.className='lvl';b.setAttribute('aria-pressed',T.id===level);
@@ -1601,6 +1617,9 @@ function mergeInto(T,rem){               // pro Karte gewinnt der neuere Stand, 
   if(rem.everBroken) T.everBroken=true;
   if(rem.vnw && (!T.vnw || rem.vnw.d>T.vnw.d || (rem.vnw.d===T.vnw.d && rem.vnw.n>T.vnw.n))){ T.vnw=rem.vnw; n++; }   // neue Verbkarten heute
   for(const [k,r] of Object.entries(rem.dlg||{})){ const l=(T.dlg=T.dlg||{})[k]; if(!l||r.b>l.b||r.c>l.c){ T.dlg[k]={b:Math.max(r.b,l?l.b:0),c:Math.max(r.c,l?l.c:0)}; n++; } }   // Szenen: bestes Ergebnis
+  for(const [k,r] of Object.entries(rem.my||{})){ const l=(T.my=T.my||{})[k]; if(!l||(r.u||0)>(l.u||0)){ T.my[k]=r; n++; } }                                                            // eigene Karten: letzte Änderung
+  for(const [k,r] of Object.entries(rem.sp||{})){ const l=(T.sp=T.sp||{})[k]; if(!l||r[1]>l[1]||(r[1]===l[1]&&r[0]>l[0])){ T.sp[k]=r; n++; } }                                     // Sprechaufgaben: [Male,Tag,Bewertung]
+  for(const [k,r] of Object.entries(rem.rd||{})){ if(((T.rd=T.rd||{})[k]||0)<r){ T.rd[k]=r; n++; } }                                                                               // Lesetexte: Tag
   for(const [k,r] of Object.entries(rem.tq||{})){ const l=(T.tq=T.tq||{})[k]; if(!l||r[1]>l[1]||(r[1]===l[1]&&r[0]>l[0])){ T.tq[k]=r; n++; } }                                     // Tipps-Fragen: späterer Tag
   return n;
 }
@@ -1718,7 +1737,7 @@ async function finishConnect(){
   await syncNow();
 }
 $('syNow').onclick=()=>syncNow();
-const APP_VERSION='2026-12-30 · 54';
+const APP_VERSION='2026-12-30 · 55';
 function relDay(d){ if(d<0) return 'noch nie gelernt'; const n=today()-d; return n===0?'heute gelernt':n===1?'gestern gelernt':'zuletzt vor '+n+' Tagen'; }
 function renderDiag(){
   $('verInfo').textContent='App '+APP_VERSION;

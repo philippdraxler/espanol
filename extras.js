@@ -2,18 +2,24 @@
    Hörmodus, Merkhilfe, Szenen, Tipps üben, Reisesätze, Album. Alles je Profil wählbar (q.extras), Daten in uebungen.js.
    Hörmodus und Merkhilfe ändern in der Abfrage nur die Darstellung; app.js ruft hearWanted/hearCard/hearShow/hintHtml auf.
    Szenen und Tipps-Fragen laufen neben der Vokabelplanung: eigene Felder SRS.dlg und SRS.tq (Abgleich in mergeInto), kein q.log, kein day(), keine Serie. */
-const X_DEF={hear:'off',hint:'leech',dlg:true,tipq:true,album:true,dtxt:'show'};
+const X_DEF={hear:'off',hint:'leech',dlg:true,tipq:true,album:true,dtxt:'show',sp:true,rd:true,tabu:true,med:false,plv:''};
+let XSTOP=null;                           // räumt den offenen Bildschirm auf (Aufnahme, Uhr), bevor ein anderer kommt
 const xs=()=>({...X_DEF,...loadJ('q.extras',{})});
-function setX(k,v){ store.set('q.extras',JSON.stringify({...loadJ('q.extras',{}),[k]:v})); xRender(); }
+function setX(k,v){
+  store.set('q.extras',JSON.stringify({...loadJ('q.extras',{}),[k]:v}));
+  if(k==='med'){ MED=!!v; level=normLevel(level); if(!v&&VIEW.voc.sec&&/^Med ·/.test(VIEW.voc.sec)) VIEW.voc.sec=VIEW.voc.chap=null; renderPick(); return; }      // renderPick ruft xRender auf
+  xRender(); }
 const xEl=$('xtra');
 const XI={ dlg:'<path d="M4 5h11v8H8l-4 3z"/><path d="M18 9h2v10l-3-2h-6v-1"/>', tipq:'<path d="M9 18h6M10 21h4"/><path d="M8 15a6 6 0 1 1 8 0z"/>',
   trip:'<path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>', album:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m4 16 5-5 4 4 2-2 5 5"/><circle cx="15" cy="9" r="1.4"/>',
+  sp:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/>', rd:'<path d="M12 6.5C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V19.500"/>',
+  tabu:'<circle cx="8" cy="8" r="3"/><path d="M2.500 19c0-3.500 2.500-5.500 5.500-5.500s5.500 2 5.500 5.500"/><path d="M14 4h7v6h-3l-2.500 2V10H14z"/>',
   play:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>' };
 const xIcon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+XI[k]+'</svg>';
 const xPlain=h=>{ const d=document.createElement('div'); d.innerHTML=h; return d.textContent; };
 
 /* ---------- Startseite und Einstellungen ---------- */
-const X_ROW=[['dlg','Szenen',()=>dlgList()],['tipq','Tipps üben',()=>tqList()],['album','Album',()=>albumOpen()]];
+const X_ROW=[['sp','Sprechen',()=>{ spShift=0; spOpen(); }],['dlg','Szenen',()=>dlgList()],['rd','Lesen',()=>rdList()],['tabu','Umschreiben',()=>tbHome()],['tipq','Tipps üben',()=>tqList()],['album','Album',()=>albumOpen()]];
 const X_HINT={
   hear:{off:'Aus: Karten werden nur gelesen.',
     rare:'Etwa jede vierte begonnene Karte kommt als Hörkarte: Du hörst das Spanische, der Text bleibt verdeckt, und du sagst, was es heißt.',
@@ -24,7 +30,7 @@ const X_HINT={
 function xRender(){
   const S=xs(), row=$('xrow'); if(!row) return;
   const on=X_ROW.filter(r=>S[r[0]]);
-  row.hidden=!on.length; row.innerHTML='';
+  row.hidden=!on.length; row.innerHTML=''; row.classList.toggle('two',on.length>3);
   on.forEach(r=>{ const b=document.createElement('button'); b.type='button'; b.innerHTML=xIcon(r[0])+'<span>'+r[1]+'</span>'; b.dataset.x=r[0]; b.onclick=r[2]; row.appendChild(b); });
   document.querySelectorAll('.seg[data-xk] button').forEach(b=>b.setAttribute('aria-pressed',S[b.parentNode.dataset.xk]===b.dataset.v));
   document.querySelectorAll('input[data-xk]').forEach(i=>i.checked=!!S[i.dataset.xk]);
@@ -36,13 +42,14 @@ document.querySelectorAll('.seg[data-xk] button').forEach(b=>b.onclick=()=>setX(
 document.querySelectorAll('input[data-xk]').forEach(i=>i.onchange=()=>setX(i.dataset.xk,i.checked));
 
 /* Gerüst für die eigenen Bildschirme: Kopf mit Zurück, darunter der Inhalt */
+function xStop(){ const f=XSTOP; XSTOP=null; if(f) f(); }
 function xOpen(title,html,back,label){
-  if(TTS) speechSynthesis.cancel();
+  xStop(); if(TTS) speechSynthesis.cancel();
   xEl.innerHTML='<div class="playtop"><button class="back" type="button">'+(label||'Themen')+'</button><div class="pdeck">'+title+'</div></div>'+html;
   xEl.querySelector('.back').onclick=()=>{ if(TTS) speechSynthesis.cancel(); (back||xClose)(); };
   show('xtra');
 }
-function xClose(){ xEl.innerHTML=''; renderPick(); show('pick'); }
+function xClose(){ xStop(); xEl.innerHTML=''; renderPick(); show('pick'); }
 /* Kapitel im Tab Grammatik öffnen */
 function openTip(title){
   qEl.value=''; document.querySelector('nav [data-tab=gram]').click();
@@ -103,7 +110,9 @@ function dlgList(){
   xOpen('Szenen','<h2 class="xh">Szenen durchspielen</h2><p class="xp">Die App spielt dein Gegenüber. Antworte laut, dann vergleich mit der Musterlösung.</p>'+
     (TTS?'<div class="setrow"><span class="seglabel">Dein Gegenüber</span><div class="seg" id="dtxt"><button data-v="show">Text zeigen</button><button data-v="hear">Erst hören</button></div></div>':'')+'<div id="xl"></div>');
   const L=xEl.querySelector('#xl');
-  DIALOGE.forEach(d=>{ const r=D[d.id], n=d.z.filter(z=>z[0]==='u').length, b=document.createElement('button'); b.className='deck'; b.dataset.d=d.id;
+  let g0='';
+  DIALOGE.filter(d=>MED||d.g!=='Klinik').forEach(d=>{ const g=d.g||'Unterwegs'; if(g!==g0){ g0=g; const h=document.createElement('h3'); h.className='th'; h.textContent=g; L.appendChild(h); }
+    const r=D[d.id], n=d.z.filter(z=>z[0]==='u').length, b=document.createElement('button'); b.className='deck'; b.dataset.d=d.id;
     b.innerHTML='<div class="drow"><span class="dname">'+d.t+'</span><span class="duebadge none">'+(r?(r.b>=n?'✓ ':'')+r.b+' / '+n:'')+'</span></div><div class="dmeta">'+d.s+' · '+n+' Antworten</div>';
     b.onclick=()=>dlgStart(d); L.appendChild(b); });
   xEl.querySelectorAll('#dtxt button').forEach(b=>{ b.setAttribute('aria-pressed',S.dtxt===b.dataset.v); b.onclick=()=>{ setX('dtxt',b.dataset.v); dlgList(); }; });

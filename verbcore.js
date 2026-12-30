@@ -3,7 +3,7 @@
    Keine Abhängigkeit zu app.js, damit die Funktionen einzeln testbar sind. */
 const VT_FORMS=[
   {id:'pres',label:'Präsens'},{id:'ind',label:'Indefinido'},{id:'imp',label:'Imperfecto'},
-  {id:'fut',label:'Futur'},{id:'kond',label:'Konditional'},{id:'subj',label:'Subjuntivo'},
+  {id:'fut',label:'Futur'},{id:'kond',label:'Konditional'},{id:'subj',label:'Subjuntivo'},{id:'simp',label:'Subj. Imperfecto'},
   {id:'impv',label:'Imperativ'},{id:'ger',label:'Gerundio'},{id:'part',label:'Partizip'}];
 const VT_PRON=['yo','tú','él/ella/Ud.','nosotros','vosotros','ellos/ellas/Uds.'];
 const VT_THIRD_ONLY=['gustar','costar','doler'];          // nur 3. Person gebräuchlich: él/Ud. und ellos
@@ -37,6 +37,12 @@ function vtCards(verbs=VERBS){
             const m=p.match(/^¡(.+?)!\s*(usted|ustedes|tú)$/); return {label:m[2],answers:[m[1].trim()],irregular:false}; });
         }
       }
+    }
+    if(forms.ind){                                        // Subjuntivo Imperfecto: ellos-Form des Indefinido, -ron → -ra; die Formen auf -se gelten auch
+      const el=forms.ind[forms.ind.length-1], s=el.answers[0].replace(/ron$/,''), ac=s.replace(/[ae]$/,c=>c==='a'?'á':'é');
+      const all=['ra','ras','ra','ramos','rais','ran'].map((e,p)=>{ const b=p===3?ac:s;
+        return {label:VT_PRON[p],answers:[b+e],also:[b+e.replace('ra','se')],irregular:el.irregular}; });
+      forms.simp=forms.ind.length===6?all:[all[2],all[5]];
     }
     VT_FORMS.forEach(f=>{ if(forms[f.id]) byForm[f.id].push({key:'vb:'+v.t+':'+f.id,verb:v.t,sub:v.sub,group:v.g,form:f.id,items:forms[f.id]}); });
   });

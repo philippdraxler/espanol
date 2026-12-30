@@ -1,0 +1,67 @@
+<!doctype html><meta charset="utf-8"><title>praxis</title><body>
+<iframe id="app" src="../index.html" style="width:390px;height:800px"></iframe>
+<script src="harness.js"></script>
+<script>
+/* Freies Üben: Sprechaufgabe, Lesetexte mit eigenen Karten, Umschreiben, Klinik-Stufe, Subjuntivo Imperfecto, Abgleich */
+const fr=document.getElementById('app');
+fr.onload=()=>setTimeout(run,300);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function run(){
+const w=fr.contentWindow, ev=c=>w.eval(c), click=s=>ev("document.querySelector("+JSON.stringify(s)+").click()"), has=s=>ev("!!document.querySelector("+JSON.stringify(s)+")"), txt=s=>ev("document.querySelector("+JSON.stringify(s)+").textContent");
+w.onerror=m=>t('iframe-Fehler: '+m,false);
+ev("SRS.c={};SRS.hist={};['my','sp','rd'].forEach(k=>delete SRS[k]);localStorage.removeItem(nsk('q.extras'));MED=false;level='a1';orderMode='path';window.SAID=[];speak=(x,e,r,cb)=>{SAID.push(x);window.CB=cb};document.querySelector('nav [data-tab=quiz]').click()");
+const n0=ev("JSON.stringify([SRS.hist,SRS.day,logLoad().e.length])");
+/* Daten */
+t('Sprechaufgaben: vollständig, eindeutig, je Stufe', ev("SPRECH.every(q=>q.length===6&&q[3].length>=3&&q[4]&&q[5])&&new Set(SP.map(q=>q.id)).size===SP.length&&[...LEVELS,MEDL].every(L=>SP.some(q=>q.lv===L.id))"));
+t('Lesetexte: Aufbau stimmt', ev("LESE.every(x=>x.z.every(z=>z.length===2&&!/[{}|]/.test(lwPlain(z[0])))&&x.f.every(f=>f[1].length===3))&&new Set(LESE.map(x=>x.id)).size===LESE.length"));
+t('Lesetexte: jedes Wort lässt sich nachschlagen', ev("(()=>{const o=[];LESE.forEach(x=>x.z.forEach(z=>{for(const m of z[0].matchAll(LW_RE)) if(m[4]&&!lwLook(m[4])) o.push(m[4])}));return o.join()})()")==='');
+t('Umschreiben: Lösungswort steht nicht unter den verbotenen', ev("TABU.every(x=>x[3].length===3&&!x[3].includes(x[1].replace(/^(el|la) /,'')))"));
+/* Sprechen */
+ev("spShift=0;setX('plv','b1');spOpen()"); const q1=txt('#spsay');
+t('Sprechen: Aufgabe der gewählten Stufe', ev("SP.find(q=>q.es===document.querySelector('#spsay').textContent).lv")==='b1');
+click('#spnext'); t('Andere Frage', txt('#spsay')!==q1);
+let stopped=0; ev("window.FAKE={getTracks:()=>[{stop:()=>{window.STOPPED=(window.STOPPED||0)+1}}]};Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:{getUserMedia:async()=>FAKE}});window.MediaRecorder=class{constructor(){this.state='inactive';this.mimeType='audio/mp4'} start(){this.state='recording'} stop(){this.state='inactive';this.ondataavailable({data:new Blob(['x'])});if(this.onstop)this.onstop()}};spOpen()");
+click('#sprec'); await wait(50); t('Aufnahme läuft', has('.spclock.rec')); click('#spend'); await wait(50);
+t('Danach: Aufnahme und Musterantwort, Mikrofon aus', has('.spaudio audio')&&has('#spmes')&&ev("STOPPED")===1);
+click('#sprate [data-r="2"]'); t('Bewertung gespeichert', ev("(()=>{const v=Object.values(SRS.sp);return v.length===1&&v[0][0]===1&&v[0][1]===today()&&v[0][2]===2})()"));
+ev("spOpen()"); click('#sprec'); await wait(50); click('#xtra .back'); t('Verlassen: Mikrofon aus', ev("STOPPED")===2);
+ev("navigator.mediaDevices.getUserMedia=async()=>{throw new Error('nein')};spOpen()"); click('#sprec'); await wait(50); t('Ohne Erlaubnis: klare Meldung', /Mikrofon/.test(txt('#turn')));
+/* Lesen */
+ev("rdList()"); t('Texte nach Stufe, Klinik ausgeblendet', ev("[...document.querySelectorAll('#xl .lvh')].map(h=>h.textContent.slice(0,2)).join()")==='A1,A2,B1,B2');
+ev("rdOpen(LESE.find(x=>x.id==='llaves'))");
+const tap=f=>ev("[...document.querySelectorAll('.lw')].find(x=>x.textContent==='"+f+"').click()");
+tap('llaves'); t('Bekanntes Wort: Karte genannt, kein Übernehmen', /la llave/.test(txt('#lws'))&&/Schon in deinen Karten/.test(txt('#lws'))&&!has('[data-a=add]'));
+tap('mochila'); t('Neues Wort: Grundform und Übersetzung', txt('#lws b')==='la mochila'&&/Rucksack/.test(txt('#lws'))&&has('[data-a=add]'));
+click('[data-a=add]'); t('Übernommen: eigene Karte', ev("allCards().some(c=>c.key==='w:la mochila'&&c.lv==='my')")&&ev("SRS.my['w:la mochila'].s.includes('[mochila]')"));
+t('Eigene Karte: zuerst dran, in jeder Stufe', ev("orderNew(plan(scopeCards()).fresh)[0].key")==='w:la mochila');
+t('Eigene Karte: Satz aus dem Text', ev("exTarget(exPick(allCards().find(c=>c.key==='w:la mochila'))[0])")==='mochila');
+ev("renderPick()"); t('Stapel „Meine Wörter“', ev("deckKind='w';renderPick();document.querySelector('#decklist .dname').textContent")==='Meine Wörter');
+ev("startRound('T',()=>allCards().filter(c=>c.lv==='my'),'normal')"); t('Abfrage startet', ev("R.queue[0].key")==='w:la mochila'); ev("exMode='cloze';$('card').click();$('got').click();exMode='word'"); t('Lernstand wie jede Karte', ev("SRS.c['w:la mochila'].b>0"));
+ev("SRS.my['w:perro x']={es:'x',de:'y',u:1};rdOpen(LESE.find(x=>x.id==='llaves'))"); tap('mochila'); click('[data-a=add]'); t('Entfernen: Karte weg, Lernstand bleibt', !ev("allCards().some(c=>c.key==='w:la mochila')")&&ev("!!SRS.c['w:la mochila']"));
+click('#rdtr'); t('Übersetzung einblenden', ev("[...document.querySelectorAll('.rs .gloss')].every(g=>!g.hidden)"));
+ev("SAID.length=0"); click('#rdplay'); ev("CB()"); await wait(350); t('Vorlesen: Satz für Satz', ev("SAID.length")===2&&ev("document.querySelectorAll('.rs.now').length")===1); click('#rdplay'); t('Vorlesen anhalten', ev("document.querySelectorAll('.rs.now').length")===0);
+click('#rdq [data-i="1"]'); click('#rdq [data-i="0"]'); click('#rdw'); click('#rdq [data-i="0"]'); click('#rdw'); t('Fragen: erster Versuch zählt, Text gelesen', txt('#rdq .sumbig')==='1 / 2'&&ev("SRS.rd.llaves===today()"));
+/* Umschreiben */
+ev("setX('plv','a1');tbHome()"); click('#tbgo'); click('#tbr'); t('Spiel: Wort mit drei Verboten', ev("document.querySelectorAll('.tbcard li').length")===3);
+click('#tbok'); click('#tbok'); click('#tbskip'); t('Spiel: zählt mit', txt('#tbn')==='2 erraten');
+ev("window._dn=Date.now;Date.now=()=>_dn()+61e3"); await wait(400); ev("Date.now=_dn"); t('Spiel: Zeit um, Punkte', /Zeit/.test(txt('#xtra .xh'))&&/2/.test(txt('.tbscore')));
+for(let i=0;i<5;i++){ await wait(1000); click('#tbn2'); click('#tbr'); ev("Date.now=()=>_dn()+61e3"); await wait(400); ev("Date.now=_dn"); } await wait(1000); click('#tbn2'); t('Spiel: Ende nach sechs Durchgängen', has('#tbag'));
+/* Klinik */
+t('Klinik aus: keine Karten, keine Kapitel, keine Szenen', !ev("allCards().some(c=>c.lv==='med')")); ev("dlgList()"); t('Szenen: zwei Bereiche', ev("[...document.querySelectorAll('#xl .th')].map(h=>h.textContent).join()")==='Unterwegs,Alltag');
+ev("setX('med',true)"); t('Klinik an: Stufe und Karten', ev("[...document.querySelectorAll('.lvl b')].map(b=>b.textContent).join()")==='A1,A2,B1,B2,Med,Alle'&&ev("allCards().filter(c=>c.lv==='med').length>60"));
+t('Klinik: jede Karte mit zwei Sätzen', ev("allCards().filter(c=>c.lv==='med').every(c=>(EX[c.key]||[]).length===2)"));
+ev("setLevel('med');document.querySelector('nav [data-tab=voc]').click()"); t('Klinik: Bereich im Wortschatz', has('.secrow[data-sec^="Med"]'));
+ev("SRS.c['w:el pulso']={b:2,due:today(),l:0,s:5,d:5,r:today()-5,fr:today()-5};setX('med',false)"); t('Wieder aus: Stufe zurück, Lernstand bleibt', ev("level")==='alle'&&ev("!!SRS.c['w:el pulso']")&&!ev("allCards().some(isDue)&&allCards().filter(isDue).some(c=>c.key==='w:el pulso')"));
+ev("renderJump();qEl.value='pulso';qEl.dispatchEvent(new Event('input'))"); t('Aus: Suche findet Klinik-Kapitel nicht', ev("[...document.querySelectorAll('#ref > details.voc')].filter(d=>d.dataset.sec.startsWith('Med')).every(d=>d.style.display==='none')")); ev("qEl.value='';qEl.dispatchEvent(new Event('input'));document.querySelector('nav [data-tab=quiz]').click()");
+/* Subjuntivo Imperfecto */
+const F=v=>ev("vtAll().find(c=>c.key==='vb:"+v+":simp').items.map(i=>i.answers[0]).join()");
+t('Formen: tener, decir, hablar', F('tener')==='tuviera,tuvieras,tuviera,tuviéramos,tuvierais,tuvieran'&&F('decir').startsWith('dijera,')&&F('hablar').includes('habláramos')); t('Nur 3. Person: gustar', F('gustar')==='gustara,gustaran');
+t('Form auf -se gilt auch', ev("(()=>{const i=vtAll().find(c=>c.key==='vb:comer:simp').items[3];return vtCheck('comiésemos',[...i.answers,...i.also],true)})()")==='ok');
+t('Verbtabelle zeigt die Form', ev("[...document.querySelectorAll('.simpline')].length")===ev("vtAll().filter(c=>c.form==='simp').length"));
+/* Nebenwirkungen und Abgleich */
+ev("SRS.hist={}"); t('Freies Üben zählt nicht als Lerntag', ev("(()=>{spOpen();rdList();tbHome();return Object.keys(SRS.hist).length})()")===0);
+ev("window.A={c:{},my:{a:{es:'a',u:5},b:{es:'b',u:9}},sp:{x:[1,10,0]},rd:{p:5}};mergeInto(A,{my:{a:{es:'a',x:1,u:7},b:{es:'b',u:3},c:{es:'c',u:1}},sp:{x:[2,11,2],y:[1,3,1]},rd:{p:4,q:8}})");
+t('Abgleich: eigene Karten, Sprechen, Lesen', ev("JSON.stringify([A.my,A.sp,A.rd])")===JSON.stringify([{a:{es:'a',x:1,u:7},b:{es:'b',u:9},c:{es:'c',u:1}},{x:[2,11,2],y:[1,3,1]},{p:5,q:8}]));
+done();
+}
+</script>

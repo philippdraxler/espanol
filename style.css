@@ -811,3 +811,28 @@ body.tts #ref .es,body.tts #ref .words b,body.tts #ref td.mono.say{text-decorati
 .note{border:0;border-radius:16px;padding:13px 16px} .note .tag{background:none;color:var(--nc);padding:0}
 .tripbtn,.whopanel,.sumcard,.emptybox{border-radius:18px} .hearbtns button{background:var(--card)}
 .qhint{border:0;border-radius:16px;background:var(--card);padding:12px 16px}
+
+/* ---------- Freies Üben (praxis.js): Sprechen, Lesen, Umschreiben ---------- */
+.xrow.two{display:grid;grid-template-columns:repeat(3,1fr)}
+.levels:has(.lvl:nth-child(6)){gap:18px}
+#plv button{padding:9px 13px}
+.spq{margin:22px 0 14px} .spq .es{display:block;width:100%;border:0;background:none;padding:0;text-align:left;font:500 25px/1.25 var(--lit);color:var(--es);cursor:pointer} .spq p{margin:8px 0 0;color:var(--soft)}
+.sphelp{border:0;margin:0 0 6px} .sphelp .body p{margin:0;padding:7px 0} button.es.say{border:0;background:none;padding:0;font:500 16px/1.4 var(--lit);color:var(--es);text-align:left;cursor:pointer}
+.spclock{text-align:center;margin:6px 0 16px} .spclock b,.tbclock b{display:block;font:500 56px/1.05 var(--lit)} .spclock span{color:var(--soft);font-size:15px}
+.spclock.rec span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--alert);margin-right:8px;animation:xpulse 1.2s ease-in-out infinite}
+@keyframes xpulse{50%{opacity:.25}} @media (prefers-reduced-motion:reduce){.spclock.rec span::before{animation:none}}
+.spaudio audio{display:block;width:100%;margin:8px 0 18px} .spmodel{background:var(--card);border-radius:18px;padding:16px;margin:0 0 18px} .spmodel .es{font:500 17.5px/1.5 var(--lit);margin:8px 0 12px} .spmodel .act{width:auto;margin:0 8px 0 0;background:var(--bg)} .spmodel .gloss{margin:12px 0 0;line-height:1.5}
+#sprate .act{flex:1;padding-left:6px;padding-right:6px} .shint.err{color:var(--alert)}
+.rdbar{margin:0 0 14px} .rdbar .act{flex:1} .rdbar .act[aria-pressed=true]{background:var(--btn);color:var(--on-btn)}
+.rdtext .rs{border-radius:12px;padding:5px 8px;margin:0 -8px} .rdtext .rs.now{background:color-mix(in srgb,var(--saf) 20%,transparent)}
+.rdtext .es{font:400 19px/1.65 var(--lit);color:var(--ink);margin:0} .rdtext .gloss{margin:0 0 6px;font-size:15px} .rdf{font-size:17px;margin:4px 0 12px} #rdq{margin:0 0 20px}
+.lw{cursor:pointer;border-radius:5px;padding:2px 0} .lw.on{background:var(--saf);color:var(--on-saf)}
+.lwsheet{position:sticky;bottom:calc(var(--nav,76px) + 8px);z-index:15;background:var(--card);border-radius:20px;padding:14px 16px 16px;margin:10px 0 0;box-shadow:0 0 0 8px var(--bg)}
+.lwsheet[hidden]{display:none} .lwtop{display:flex;justify-content:space-between;gap:10px} .lwtop b{display:block;font:500 22px/1.2 var(--lit)} .lwtop span{display:block;font-size:16px} .lwtop small{color:var(--soft);font-size:13.5px}
+.lwx{border:0;background:none;color:var(--soft);font-size:26px;line-height:1;width:44px;height:44px;margin:-8px -10px 0 0;cursor:pointer} .lwsheet .gloss{margin:8px 0 12px;font-size:14.5px;line-height:1.45} .lwsheet .act{background:var(--bg);flex:1;padding-left:8px;padding-right:8px} .lwsheet .act.pri{background:var(--btn);flex:2} .lwsheet .shint{margin:10px 0 0}
+.tbscore{display:flex;justify-content:space-between;font-size:17px;margin:0 0 18px} .tbscore b{font:500 24px/1 var(--lit);margin-left:6px}
+.tbready{text-align:center;padding:36px 0} .tbready b{font:500 28px/1.2 var(--lit)} .tbready p{color:var(--soft);margin:8px 0 0}
+.tbclock{display:flex;align-items:baseline;justify-content:space-between} .tbclock b.low{color:var(--alert)} .tbclock span{color:var(--soft)}
+.tbcard{background:var(--card);border-radius:22px;padding:26px 18px;margin:14px 0;text-align:center} .tbcard .es{display:block;font:500 34px/1.15 var(--lit);color:var(--es);overflow-wrap:anywhere} .tbcard ul{list-style:none;margin:20px 0 0;padding:0} .tbcard li{font-size:19px;padding:6px 0;color:var(--alert);text-decoration:line-through}
+.tbbtn .act{flex:1;min-height:60px;font-size:17px} .tblist .es{color:var(--es)} .tblist li{opacity:.6} .tblist li.ok{opacity:1}
+.simpline{margin:14px 0 0;line-height:1.8}

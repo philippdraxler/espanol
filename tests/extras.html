@@ -38,10 +38,11 @@ ev("setX('hint','off')"); show(K,{l:4,k:0}); ev("$('card').click()"); t('Merkhil
 ev("setX('hint','miss')"); show(K); ev("$('card').click()"); t('+ Fehler: erster Versuch ohne', hid('qhint')); ev("$('again').click();$('card').click()"); t('+ Fehler: Wiederholung mit', !hid('qhint'));
 ev("$('got').click();renderPick();show('pick')");
 /* Schalter */
-t('Startseite: drei Knöpfe', ev("$('xrow').children.length")===3);
+t('Startseite: sechs Knöpfe', ev("$('xrow').children.length")===6);
+ev("['sp','rd','tabu'].forEach(k=>setX(k,false))");
 ev("setX('dlg',false);setX('album',false)"); t('Abgeschaltet: ein Knopf', ev("$('xrow').children.length")===1);
 ev("setX('tipq',false)"); t('Alles aus: Zeile weg', hid('xrow') && ev("[...document.querySelectorAll('.tqlink')].every(b=>b.hidden)"));
-ev("['dlg','album','tipq'].forEach(k=>setX(k,true))");
+ev("['dlg','album','tipq','sp','rd','tabu'].forEach(k=>setX(k,true))");
 const n0=ev("JSON.stringify([SRS.hist,SRS.day,logLoad().e.length,Object.keys(SRS.c).length])");
 /* Szenen: alle durchspielen */
 let okAll=true, D=ev("DIALOGE.map(d=>d.id)");

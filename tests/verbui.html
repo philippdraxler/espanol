@@ -21,7 +21,7 @@ t('Tab: Sprachhinweis weg', !shown(q('#ttshint')));
 t('Tab: Abfrage und Referenz weg', !shown(q('#quiz')) && !shown(q('#ref')) && !shown(q('.searchrow')));
 t('Start: 2 neue', q('#vtnewn').textContent==='2');
 t('Start: Knopf frei', !q('#vtstart').disabled);
-t('Neun Schalter', qa('input[data-form]').length===9);
+t('Zehn Schalter', qa('input[data-form]').length===10);
 t('Drei vorgewählt', qa('input[data-form]:checked').map(i=>i.dataset.form).join()==='pres,ind,imp');
 for(let el; (el=q('input[data-form]:checked')); ) el.click();           // jeder Klick zeichnet neu: jedes Mal neu abfragen
 t('Alle aus: Start gesperrt', q('#vtstart').disabled && /Keine Form/.test(q('#vthint').textContent));

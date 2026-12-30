@@ -38,8 +38,8 @@ ev("vis('#ref > details > summary')[0].click()"); t('Verb klappt auf', ev("vis('
 ev("openTip(TIPPS[3].t)"); t('Kapitel von außen öffnen', ev("tab==='gram'&&refTitle.textContent.length>0&&vis('#ref > details.show')[0].dataset.t===TIPPS[3].t"));
 ev("SRS.c={};nav('quiz')");
 t('Abfrage: Stufen A1 bis B2 und Alle', ev("[...document.querySelectorAll('.lvl b')].map(b=>b.textContent).join()==='A1,A2,B1,B2,Alle'"));
-t('Jede Stufe hat Stapel und jeder Stapel eine Stufe', ev("LEVELS.every(L=>ALL.some(d=>d.lv===L.id))&&ALL.every(d=>LEVELS.some(L=>L.id===d.lv))&&[...LV_A2].every(n=>ALL.some(d=>d.name===n&&d.lv==='a2'))"));
-t('Alle Stapel stehen im Lernpfad', ev("ALL.every(d=>PATH_ORDER.includes(d.kind+':'+d.name))"));
+t('Jede Stufe hat Stapel und jeder Stapel eine Stufe', ev("LEVELS.every(L=>ALL.some(d=>d.lv===L.id))&&ALL.every(d=>d===MY_DECK||[...LEVELS,MEDL].some(L=>L.id===d.lv))&&[...LV_A2].every(n=>ALL.some(d=>d.name===n&&d.lv==='a2'))"));
+t('Alle Stapel stehen im Lernpfad', ev("ALL.every(d=>d===MY_DECK||PATH_ORDER.includes(d.kind+':'+d.name))"));
 t('Lernpfad steigt von A1 bis B2', ev("PATH.les.every((l,i,A)=>!i||levelRank(A[i-1].lv)<=levelRank(l.lv))"));
 ev("deckKind='w';setLevel('alle')"); t('Alle: Kapitel unter vier Stufen', ev("[...document.querySelectorAll('#decklist .lvh')].map(h=>h.textContent.slice(0,2)).join()==='A1,A2,B1,B2'"));
 ev("setLevel('b2')"); t('B2: nur eigene Kapitel, keine Zwischentitel', ev("vis('#decklist .deck').length===WORD_DECKS.filter(d=>d.lv==='b2').length&&!vis('.lvh').length"));

@@ -16,5 +16,13 @@ Ausgelagert aus CLAUDE.md. Lesen vor Änderungen an Beispielsätzen, Tippkarten 
 - Reisesätze: Nachschlagen, keine Übung; Knopf `#tripBtn` im Tab Wortschatz (nicht in der Abfrage), eigene Ebene `.tripl`. Gemerkte Sätze je Profil in `q.trip`.
 - Album: nichts gespeichert, folgt aus `SRS.hist` ab `ALB0` und `escenaOf`. Reihenfolge in `ESCENAS` nicht ändern, sonst verschieben sich gesammelte Bilder.
 
+## Freies Üben (`praxis.js`, Daten `textos.js`)
+- Schalter in `q.extras`: `sp`, `rd`, `tabu` (Knöpfe auf der Startseite), `plv` (gemerkte Stufe), `med` (Klinik-Spanisch). Bildschirme über `xOpen`; was beim Verlassen enden muss (Aufnahme, Uhr), kommt in `XSTOP`.
+- Alles außerhalb von Planung, `q.log`, `day()`, Serie. Stand: `SRS.sp` `{kennung:[Male,Tag,Bewertung]}` (Kennung aus dem Fragetext), `SRS.rd` `{text-id:Tag}`; Spielstände werden nicht gespeichert. Aufnahmen nur im Arbeitsspeicher.
+- Eigene Karten: `SRS.my` `{'w:wort':{es,de,s,t,u,x}}` → Stapel `MY_DECK` (`lv:'my'`, gehört zu jeder Stufe, Neues kommt vor dem Lernpfad). Abfrage, Planung und Protokoll wie bei jeder Wortkarte. Entfernen setzt `x`, damit der Abgleich es überträgt.
+- Nachschlagen (`lwLook`): Angabe im Text `{Form|Grundform|Deutsch}` → `LWORT` → `LWFORM` → Karten und Verbformen. Neue Texte: `tests/praxis.html` nennt jedes Wort, das sich nicht nachschlagen lässt. Mehrdeutige Formen prüfen (z. B. `sienta`: sentarse oder sentir) und in `LWFORM` festlegen.
+- Klinik-Spanisch: Gruppen `Med · …`, Stufe `med` (`MEDL`), Szenen mit `g:'Klinik'`. `MED` false → `decksOn` lässt die Stapel weg, der Lernstand bleibt.
+
 ## Verbtrainer
+- `simp` (Subjuntivo Imperfecto) steht nicht in den Tabellen von `VERBS`, `vtCards` leitet ihn aus der ellos-Form des Indefinido ab; die Formen auf -se stehen in `also` und gelten auch.
 - Verbtrainer: Karte `vb:<verb>:<form>` (Form `pres ind imp fut kond subj impv ger part`) in `SRS.c`, Aufbau wie Vokabelkarte; Planung über dieselben Funktionen (`fsrsNext`, `ivlOf`). Karte = Verb × Form, alle Personen werden getippt; Bewertung nach Fehlern im ersten Versuch (0 → Saß, bis ⌊n/3⌋ → Knapp, sonst Nochmal). Die Karten stehen **nicht** in `allCards()`, `q.log`, `SRS.ok/rn/rok/pace`, `day()`; die Serie (`SRS.hist`) zählt mit. Neue Karten pro Tag in `SRS.vnw` `{d,n}` (beim Abgleich: späterer Tag bzw. größeres `n`). Einstellungen je Profil `q.vbforms` (aktive Formen), `q.vbsize`, `q.vbnew`, `q.vbacc` (Akzente streng); `vtSettings()` liest sie bei jedem Aufruf frisch. `begunN` zählt `vb:`-Karten nicht. `verbtrainer.js` liest immer die globale `SRS` (wird bei Sync/Wiederherstellung neu zugewiesen).

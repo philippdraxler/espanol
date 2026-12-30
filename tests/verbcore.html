@@ -4,7 +4,7 @@
 <script src="harness.js"></script>
 <script>
 const C=vtCards(), by=k=>C.find(c=>c.key===k);
-t('410 Karten', C.length===410);
+t('456 Karten', C.length===456);
 const cnt=f=>C.filter(c=>c.form===f).length;
 ['pres','ind','imp','fut','kond','subj','ger','part'].forEach(f=>t('46 '+f, cnt(f)===46));
 t('42 impv', cnt('impv')===42);

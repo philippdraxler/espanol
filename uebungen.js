@@ -1,6 +1,6 @@
 /* ===================== Zusätzliche Übungen: Daten =====================
-   DIALOGE  Szenen zum Durchspielen. z: ['t',es,de] = der andere spricht · ['u',Auftrag,Musterlösung,[weitere richtige]] = du bist dran
-   TIPQ     Fragen zu den Kapiteln in tipps.js, gleiche Reihenfolge wie dort. t = Kapiteltitel (muss genau stimmen), q: [Satz mit ___, Deutsch, [richtig, falsch …], Begründung]
+   DIALOGE  Szenen zum Durchspielen. z: ['t',es,de] = der andere spricht · ['u',Auftrag,Musterlösung,[weitere richtige]] = du bist dran; g = Bereich (fehlt: Unterwegs; Klinik nur mit q.extras.med)
+   TIPQ     Fragen zu den Kapiteln in tipps.js, Reihenfolge egal, die Liste ordnet nach TIPLV. t = Kapiteltitel (muss genau stimmen), q: [Satz mit ___, Deutsch, [richtig, falsch …], Begründung]
    TIPLV    Stufe (a1–b2) der Kapitel in TIPQ
    REISE    Sätze für unterwegs, Notfall zuerst
    TIPLINK  Merkhilfen für Problemkarten: [Muster auf das Kartenwort, Hilfe, Kapiteltitel oder '']; der erste Treffer gilt
@@ -127,7 +127,130 @@ const DIALOGE=[
 ['t','Bueno, les mando una grúa. Llega en una hora.','Gut, ich schicke einen Abschleppwagen. Er kommt in einer Stunde.'],
 ['u','Frag, ob das etwas kostet.','¿Eso tiene algún costo?',['¿Hay que pagar por eso?','¿Cuánto cuesta?']],
 ['t','No, está incluido. Quédense en un lugar seguro.','Nein, ist inbegriffen. Bleiben Sie an einem sicheren Ort.'],
-['u','Bedank dich, ihr wartet hier.','Muchas gracias, esperamos aquí.',['Gracias, aquí los esperamos.']]]}
+['u','Bedank dich, ihr wartet hier.','Muchas gracias, esperamos aquí.',['Gracias, aquí los esperamos.']]]},
+{id:'cita',g:'Alltag',t:'Einen Arzttermin ausmachen',s:'Am Telefon, Uhrzeit verschieben',z:[
+['t','Clínica Santa Ana, buenos días.','Clínica Santa Ana, guten Morgen.'],
+['u','Grüß und bitte um einen Termin.','Buenos días. Quisiera pedir una cita, por favor.',['Buenos días, necesito una cita.']],
+['t','Claro. ¿Para usted o para otra persona?','Natürlich. Für Sie oder für jemand anderen?'],
+['u','Für dich. Du hast seit einer Woche Rückenschmerzen.','Para mí. Me duele la espalda desde hace una semana.',['Para mí. Llevo una semana con dolor de espalda.']],
+['t','¿Le queda bien el martes a las nueve?','Passt Ihnen Dienstag um neun?'],
+['u','Leider nicht, du arbeitest dienstags. Frag nach einem Termin am Nachmittag.','No puedo, los martes trabajo. ¿Tiene algo por la tarde?',['Lo siento, el martes no puedo. ¿Hay algo en la tarde?']],
+['t','El jueves a las cuatro y media.','Donnerstag um halb fünf.'],
+['u','Perfekt. Frag, was du mitbringen musst.','Perfecto. ¿Qué tengo que llevar?',['Está bien. ¿Tengo que llevar algo?']],
+['t','Solo su identificación. ¿A nombre de quién?','Nur Ihren Ausweis. Auf welchen Namen?'],
+['u','Nenn deinen Namen und buchstabier ihn auf Nachfrage gern. Beispiel: Müller.','A nombre de Müller. Se lo deletreo, si quiere.',['Müller. ¿Se lo deletreo?']],
+['t','No hace falta. Nos vemos el jueves.','Nicht nötig. Bis Donnerstag.'],
+['u','Bedank und verabschiede dich.','Muchas gracias. Hasta el jueves.',['Gracias, hasta el jueves.']]]},
+{id:'vecina',g:'Alltag',t:'Die neue Nachbarin',s:'Sich vorstellen, Hilfe anbieten',z:[
+['t','¡Hola! Soy Carmen, acabo de mudarme al tercer piso.','Hallo! Ich bin Carmen, ich bin gerade in den dritten Stock gezogen.'],
+['u','Heiß sie willkommen und stell dich vor.','¡Bienvenida! Mucho gusto, soy Ana. Vivo en el segundo.',['Mucho gusto, Carmen. Yo soy Tomás, vivo abajo.']],
+['t','El gusto es mío. ¿Lleva mucho tiempo aquí?','Die Freude ist meinerseits. Wohnen Sie schon lange hier?'],
+['u','Seit drei Jahren. Das Haus ist ruhig.','Llevo tres años aquí. El edificio es tranquilo.',['Vivo aquí desde hace tres años. Es muy tranquilo.']],
+['t','¡Qué bueno! Oiga, ¿y dónde se deja la basura?','Wie schön! Sagen Sie, wo kommt der Müll hin?'],
+['u','Hinter dem Haus. Montags wird sie abgeholt.','Detrás del edificio. La recogen los lunes.',['Atrás, y pasan los lunes.']],
+['t','Perfecto, gracias. Todavía tengo mil cajas.','Perfekt, danke. Ich habe noch tausend Kisten.'],
+['u','Biete Hilfe an.','Si necesita ayuda, con mucho gusto.',['¿Le ayudo con algo?','Si quiere, le ayudo.']],
+['t','¡Qué amable! ¿Le gustaría tomar un café el sábado?','Wie nett! Hätten Sie Lust, am Samstag einen Kaffee zu trinken?'],
+['u','Sehr gern. Frag, um wie viel Uhr.','Me encantaría. ¿A qué hora?',['Con mucho gusto. ¿Como a qué hora?']]]},
+{id:'invitacion',g:'Alltag',t:'Zum Essen eingeladen',s:'Ankommen, loben, nachnehmen, gehen',z:[
+['t','¡Pasen, pasen! Están en su casa.','Kommt rein! Fühlt euch wie zu Hause.'],
+['u','Bedank dich für die Einladung und überreich einen Nachtisch.','Gracias por la invitación. Trajimos un postre.',['Muchas gracias por invitarnos. Les trajimos un postre.']],
+['t','¡No se hubieran molestado! ¿Qué quieren tomar?','Das wäre doch nicht nötig gewesen! Was möchtet ihr trinken?'],
+['u','Ein Wasser für dich. Frag, ob du helfen kannst.','Un agua, por favor. ¿Le puedo ayudar en algo?',['Agua, gracias. ¿Ayudo con algo?']],
+['t','No, no, ya está todo listo. ¡Buen provecho!','Nein, nein, es ist alles fertig. Guten Appetit!'],
+['u','Lob das Essen und frag, wie man es macht.','¡Está riquísimo! ¿Cómo se prepara?',['¡Qué rico! ¿Me da la receta?']],
+['t','Es una receta de mi mamá. ¿Le sirvo un poco más?','Das ist ein Rezept meiner Mutter. Darf ich Ihnen noch etwas geben?'],
+['u','Lehn freundlich ab: Du bist satt, es war köstlich.','No, gracias, estoy lleno. Estaba delicioso.',['Gracias, pero ya no puedo más. Todo estuvo delicioso.','No, gracias, estoy llena. Estaba delicioso.']],
+['t','¿Un cafecito, entonces?','Dann ein Käffchen?'],
+['u','Gern. Sag, dass ihr danach gehen müsst, weil ihr morgen arbeitet.','Con gusto. Después nos tenemos que ir, mañana trabajamos.',['Un café sí, gracias. Pero luego nos vamos, porque mañana hay que trabajar.']],
+['t','Claro. ¡Que se repita!','Natürlich. Das müssen wir wiederholen!'],
+['u','Lad sie das nächste Mal zu euch ein.','La próxima vez, en nuestra casa.',['Sí, la próxima vez vienen ustedes a la casa.']]]},
+{id:'devolver',g:'Alltag',t:'Etwas umtauschen',s:'Kassenbon, Größe, Geld zurück',z:[
+['t','Buenas tardes. ¿En qué le puedo ayudar?','Guten Tag. Wie kann ich helfen?'],
+['u','Du möchtest dieses Hemd umtauschen.','Quisiera cambiar esta camisa.',['Buenas, quiero cambiar esta camisa, por favor.']],
+['t','¿Cuál es el problema?','Was ist das Problem?'],
+['u','Es ist dir zu klein.','Me queda pequeña.',['Me queda muy pequeña.','Es demasiado pequeña para mí.']],
+['t','¿Tiene la factura?','Haben Sie den Beleg?'],
+['u','Ja, hier. Du hast es am Samstag gekauft.','Sí, aquí está. La compré el sábado.',['Sí, aquí tiene. La compré el sábado pasado.']],
+['t','En ese color no me queda una talla más grande.','In dieser Farbe habe ich keine größere Größe mehr.'],
+['u','Frag, ob es sie in Blau gibt.','¿La tiene en azul?',['¿Y en azul?','¿Hay en azul?']],
+['t','Tampoco. Le puedo devolver el dinero.','Auch nicht. Ich kann Ihnen das Geld zurückgeben.'],
+['u','Einverstanden. Frag, ob es auf die Karte zurückgeht.','Está bien. ¿Me lo devuelve a la tarjeta?',['De acuerdo. ¿Lo devuelve a la tarjeta?']],
+['t','Sí, tarda unos tres días.','Ja, das dauert etwa drei Tage.'],
+['u','Bedank dich und verabschiede dich.','Perfecto, muchas gracias. ¡Que le vaya bien!',['Gracias. ¡Buenas tardes!']]]},
+{id:'deporte',g:'Alltag',t:'Sich zum Sport verabreden',s:'Vorschlagen, ablehnen, Treffpunkt',z:[
+['t','¿Hacemos algo el domingo?','Machen wir am Sonntag etwas?'],
+['u','Schlag eine Radtour am Fluss vor.','¿Qué le parece si andamos en bicicleta por el río?',['¿Vamos en bicicleta por el río?']],
+['t','Me gusta la idea. ¿Cuántos kilómetros son?','Die Idee gefällt mir. Wie viele Kilometer sind das?'],
+['u','Etwa vierzig, aber es ist flach.','Unos cuarenta, pero es plano.',['Más o menos cuarenta kilómetros, pero todo es plano.']],
+['t','¡Uy! Hace mucho que no entreno.','Uff! Ich habe lange nicht trainiert.'],
+['u','Beruhige: Ihr könnt langsam fahren und unterwegs einen Kaffee trinken.','No se preocupe, vamos despacio y tomamos un café en el camino.',['Tranquila, podemos ir despacio y parar a tomar un café.']],
+['t','Así sí. ¿Dónde nos vemos?','So schon. Wo treffen wir uns?'],
+['u','Vor dem Bahnhof, um zehn.','Enfrente de la estación, a las diez.',['A las diez, delante de la estación.']],
+['t','¿Y si llueve?','Und wenn es regnet?'],
+['u','Dann geht ihr schwimmen.','Si llueve, vamos a nadar.',['Entonces vamos a la piscina.']]]},
+{id:'tecnico',g:'Alltag',t:'Der Handwerker kommt',s:'Schaden erklären, Preis klären',z:[
+['t','Buenos días, vengo por la lavadora.','Guten Morgen, ich komme wegen der Waschmaschine.'],
+['u','Bitte ihn herein. Die Maschine ist in der Küche.','Pase, por favor. Está en la cocina.',['Adelante. La lavadora está en la cocina.']],
+['t','¿Qué le pasa?','Was hat sie?'],
+['u','Sie wäscht, aber das Wasser läuft nicht ab.','Lava, pero el agua no sale.',['Funciona, pero no saca el agua.']],
+['t','¿Desde cuándo?','Seit wann?'],
+['u','Seit gestern Abend. Außerdem macht sie ein seltsames Geräusch.','Desde anoche. Además hace un ruido raro.',['Desde ayer por la noche, y hace un ruido extraño.']],
+['t','Ajá. Hay que cambiar una pieza.','Aha. Da muss ein Teil getauscht werden.'],
+['u','Frag, was es kostet und wie lange es dauert.','¿Cuánto cuesta y cuánto tiempo tarda?',['¿Cuánto sale y cuánto dura el arreglo?']],
+['t','Unos ochenta euros. La pieza llega mañana.','Etwa achtzig Euro. Das Teil kommt morgen.'],
+['u','Frag, ob es sich lohnt, sie zu reparieren: Sie ist zehn Jahre alt.','Tiene diez años. ¿Vale la pena arreglarla?',['¿Vale la pena repararla? Ya tiene diez años.']],
+['t','Yo diría que sí, el motor está bien.','Ich würde sagen ja, der Motor ist in Ordnung.'],
+['u','Gut, er soll es machen. Du bist morgen ab vier zu Hause.','Bueno, hágalo. Mañana estoy en casa a partir de las cuatro.',['De acuerdo. Mañana estoy en casa después de las cuatro.']]]},
+{id:'curso',g:'Alltag',t:'Im Spanischkurs',s:'Warum lernst du? Kennenlernen in der Pause',z:[
+['t','¿Y usted por qué aprende español?','Und warum lernen Sie Spanisch?'],
+['u','Du warst in Costa Rica und möchtest noch einmal hin.','Estuve en Costa Rica y quiero volver.',['Fui a Costa Rica y me gustaría volver.']],
+['t','¡Qué envidia! ¿Qué fue lo que más le gustó?','Da werde ich neidisch! Was hat Ihnen am besten gefallen?'],
+['u','Die Natur, und dass die Leute sich Zeit nehmen.','La naturaleza, y que la gente se toma su tiempo.',['Lo que más me gustó fue la naturaleza y la calma de la gente.']],
+['t','A mí me cuesta mucho hablar. ¿A usted no?','Mir fällt das Sprechen sehr schwer. Ihnen nicht?'],
+['u','Doch, am Anfang auch. Jetzt sprichst du jeden Tag ein bisschen mit dir selbst.','Al principio sí. Ahora hablo un poco conmigo mismo todos los días.',['También, pero practico todos los días hablando sola.']],
+['t','Buena idea. ¿Y qué hace con las palabras nuevas?','Gute Idee. Und was machen Sie mit neuen Wörtern?'],
+['u','Du benutzt eine App mit Karten und liest kurze Texte.','Uso una aplicación con tarjetas y leo textos cortos.',['Tengo una aplicación con tarjetas y también leo textos cortos.']],
+['t','¿Practicamos juntos algún día?','Üben wir mal zusammen?'],
+['u','Gern. Schlag Mittwoch nach dem Kurs vor.','Con mucho gusto. ¿Qué tal el miércoles después de la clase?',['Claro. ¿Le parece el miércoles, después del curso?']]]},
+{id:'opinion',g:'Alltag',t:'Freundlich widersprechen',s:'Diskussion unter Freunden, B1–B2',z:[
+['t','La gente ya no lee, solo mira el celular.','Die Leute lesen nicht mehr, sie schauen nur aufs Handy.'],
+['u','Stimm teilweise zu, aber auf dem Handy liest man auch.','Hasta cierto punto sí, pero en el celular también se lee.',['Puede ser, pero mucha gente lee en el celular.']],
+['t','No es lo mismo que un libro.','Das ist nicht dasselbe wie ein Buch.'],
+['u','Da hat sie recht. Es kommt darauf an, was man liest.','En eso tiene razón. Depende de lo que uno lea.',['Tiene razón, pero depende de qué se lee.']],
+['t','Yo prohibiría los celulares en la mesa.','Ich würde Handys am Tisch verbieten.'],
+['u','Du bist einverstanden, vorausgesetzt, es gilt für alle.','Estoy de acuerdo, siempre y cuando sea para todos.',['De acuerdo, pero entonces para todos.']],
+['t','¿También para usted?','Auch für Sie?'],
+['u','Gib lachend zu: Das würde dir schwerfallen.','Lo admito, me costaría mucho.',['La verdad, me costaría bastante.']],
+['t','¡Ajá! Entonces, ¿qué propone?','Aha! Was schlagen Sie also vor?'],
+['u','Wer zuerst aufs Handy schaut, wäscht ab.','El primero que mire el celular lava los platos.',['Quien mire primero el celular, lava los platos.']]]},
+{id:'premed',g:'Klinik',t:'Prämedikationsgespräch',s:'Du bist die Ärztin oder der Arzt',z:[
+['u','Stell dich vor: Du machst morgen die Narkose.','Buenas tardes, soy el anestesiólogo. Mañana le voy a poner la anestesia.',['Buenas tardes, soy la anestesióloga. Mañana me encargo de su anestesia.']],
+['t','Mucho gusto, doctor. Estoy un poco nerviosa.','Freut mich, Herr Doktor. Ich bin ein bisschen nervös.'],
+['u','Das ist ganz normal. Du hast ein paar Fragen.','Es muy normal. Le voy a hacer unas preguntas.',['No se preocupe, es normal. Tengo algunas preguntas.']],
+['t','Claro, dígame.','Natürlich, bitte.'],
+['u','Frag nach früheren Operationen und Problemen mit der Narkose.','¿La han operado antes? ¿Tuvo problemas con la anestesia?',['¿Ha tenido otras operaciones? ¿Hubo algún problema con la anestesia?']],
+['t','Sí, de la vesícula. Después vomité mucho.','Ja, an der Galle. Danach habe ich viel erbrochen.'],
+['u','Du gibst ihr etwas gegen die Übelkeit. Frag nach Allergien.','Le vamos a dar algo para las náuseas. ¿Es alérgica a algo?',['Le damos un medicamento contra las náuseas. ¿Tiene alguna alergia?']],
+['t','A la penicilina. Y tomo una pastilla para la presión.','Gegen Penicillin. Und ich nehme eine Tablette für den Blutdruck.'],
+['u','Frag, ob sie raucht und ob sie lockere Zähne oder eine Prothese hat.','¿Fuma? ¿Tiene dientes flojos o una prótesis?',['¿Usted fuma? ¿Tiene algún diente flojo o prótesis dental?']],
+['t','No fumo. Tengo una prótesis arriba.','Ich rauche nicht. Ich habe oben eine Prothese.'],
+['u','Die muss sie vorher herausnehmen. Ab Mitternacht nichts essen.','Se la tiene que quitar antes. Y desde la medianoche no coma nada.',['Antes de la operación se la quita, por favor. No coma nada después de medianoche.']],
+['t','¿Y agua sí puedo tomar?','Und Wasser darf ich trinken?'],
+['u','Klares Wasser bis zwei Stunden vorher. Frag, ob sie noch Fragen hat.','Agua sí, hasta dos horas antes. ¿Tiene alguna pregunta?',['Sí, agua hasta dos horas antes. ¿Le queda alguna duda?']]]},
+{id:'urgencia',g:'Klinik',t:'Notfall: Atemnot',s:'Kurze Fragen, klare Anweisungen',z:[
+['t','¡Doctora, mi papá no puede respirar!','Frau Doktor, mein Vater bekommt keine Luft!'],
+['u','Beruhige und frag, seit wann.','Tranquila, ya lo atendemos. ¿Desde cuándo está así?',['Ya lo ayudamos. ¿Desde cuándo?']],
+['t','Desde hace una hora. Y le duele el pecho.','Seit einer Stunde. Und ihm tut die Brust weh.'],
+['u','Sprich den Vater an: Er soll sitzen bleiben und ruhig atmen.','Señor, quédese sentado y respire tranquilo.',['Señor, no se acueste. Respire despacio.']],
+['t','Me… me falta el aire.','Ich … ich kriege keine Luft.'],
+['u','Du gibst ihm Sauerstoff und legst einen Zugang.','Le voy a poner oxígeno y una vía en el brazo.',['Le doy oxígeno y le pongo una vía.']],
+['t','¿Es el corazón?','Ist es das Herz?'],
+['u','Ihr macht jetzt ein EKG. Frag die Tochter nach Vorerkrankungen.','Ahora le hacemos un electrocardiograma. ¿Tiene alguna enfermedad?',['Vamos a hacer un electrocardiograma. ¿Padece de algo?']],
+['t','Tiene diabetes y tuvo un infarto hace dos años.','Er hat Diabetes und hatte vor zwei Jahren einen Herzinfarkt.'],
+['u','Frag, welche Medikamente er nimmt.','¿Qué medicamentos toma?',['¿Toma algún medicamento? ¿Cuál?']],
+['t','Tengo la lista aquí.','Ich habe die Liste hier.'],
+['u','Sehr gut. Bitte sie, draußen zu warten. Du kommst gleich zu ihr.','Muy bien. Espere afuera, por favor. Enseguida hablo con usted.',['Perfecto. ¿Puede esperar afuera? Ahora mismo le informo.']]]}
 ];
 
 const TIPQ=[
@@ -405,7 +528,21 @@ const TIPQ=[
 {t:'Von A1 bis B2: wo du stehst, was als Nächstes kommt',q:[
 ['Si ___ tiempo, viajaría más.','Wenn ich Zeit hätte, würde ich mehr reisen.',['tuviera','tendría','tengo'],'Nach <i>si</i> („falls“) nie der Konditional → Subjuntivo Imperfecto.'],
 ['Si fuera más barato, lo ___.','Wenn es billiger wäre, würde ich es kaufen.',['compraría','comprara','compro'],'Der Teil ohne <i>si</i> steht im Konditional.'],
-['hicieron → si yo ___','wenn ich … machte',['hiciera','haría','hacía'],'<i>-ron</i> weg, <b>-ra</b> dran.']]}
+['hicieron → si yo ___','wenn ich … machte',['hiciera','haría','hacía'],'<i>-ron</i> weg, <b>-ra</b> dran.']]},
+{t:'Irreale Sätze: wenn ich wäre, hätte, könnte',q:[
+['Si ___ más tiempo, leería más.','Wenn ich mehr Zeit hätte, würde ich mehr lesen.',['tuviera','tendría','tengo'],'Im <i>si</i>-Teil Subjuntivo Imperfecto, nie Konditional.'],
+['Si fuera usted, no lo ___.','An Ihrer Stelle würde ich es nicht tun.',['haría','hiciera','haré'],'Im Teil ohne <i>si</i> steht der Konditional.'],
+['Si ___, nos quedamos en casa.','Falls es regnet, bleiben wir zu Hause. (gut möglich)',['llueve','lloviera','llovería'],'Echte Möglichkeit → <i>si</i> + Präsens.'],
+['Si lo ___ sabido, habría venido.','Wenn ich es gewusst hätte, wäre ich gekommen.',['hubiera','habría','había'],'Vergangen und unerfüllt → <i>si</i> + <b>hubiera</b> + Partizip.'],
+['Habla como si lo ___ todo.','Er redet, als wüsste er alles.',['supiera','sabe','sabría'],'Nach <i>como si</i> immer Subjuntivo Imperfecto.'],
+['Ojalá ___ aquí.','Wären Sie doch hier! (Sie sind es nicht)',['estuviera','está','estaría'],'<i>ojalá</i> + Imperfecto = Wunsch, der sich wohl nicht erfüllt.']]},
+{t:'„Er sagte, dass …“: indirekte Rede',q:[
+['Dijo que ___ cansado.','Er sagte, er sei müde.',['estaba','está siendo','estuviera'],'Präsens → <b>Imperfecto</b>. Der Subjuntivo steht nur bei Aufforderungen.'],
+['Dijo que ___ mañana.','Er sagte, er werde morgen anrufen.',['llamaría','llamara','llamó'],'Futur → <b>Konditional</b>.'],
+['Me dijo que ___ más despacio.','Er sagte mir, ich solle langsamer sprechen.',['hablara','hablaba','hablaría'],'Aufforderung → <b>Subjuntivo Imperfecto</b>.'],
+['Dijo que ya ___ comido.','Sie sagte, sie habe schon gegessen.',['había','hubiera','habría'],'Vergangenheit → <b>había</b> + Partizip.'],
+['Me preguntó ___ tenía hambre.','Sie fragte mich, ob ich Hunger hätte.',['si','que','cuando'],'Frage ohne Fragewort → <b>si</b> = ob.'],
+['Me preguntó dónde ___.','Er fragte mich, wo ich wohnte.',['vivía','viviera','vivo yo'],'Fragewort bleibt, mit Akzent; die Zeit rückt zurück.']]}
 ];
 
 /* Stufe je Tipps-Kapitel für die Liste „Tipps üben“; was hier fehlt, ist A2 */
@@ -437,7 +574,7 @@ const TIPLV={
     'Warum alles wie ein einziges Wort klingt',
     'vos verstehen: Costa Rica bis Argentinien',
     'Spanisch anderswo: was sich ändert'],
-  b2:['Von A1 bis B2: wo du stehst, was als Nächstes kommt']};
+  b2:['Von A1 bis B2: wo du stehst, was als Nächstes kommt','Irreale Sätze: wenn ich wäre, hätte, könnte','„Er sagte, dass …“: indirekte Rede']};
 
 const REISE=[
 {t:'Notfall',alert:true,s:[

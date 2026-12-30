@@ -130,10 +130,18 @@
         <p class="shint" id="hintHint"></p>
         <div class="store">
           <h4>Zusätzliche Übungen auf der Startseite</h4>
+          <label class="toggle">Sprechaufgabe des Tages <input type="checkbox" data-xk="sp" switch></label>
           <label class="toggle">Szenen durchspielen <input type="checkbox" data-xk="dlg" switch></label>
+          <label class="toggle">Kurze Texte lesen <input type="checkbox" data-xk="rd" switch></label>
+          <label class="toggle">Umschreiben zu zweit <input type="checkbox" data-xk="tabu" switch></label>
           <label class="toggle">Tipps üben <input type="checkbox" data-xk="tipq" switch></label>
           <label class="toggle">Sammelalbum <input type="checkbox" data-xk="album" switch></label>
-          <p class="shint">Gilt nur für dieses Profil. Szenen und Tipps-Fragen zählen nicht zu Tagesplan und Serie.</p>
+          <p class="shint">Gilt nur für dieses Profil. Diese Übungen zählen nicht zu Tagesplan und Serie.</p>
+        </div>
+        <div class="store">
+          <h4>Klinik-Spanisch</h4>
+          <label class="toggle">Medizinische Kapitel und Szenen <input type="checkbox" data-xk="med" switch></label>
+          <p class="shint">Anamnese, Prämedikation, OP und Notfall als eigene Stufe „Med“, im Wortschatz, in den Szenen und beim Sprechen. Gilt nur für dieses Profil. Ausschalten blendet die Karten aus, ihr Lernstand bleibt.</p>
         </div>
         <div class="store" id="ttsBox" style="margin-top:4px">
           <div class="strow"><span>Sprachausgabe</span><span id="ttsStat">–</span></div>
@@ -271,11 +279,13 @@
 <script src="tipps.js"></script>
 <script src="escenas.js"></script>
 <script src="uebungen.js"></script>
+<script src="textos.js"></script>
 <script src="app.js"></script>
 <script src="verbcore.js"></script>
 <script src="tipcore.js"></script>
 <script src="verbtrainer.js"></script>
 <script src="extras.js"></script>
+<script src="praxis.js"></script>
 
 </body>
 </html>

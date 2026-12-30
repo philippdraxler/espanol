@@ -111,7 +111,7 @@ function vtShow(){
 
 function vtCheckNow(giveUp){
   const e=VTR.queue[0], c=e.card, s=vtSettings(), rows=[...vtEl().querySelectorAll('.vtrow')];
-  const res=c.items.map((it,i)=>giveUp?'wrong':vtCheck(rows[i].querySelector('input').value,it.answers,s.strict,c.form==='impv'));
+  const res=c.items.map((it,i)=>giveUp?'wrong':vtCheck(rows[i].querySelector('input').value,it.also?[...it.answers,...it.also]:it.answers,s.strict,c.form==='impv'));
   const wrong=res.map((r,i)=>r==='ok'?-1:i).filter(i=>i>=0);
   const g=vtGrade(c,wrong,!!e.redo);                     // bewertet und speichert sofort
   VTCHK=Date.now();

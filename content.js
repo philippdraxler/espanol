@@ -246,6 +246,40 @@ const GRAM=[
 </ul>`},
 
 
+{g:"Verben",t:"Subjuntivo Imperfecto — wäre, hätte, käme",h:`
+<p>Die Form für alles Ausgedachte: <i>wenn ich hätte, als ob er wäre</i>. Bauplan ohne Ausnahme: <b>ellos-Form des Indefinido, <i>-ron</i> weg, <i>-ra</i> dran.</b></p>
+<table><tr><th></th><th>hablar</th><th>comer</th><th>ser, ir</th></tr>
+<tr><td class="de">yo</td><td class="mono">hablara</td><td class="mono">comiera</td><td class="mono"><b>fuera</b></td></tr>
+<tr><td class="de">tú</td><td class="mono">hablaras</td><td class="mono">comieras</td><td class="mono"><b>fueras</b></td></tr>
+<tr><td class="de">él, usted</td><td class="mono">hablara</td><td class="mono">comiera</td><td class="mono"><b>fuera</b></td></tr>
+<tr><td class="de">nosotros</td><td class="mono">habláramos</td><td class="mono">comiéramos</td><td class="mono"><b>fuéramos</b></td></tr>
+<tr class="nr"><td colspan="4"><div class="note"><span class="tag">Falle</span>Nur <b>nosotros</b> trägt einen Akzent, und zwar auf dem Vokal vor <i>-ramos</i>.</div></td></tr>
+<tr><td class="de">vosotros</td><td class="mono">hablarais</td><td class="mono">comierais</td><td class="mono"><b>fuerais</b></td></tr>
+<tr><td class="de">ellos, ustedes</td><td class="mono">hablaran</td><td class="mono">comieran</td><td class="mono"><b>fueran</b></td></tr></table>
+<p>In Büchern steht auch <i>hablase, comiese, fuese</i>. Das bedeutet dasselbe, in Lateinamerika hört man fast nur <i>-ra</i>.</p>
+<p>Unregelmäßig ist nur, was es schon im Indefinido war: <span class="es">tuvieron → tuviera</span> · <span class="es">hicieron → hiciera</span> · <span class="es">dijeron → dijera</span> · <span class="es">pudieron → pudiera</span> · <span class="es">durmieron → durmiera</span></p>
+<ul class="phr">
+<li><span class="es">Si tuviera dinero, compraría una casa.</span> <span class="gloss">Wenn ich Geld hätte, würde ich ein Haus kaufen.</span></li>
+<li><span class="es">Quería que usted lo supiera.</span> <span class="gloss">Ich wollte, dass Sie es wissen.</span></li>
+<li class="nr"><div class="note t"><span class="tag">Merke</span>Steht der Wunsch in der Vergangenheit, rückt auch der Subjuntivo zurück: <span class="es">Quiero que venga</span>, aber <span class="es">Quería que viniera</span>.</div></li>
+</ul>
+<p>Zum Üben: Tab Konjugieren, Einstellungen, Form „Subj. Imperfecto“ einschalten. Wann du ihn brauchst, steht unter Tipps &amp; Tricks, „Irreale Sätze“.</p>`},
+{g:"Verben",t:"Plusquamperfekt — hatte, hätte gemacht",h:`
+<p><b>haber + Partizip</b>, nur dass <i>haber</i> in einer anderen Zeit steht. Das Partizip bleibt immer auf <i>-o</i>.</p>
+<table><tr><th></th><th>hatte gemacht</th><th>hätte gemacht (nach si)</th><th>hätte, würde … haben</th></tr>
+<tr><td class="de">yo</td><td class="mono">había hecho</td><td class="mono">hubiera hecho</td><td class="mono">habría hecho</td></tr>
+<tr><td class="de">tú</td><td class="mono">habías hecho</td><td class="mono">hubieras hecho</td><td class="mono">habrías hecho</td></tr>
+<tr><td class="de">él, usted</td><td class="mono">había hecho</td><td class="mono">hubiera hecho</td><td class="mono">habría hecho</td></tr>
+<tr><td class="de">nosotros</td><td class="mono">habíamos hecho</td><td class="mono">hubiéramos hecho</td><td class="mono">habríamos hecho</td></tr>
+<tr><td class="de">vosotros</td><td class="mono">habíais hecho</td><td class="mono">hubierais hecho</td><td class="mono">habríais hecho</td></tr>
+<tr><td class="de">ellos, ustedes</td><td class="mono">habían hecho</td><td class="mono">hubieran hecho</td><td class="mono">habrían hecho</td></tr></table>
+<div class="note"><span class="tag">Falle</span>Deutsch bildet manches mit „sein“: „ich war gegangen“. Spanisch immer mit <i>haber</i>: <span class="es">me había ido</span>.</div>
+<ul class="phr">
+<li><span class="es">Cuando llegamos, el bus ya había salido.</span> <span class="gloss">Als wir ankamen, war der Bus schon abgefahren.</span></li>
+<li><span class="es">Si hubiera reservado, habría tenido campo.</span> <span class="gloss">Wenn ich reserviert hätte, hätte ich Platz bekommen.</span></li>
+<li class="nr"><div class="note t"><span class="tag">Merke</span>Im Alltag hörst du auch im zweiten Teil <i>hubiera</i>: <span class="es">Si hubiera reservado, hubiera tenido campo.</span> Das ist richtig. Umgekehrt geht es nicht: nie <i>si habría</i>.</div></li>
+<li><span class="es">Nunca había visto un tucán.</span> <span class="gloss">Ich hatte noch nie einen Tukan gesehen.</span></li>
+</ul>`},
 {g:'Substantive & Adjektive',t:'Substantiv, Artikel, Plural',h:`
 <table>
 <tr><th>Endung</th><th>Genus</th><th>Ausnahmen</th></tr>
@@ -959,7 +993,39 @@ const VOC=[
 <li><span class="es">Supongamos que tiene razón.</span> <span class="gloss">Nehmen wir an, Sie haben recht.</span></li>
 <li><span class="es">Si lo hubiera sabido, habría venido.</span> <span class="gloss">Wenn ich es gewusst hätte, wäre ich gekommen.</span></li>
 </ul>
-<div class="note"><span class="tag">Falle</span>„so tun als ob“ ist <b>fingir</b>, nicht <i>pretender</i>: Das heißt „beabsichtigen“.</div>`}
+<div class="note"><span class="tag">Falle</span>„so tun als ob“ ist <b>fingir</b>, nicht <i>pretender</i>: Das heißt „beabsichtigen“.</div>`},
+{g:"Med · Anästhesie & Notfall",t:"Anamnese",h:`
+<p class="words"><b>los antecedentes</b> <span>Vorgeschichte, Vorerkrankungen</span> · <b>la presión alta</b> <span>Bluthochdruck</span> · <b>el infarto</b> <span>Herzinfarkt</span> · <b>el asma</b> <span>Asthma</span> · <b>la diabetes</b> <span>Diabetes</span> · <b>el anticoagulante</b> <span>Blutverdünner</span> · <b>la dosis</b> <span>Dosis</span> · <b>en ayunas</b> <span>nüchtern</span> · <b>el embarazo</b> <span>Schwangerschaft</span> · <b>la prótesis dental</b> <span>Zahnprothese</span> · <b>la falta de aire</b> <span>Atemnot</span> · <b>desmayarse</b> <span>ohnmächtig werden</span> · <b>la hinchazón</b> <span>Schwellung</span> · <b>el hormigueo</b> <span>Kribbeln</span> · <b>la enfermedad</b> <span>Krankheit</span></p>
+<ul class="phr">
+<li><span class="es">¿Desde cuándo tiene el dolor?</span> <span class="gloss">Seit wann haben Sie den Schmerz?</span></li>
+<li><span class="es">¿Lo han operado antes?</span> <span class="gloss">Sind Sie schon einmal operiert worden?</span></li>
+<li><span class="es">¿Es alérgico a algún medicamento?</span> <span class="gloss">Sind Sie gegen ein Medikament allergisch?</span></li>
+</ul>
+<div class="note t"><span class="tag">Merke</span>Zu einer Frau: <span class="es">¿<b>La</b> han operado?</span> · <span class="es">¿Es alérgic<b>a</b>?</span></div>`},
+{g:"Med · Anästhesie & Notfall",t:"Prämedikation & Aufklärung",h:`
+<p class="words"><b>la anestesia general</b> <span>Vollnarkose</span> · <b>la anestesia raquídea</b> <span>Spinalanästhesie</span> · <b>la epidural</b> <span>Periduralanästhesie, PDA</span> · <b>el consentimiento</b> <span>Einwilligung</span> · <b>el riesgo</b> <span>Risiko</span> · <b>la complicación</b> <span>Komplikation</span> · <b>el efecto secundario</b> <span>Nebenwirkung</span> · <b>la mascarilla</b> <span>Maske</span> · <b>la vía</b> <span>venöser Zugang</span> · <b>la aguja</b> <span>Nadel</span> · <b>el tranquilizante</b> <span>Beruhigungsmittel</span> · <b>despertar</b> <span>aufwachen, wecken</span> · <b>vigilar</b> <span>überwachen</span> · <b>flojo</b> <span>locker, wackelig</span></p>
+<ul class="phr">
+<li><span class="es">No coma nada desde la medianoche.</span> <span class="gloss">Essen Sie ab Mitternacht nichts.</span></li>
+<li><span class="es">Voy a estar con usted todo el tiempo.</span> <span class="gloss">Ich werde die ganze Zeit bei Ihnen sein.</span></li>
+<li><span class="es">¿Le queda alguna duda?</span> <span class="gloss">Haben Sie noch Fragen?</span></li>
+</ul>
+<div class="note"><span class="tag">Falle</span>„Nüchtern“ vor der Operation ist <span class="es">en ayunas</span>. <i>sobrio</i> heißt nicht betrunken.</div>`},
+{g:"Med · Anästhesie & Notfall",t:"OP & Aufwachraum",h:`
+<p class="words"><b>el quirófano</b> <span>Operationssaal</span> · <b>la sala de recuperación</b> <span>Aufwachraum</span> · <b>el cirujano / la cirujana</b> <span>Chirurg / Chirurgin</span> · <b>el tubo</b> <span>Schlauch, Tubus</span> · <b>intubar</b> <span>intubieren</span> · <b>el suero</b> <span>Infusion</span> · <b>la transfusión</b> <span>Bluttransfusion</span> · <b>la sonda</b> <span>Blasenkatheter, Sonde</span> · <b>el analgésico</b> <span>Schmerzmittel</span> · <b>los escalofríos</b> <span>Schüttelfrost, Zittern</span> · <b>apretar</b> <span>drücken</span> · <b>la venda</b> <span>Verband</span> · <b>la cicatriz</b> <span>Narbe</span> · <b>vomitar</b> <span>sich übergeben</span></p>
+<ul class="phr">
+<li><span class="es">La operación salió bien.</span> <span class="gloss">Die Operation ist gut verlaufen.</span></li>
+<li><span class="es">Del uno al diez, ¿cuánto le duele?</span> <span class="gloss">Von eins bis zehn, wie stark sind die Schmerzen?</span></li>
+<li><span class="es">Abra los ojos y respire profundo.</span> <span class="gloss">Öffnen Sie die Augen und atmen Sie tief.</span></li>
+</ul>
+<div class="note"><span class="tag">Falle</span><b>el suero</b> ist die Infusion am Tropf. <i>la infusión</i> verstehen Patienten als Kräutertee.</div>`},
+{g:"Med · Anästhesie & Notfall",t:"Notfall & Intensivstation",h:`
+<p class="words"><b>la unidad de cuidados intensivos</b> <span>Intensivstation</span> · <b>el paro cardíaco</b> <span>Herzstillstand</span> · <b>la reanimación</b> <span>Wiederbelebung</span> · <b>el pulso</b> <span>Puls</span> · <b>inconsciente</b> <span>bewusstlos</span> · <b>la hemorragia</b> <span>Blutung</span> · <b>el derrame cerebral</b> <span>Schlaganfall</span> · <b>la fractura</b> <span>Knochenbruch</span> · <b>el respirador</b> <span>Beatmungsgerät</span> · <b>la radiografía</b> <span>Röntgenbild</span> · <b>el ultrasonido</b> <span>Ultraschall</span> · <b>la muestra de sangre</b> <span>Blutprobe</span> · <b>estable</b> <span>stabil</span> · <b>grave</b> <span>ernst, schwer krank</span> · <b>la camilla</b> <span>Trage, Liege</span> · <b>el familiar</b> <span>Angehöriger</span></p>
+<ul class="phr">
+<li><span class="es">Quédese acostado y respire tranquilo.</span> <span class="gloss">Bleiben Sie liegen und atmen Sie ruhig.</span></li>
+<li><span class="es">Estamos haciendo todo lo posible.</span> <span class="gloss">Wir tun alles, was möglich ist.</span></li>
+<li><span class="es">¿Me puede decir su nombre?</span> <span class="gloss">Können Sie mir Ihren Namen sagen?</span></li>
+</ul>
+<div class="note t"><span class="tag">Merke</span>Patienten sagen für Blutdruck, Zucker und Herz meist die einfachen Wörter: <span class="es">la presión, el azúcar, el corazón</span>. Nimm sie auch, statt <i>hipertensión</i> oder <i>glucemia</i>.</div>`}
 ];
 
 const VERBS=[
