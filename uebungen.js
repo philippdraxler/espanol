@@ -1,6 +1,7 @@
 /* ===================== Zusätzliche Übungen: Daten =====================
    DIALOGE  Szenen zum Durchspielen. z: ['t',es,de] = der andere spricht · ['u',Auftrag,Musterlösung,[weitere richtige]] = du bist dran
    TIPQ     Fragen zu den Kapiteln in tipps.js, gleiche Reihenfolge wie dort. t = Kapiteltitel (muss genau stimmen), q: [Satz mit ___, Deutsch, [richtig, falsch …], Begründung]
+   TIPLV    Stufe (a1–b2) der Kapitel in TIPQ
    REISE    Sätze für unterwegs, Notfall zuerst
    TIPLINK  Merkhilfen für Problemkarten: [Muster auf das Kartenwort, Hilfe, Kapiteltitel oder '']; der erste Treffer gilt
    Anzeige und Logik: extras.js. Durchgehend usted. */
@@ -406,6 +407,37 @@ const TIPQ=[
 ['Si fuera más barato, lo ___.','Wenn es billiger wäre, würde ich es kaufen.',['compraría','comprara','compro'],'Der Teil ohne <i>si</i> steht im Konditional.'],
 ['hicieron → si yo ___','wenn ich … machte',['hiciera','haría','hacía'],'<i>-ron</i> weg, <b>-ra</b> dran.']]}
 ];
+
+/* Stufe je Tipps-Kapitel für die Liste „Tipps üben“; was hier fehlt, ist A2 */
+const TIPLV={
+  a1:['Kleine Wörter: immer oder nie',
+    'Mögen, lieben, wollen: welches Verb?',
+    'Zahlen und Zeit ohne Nachdenken',
+    'Einmal „bitte“, vier Übersetzungen',
+    'Akzente, die das Wort ändern',
+    'Wörter erraten: Endungen umbauen',
+    'Lehrbuch-Spanisch und Costa Rica',
+    'Satzbau: deutsche Gewohnheiten ablegen',
+    'Zehn Fehler, die Deutsche verraten',
+    'Nicht verstanden? Gezielt nachfragen',
+    'Den deutschen Akzent ablegen',
+    'Zahlen, Preise und Uhrzeiten heraushören'],
+  b1:['Redewendungen wörtlich genommen',
+    'Fünf Verben, aus denen Wendungen entstehen',
+    'Das kleine „se“ und seine fünf Jobs',
+    'Indefinido oder Imperfecto: Foto oder Film?',
+    'Adjektiv davor oder dahinter?',
+    'lo + Adjektiv, lo que, lo de',
+    'Verben mit fester Präposition',
+    'Subjuntivo in einer Frage',
+    'Deutsche Wörter ohne Gegenstück',
+    'Falsche Freunde aus dem Englischen',
+    'Etwas erzählen: das Gerüst',
+    'Zustimmen, widersprechen, ausweichen',
+    'Warum alles wie ein einziges Wort klingt',
+    'vos verstehen: Costa Rica bis Argentinien',
+    'Spanisch anderswo: was sich ändert'],
+  b2:['Von A1 bis B2: wo du stehst, was als Nächstes kommt']};
 
 const REISE=[
 {t:'Notfall',alert:true,s:[

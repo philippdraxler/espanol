@@ -159,11 +159,11 @@ function tqList(){
   xOpen('Tipps üben','<h2 class="xh">Tipps üben</h2><p class="xp">Kurze Fragen zu den Kapiteln aus „Tipps &amp; Tricks“ und „Frei sprechen“, nach jeder Antwort mit Begründung.</p>'+
     '<button class="today" type="button" id="tqmix"><b>Gemischte Runde</b><span>'+TQ_N+' Fragen'+(due?' · '+due+' zur Wiederholung fällig':'')+'</span></button><div id="xl"></div>');
   $('tqmix').onclick=()=>tqRun(tqPick(),'Gemischte Runde',()=>tqPick());
-  let grp='';                              // Zwischentitel wie im Tab Grammatik
-  TIPQ.forEach(c=>{ const g=(TIPPS.find(x=>x.t===c.t)||{g:''}).g.replace(/^.*?: /,''); if(g!==grp){ grp=g; const h=document.createElement('h3'); h.className='th'; h.textContent=g; $('xl').appendChild(h); }
+  const lvOf=c=>Object.keys(TIPLV).find(k=>TIPLV[k].includes(c.t))||'a2';
+  LEVELS.forEach(lv=>TIPQ.filter(c=>lvOf(c)===lv.id).forEach((c,i)=>{ if(!i) $('xl').appendChild(lvHead(lv.id));
     const L=TQ.filter(x=>x.t===c.t), n=tqSafe(L), sn=L.filter(tqSt).length, b=document.createElement('button'); b.className='deck'; b.dataset.t=c.t;
     b.innerHTML='<div class="drow"><span class="dname">'+c.t+'</span><span class="duebadge none">'+(n===L.length?'✓':'')+'</span></div><div class="dmeta">'+L.length+' Fragen'+(sn?' · '+n+' sicher':'')+'</div>';
-    b.onclick=()=>tqChapter(c.t); $('xl').appendChild(b); });
+    b.onclick=()=>tqChapter(c.t); $('xl').appendChild(b); }));
 }
 function tqChapter(t){ const L=()=>shuffle(TQ.filter(x=>x.t===t)); tqRun(L(),t,L); }
 function tqRun(list,name,again){

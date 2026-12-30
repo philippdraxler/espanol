@@ -18,7 +18,7 @@ t('Langes Kapitel: 7 Abschnitte, zu', ev("vis('.body details').length===7&&!vis(
 ev("vis('.body details > summary')[2].click()");
 t('Abschnitt klappt auf, Kapitel bleibt', ev("vis('.body details[open]').length===1&&VIEW.gram.chap==='Objektpronomen'"));
 t('Zurück mindestens 48 px hoch', ev("document.querySelector('.secbar .back').offsetHeight>=48"));
-ev("nav('voc')"); t('Wortschatz: 7 Bereiche und Reisesätze', ev("vis('.secrow').length===7&&vis('#tripBtn').length===1"));
+ev("nav('voc')"); t('Wortschatz: 8 Bereiche und Reisesätze', ev("vis('.secrow').length===8&&vis('#tripBtn').length===1"));
 ev("nav('gram')"); t('Tabwechsel behält das Kapitel', ev("refTitle.textContent==='Objektpronomen'"));
 ev("bk()"); t('Zurück zum Bereich', ev("refTitle.textContent==='Satzbau'&&vis('#ref > details').length===4")); ev("bk()"); t('Zurück zur Übersicht', ev("vis('.secrow').length===6"));
 ev("document.querySelector('.secrow[data-sec^=Tipps]').click()"); t('Tipps: alle Kapitel, 4 Zwischentitel', ev("vis('#ref > details').length===TIPPS.filter(c=>c.g.startsWith('Tipps')).length&&vis('.parthead').length===4"));
@@ -36,6 +36,18 @@ t('Kein Fließtext mehr im Wortschatz', ev("!document.querySelector('.voc p.word
 ev("nav('verb')"); t('Verben unverändert als Liste', ev("vis('#ref > details').length===VERBS.length&&!vis('.secrow').length&&vis('.searchrow').length===1"));
 ev("vis('#ref > details > summary')[0].click()"); t('Verb klappt auf', ev("vis('#ref > details')[0].open"));
 ev("openTip(TIPPS[3].t)"); t('Kapitel von außen öffnen', ev("tab==='gram'&&refTitle.textContent.length>0&&vis('#ref > details.show')[0].dataset.t===TIPPS[3].t"));
+ev("SRS.c={};nav('quiz')");
+t('Abfrage: Stufen A1 bis B2 und Alle', ev("[...document.querySelectorAll('.lvl b')].map(b=>b.textContent).join()==='A1,A2,B1,B2,Alle'"));
+t('Jede Stufe hat Stapel und jeder Stapel eine Stufe', ev("LEVELS.every(L=>ALL.some(d=>d.lv===L.id))&&ALL.every(d=>LEVELS.some(L=>L.id===d.lv))&&[...LV_A2].every(n=>ALL.some(d=>d.name===n&&d.lv==='a2'))"));
+t('Alle Stapel stehen im Lernpfad', ev("ALL.every(d=>PATH_ORDER.includes(d.kind+':'+d.name))"));
+t('Lernpfad steigt von A1 bis B2', ev("PATH.les.every((l,i,A)=>!i||levelRank(A[i-1].lv)<=levelRank(l.lv))"));
+ev("deckKind='w';setLevel('alle')"); t('Alle: Kapitel unter vier Stufen', ev("[...document.querySelectorAll('#decklist .lvh')].map(h=>h.textContent.slice(0,2)).join()==='A1,A2,B1,B2'"));
+ev("setLevel('b2')"); t('B2: nur eigene Kapitel, keine Zwischentitel', ev("vis('#decklist .deck').length===WORD_DECKS.filter(d=>d.lv==='b2').length&&!vis('.lvh').length"));
+t('Alte Stufe ohne Lernstand: A1', ev("normLevel('basis')==='a1'&&normLevel('aufbau')==='a2'&&normLevel('b1')==='b1'"));
+ev("SRS.c={'w:hola':{b:2,due:today()-1,l:0,r:today()-3,s:2,d:5,fr:today()-3}};renderPick()");
+t('Alte Stufe mit Lernstand: Alle', ev("normLevel('basis')==='alle'"));
+t('Hinweis auf Fälliges in anderen Stufen', ev("vis('#lvhint').length===1&&$('lvhintT').textContent==='In anderen Stufen ist 1 Karte fällig.'"));
+ev("$('lvhintB').click()"); t('Hinweis führt zu Alle', ev("level==='alle'&&!vis('#lvhint').length&&$('kDue').textContent==='1'"));
 done();
 }
 </script>

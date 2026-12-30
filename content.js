@@ -931,7 +931,35 @@ const VOC=[
 <li><span class="es">Por un lado sí, por otro no.</span> <span class="gloss">Einerseits ja, andererseits nein.</span></li>
 <li><span class="es">Te aviso en cuanto sepa algo.</span> <span class="gloss">Ich sage dir Bescheid, sobald ich etwas weiß.</span></li>
 </ul>
-<div class="note"><span class="tag">Falle</span>Nach <b>en cuanto</b> und <b>hasta que</b> steht für die Zukunft der Subjuntivo: <span class="es">en cuanto llegue</span>, <span class="es">hasta que pare</span>. <b>sino</b> folgt nur auf eine Verneinung, sonst <i>pero</i>.</div>`}
+<div class="note"><span class="tag">Falle</span>Nach <b>en cuanto</b> und <b>hasta que</b> steht für die Zukunft der Subjuntivo: <span class="es">en cuanto llegue</span>, <span class="es">hasta que pare</span>. <b>sino</b> folgt nur auf eine Verneinung, sonst <i>pero</i>.</div>`},
+{g:"Aufbau B2 · Diskutieren & Nuancen",t:"Argumentieren & Abwägen",h:`
+<p class="words"><b>sin duda</b> <span>zweifellos</span> · <b>al fin y al cabo</b> <span>letzten Endes</span> · <b>en cuanto a</b> <span>was … betrifft</span> · <b>por el contrario</b> <span>im Gegenteil</span> · <b>no obstante</b> <span>dennoch</span> · <b>dado que</b> <span>da (förmlich)</span> · <b>siempre y cuando</b> <span>vorausgesetzt, dass</span> · <b>de lo contrario</b> <span>andernfalls</span> · <b>en resumen</b> <span>zusammengefasst</span> · <b>el argumento</b> <span>Argument</span> · <b>el prejuicio</b> <span>Vorurteil</span> · <b>la ventaja</b> <span>Vorteil</span> · <b>la desventaja</b> <span>Nachteil</span> · <b>convencer</b> <span>überzeugen</span> · <b>negar</b> <span>leugnen, bestreiten</span> · <b>tener en cuenta</b> <span>berücksichtigen</span> · <b>poner en duda</b> <span>anzweifeln</span></p>
+<ul class="phr">
+<li><span class="es">Hasta cierto punto tiene razón.</span> <span class="gloss">Bis zu einem gewissen Punkt haben Sie recht.</span></li>
+<li><span class="es">Eso no viene al caso.</span> <span class="gloss">Das tut nichts zur Sache.</span></li>
+</ul>
+<div class="note"><span class="tag">Falle</span>Nach <b>siempre y cuando</b> steht immer der Subjuntivo: <span class="es">siempre y cuando no llueva</span>.</div>`},
+{g:"Aufbau B2 · Diskutieren & Nuancen",t:"Verantwortung im Beruf",h:`
+<p class="words"><b>el reto</b> <span>Herausforderung</span> · <b>el logro</b> <span>Leistung, Erfolg</span> · <b>el plazo</b> <span>Frist</span> · <b>el compromiso</b> <span>Verpflichtung</span> · <b>la competencia</b> <span>Konkurrenz</span> · <b>el desempeño</b> <span>Arbeitsleistung</span> · <b>el sueldo</b> <span>Gehalt</span> · <b>la capacitación</b> <span>Fortbildung</span> · <b>renunciar</b> <span>kündigen (selbst)</span> · <b>despedir</b> <span>entlassen</span> · <b>contratar</b> <span>einstellen</span> · <b>ascender</b> <span>befördert werden, aufsteigen</span> · <b>encargarse de</b> <span>sich kümmern um</span> · <b>exigir</b> <span>verlangen, fordern</span> · <b>a largo plazo</b> <span>langfristig</span></p>
+<ul class="phr">
+<li><span class="es">Yo me encargo.</span> <span class="gloss">Ich kümmere mich darum.</span></li>
+<li><span class="es">No depende solo de mí.</span> <span class="gloss">Das hängt nicht nur von mir ab.</span></li>
+</ul>
+<div class="note"><span class="tag">Falle</span><b>renunciar</b> tust du selbst, <b>despedir</b> tut der Chef. <b>el compromiso</b> ist kein Kompromiss, der heißt <span class="es">el acuerdo</span>.</div>`},
+{g:"Aufbau B2 · Diskutieren & Nuancen",t:"Gefühle & Zwischentöne",h:`
+<p class="words"><b>el alivio</b> <span>Erleichterung</span> · <b>la nostalgia</b> <span>Wehmut, Sehnsucht</span> · <b>la culpa</b> <span>Schuld</span> · <b>el orgullo</b> <span>Stolz</span> · <b>la confianza</b> <span>Vertrauen</span> · <b>la envidia</b> <span>Neid</span> · <b>el rencor</b> <span>Groll</span> · <b>arrepentirse de</b> <span>bereuen</span> · <b>conmover</b> <span>bewegen, rühren</span> · <b>soportar</b> <span>ertragen, ausstehen</span> · <b>echar la culpa a</b> <span>die Schuld geben</span> · <b>desahogarse</b> <span>sich Luft machen</span> · <b>de mal humor</b> <span>schlecht gelaunt</span> · <b>agobiado</b> <span>überlastet</span> · <b>terco</b> <span>stur</span> · <b>sincero</b> <span>aufrichtig, ehrlich</span></p>
+<ul class="phr">
+<li><span class="es">Me da rabia que no me escuchen.</span> <span class="gloss">Es macht mich wütend, dass man mir nicht zuhört.</span></li>
+<li><span class="es">Me alegra que esté aquí.</span> <span class="gloss">Es freut mich, dass Sie hier sind.</span></li>
+</ul>
+<div class="note t"><span class="tag">Merke</span>Gefühl + <i>que</i> + andere Person verlangt den Subjuntivo: <span class="es">Me alegra que <b>esté</b> aquí.</span></div>`},
+{g:"Aufbau B2 · Diskutieren & Nuancen",t:"Wichtige Verben B2",h:`
+<p class="words"><b>desarrollar</b> <span>entwickeln</span> · <b>alcanzar</b> <span>erreichen</span> · <b>aumentar</b> <span>steigen, erhöhen</span> · <b>disminuir</b> <span>sinken, verringern</span> · <b>influir en</b> <span>beeinflussen</span> · <b>destacar</b> <span>hervorheben, herausragen</span> · <b>rechazar</b> <span>ablehnen</span> · <b>suponer</b> <span>annehmen, vermuten</span> · <b>asegurar</b> <span>versichern, sicherstellen</span> · <b>fingir</b> <span>so tun als ob</span> · <b>sospechar</b> <span>vermuten, ahnen</span> · <b>averiguar</b> <span>herausfinden</span> · <b>arriesgar</b> <span>riskieren</span> · <b>comprobar</b> <span>überprüfen</span> · <b>desconfiar de</b> <span>misstrauen</span> · <b>acostumbrarse a</b> <span>sich gewöhnen an</span> · <b>darse por vencido</b> <span>aufgeben</span></p>
+<ul class="phr">
+<li><span class="es">Supongamos que tiene razón.</span> <span class="gloss">Nehmen wir an, Sie haben recht.</span></li>
+<li><span class="es">Si lo hubiera sabido, habría venido.</span> <span class="gloss">Wenn ich es gewusst hätte, wäre ich gekommen.</span></li>
+</ul>
+<div class="note"><span class="tag">Falle</span>„so tun als ob“ ist <b>fingir</b>, nicht <i>pretender</i>: Das heißt „beabsichtigen“.</div>`}
 ];
 
 const VERBS=[

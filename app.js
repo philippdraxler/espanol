@@ -146,7 +146,7 @@ const TABNAME={gram:'Grammatik',voc:'Wortschatz'};
 const SECSUB={'Grundlagen':'Aussprache, Personalpronomen','Verben':'Präsens, Vergangenheit, Imperativ','Substantive & Adjektive':'Artikel, Plural, Steigerung','Satzbau':'Objektpronomen, gustar, por/para',[TT]:'Faustregeln, Redewendungen, falsche Freunde',[FS]:'Umschreiben, nachfragen, Akzent, Alltag',
   'A1 · Grundwortschatz':'Begrüßung, Ort, Zeit, Farben','A1 · Zahlen, Datum, Uhrzeit':'Auch Jahreszeiten und Wetter','A1–A2 · Situationen':'Restaurant, Unterkunft, Notfall','A2 · Ausdrucksweise':'Redewendungen, Tico-Spanisch',
   'Aufbau A2 · Menschen & Alltag':'Gefühle, Beruf, Wohnen, Küche','Aufbau B1 · Reise & Gespräch':'Mietwagen, Tiere, Probleme lösen',
-  'Aufbau B1 · Alltag & Welt':'Kleidung, Studium, Nachrichten, Kultur'};
+  'Aufbau B1 · Alltag & Welt':'Kleidung, Studium, Nachrichten, Kultur','Aufbau B2 · Diskutieren & Nuancen':'Argumente, Verantwortung, Gefühle'};
 const secName=g=>g.replace(/^.*? · /,''), secLvl=g=>g.includes(' · ')?g.split(' · ')[0]:'';
 const secsEl=document.createElement('div'); secsEl.id='secs'; ref.before(secsEl);
 const secBar=document.createElement('div'); secBar.className='secbar'; secBar.hidden=true; secBar.innerHTML='<button type="button" class="back"></button>';
@@ -727,21 +727,28 @@ function wordsFrom(html,withPhr){
 }
 const nk=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!.,]/g,'').trim();
 const SENT_KEYS=new Set(SENT_DECKS.flatMap(d=>d.items.map(it=>nk(it[1]))));
-/* Lernstufen. Eine neue Stufe = neue Kapitel im Wortschatz, deren Gruppe mit dem Präfix beginnt,
-   plus ein Eintrag hier. Reihenfolge = Reihenfolge, in der die Tagesrunde „Alle" Neues bringt. */
+/* Lernstufen A1–B2. Die Stufe eines Kapitels steht im Gruppennamen („Aufbau B1 · …“). Kapitel der Gruppe „A1–A2“ und
+   Satzstapel gehören zu A1, außer sie stehen in LV_A2. Reihenfolge = Reihenfolge, in der die Tagesrunde „Alle" Neues bringt. */
 const LEVELS=[
-  {id:'basis',  name:'Grundlagen', sub:'A1–A2 · Reise',     test:g=>!/^Aufbau/.test(g)},
-  {id:'aufbau', name:'Aufbau',     sub:'A2–B1 · Kapitel', test:g=>/^Aufbau/.test(g)},
+  {id:'a1',name:'A1',sub:'Einstieg'},
+  {id:'a2',name:'A2',sub:'Alltag'},
+  {id:'b1',name:'B1',sub:'Selbstständig'},
+  {id:'b2',name:'B2',sub:'Fortgeschritten'},
 ];
-const levelOf=g=>(LEVELS.find(L=>L.test(g))||LEVELS[0]).id;
+const LV_A2=new Set(['Natur & Ausflüge','Gesundheit & Notfall','Hochzeitsreise',                                          // Wörter
+  'Ausflüge & Natur','Hochzeitsreise & Smalltalk','Grammatik-Muster','Redewendungen & Tico']);                            // Sätze
+const levelOf=(g,name)=>{ const m=/\b(?:A1|A2|B1|B2)\b(?!–)/.exec(g.replace(/A1–A2/,'')); return m?m[0].toLowerCase():LV_A2.has(name)?'a2':'a1'; };
 const levelRank=id=>LEVELS.findIndex(L=>L.id===id)+1;
-if(!['alle',...LEVELS.map(l=>l.id)].includes(level)) level='basis';   // unbekannte gespeicherte Stufe
-const WORD_DECKS=VOC.map((b,i)=>{const lv=levelOf(b.g), adv=lv!=='basis'; return {id:'w'+i,name:b.t,kind:'w',lv,lvl:levelRank(lv),
+/* Gespeicherte Stufe prüfen. Bis v53 gab es nur basis (A1–A2) und aufbau (A2–B1): basis → alle, damit nichts Begonnenes
+   aus der Tagesrunde fällt (Neues kommt auch dort A1 zuerst), aufbau → a2. Ohne Lernstand beginnt man bei a1. */
+function normLevel(l){ return l==='alle'||LEVELS.some(L=>L.id===l)?l:l==='aufbau'?'a2':Object.keys(SRS.c||{}).length?'alle':'a1'; }
+level=normLevel(level);
+const WORD_DECKS=VOC.map((b,i)=>{const lv=levelOf(b.g,b.t), adv=/^Aufbau/.test(b.g); return {id:'w'+i,name:b.t,kind:'w',lv,lvl:levelRank(lv),
   items:wordsFrom(b.h,adv)
     .filter(([de,es])=>!SENT_KEYS.has(nk(es)))            // steht schon als Satzkarte
     .map(([de,es])=>[de.split(' — ')[0],es])}})            // Erklärung nach „—" gehört nicht in die Frage
   .filter(d=>d.items.length>=4);
-SENT_DECKS.forEach(d=>{d.kind='s'; d.lv='basis'; d.lvl=1;});
+SENT_DECKS.forEach(d=>{d.kind='s'; d.lv=levelOf('',d.name); d.lvl=levelRank(d.lv);});
 const ALL=[...SENT_DECKS,...WORD_DECKS];
 /* Lernpfad: feste Reihenfolge, in der neue Karten kommen (statt zufällig). Stapel als 'Art:Name',
    Wörter eines Themas vor den passenden Sätzen. Jeder Stapel wird in Lektionen zu höchstens PATH_LES Karten
@@ -765,7 +772,8 @@ const PATH_ORDER=[
   'w:Zeitangaben & Häufigkeit','w:Gefühle & Stimmung','w:Menschen beschreiben','w:Freizeit & Sport',
   'w:Küche & Speisen','w:Wohnen & Haushalt','w:In der Stadt','w:Handy & Technik','w:Beruf & Arbeitsalltag',
   'w:Mit dem Mietwagen','w:Tiere & Natur Costa Ricas','w:Probleme lösen','w:Meinung & Gespräch',
-  'w:Kleidung & Mode','w:Schule & Studium','w:Beziehungen & Feste','w:Kultur & Medien','w:Bank, Post & Behörden','w:Wichtige Verben B1','w:Gedanken verknüpfen','w:Nachrichten & Gesellschaft','w:Umwelt & Klima'];
+  'w:Kleidung & Mode','w:Schule & Studium','w:Beziehungen & Feste','w:Kultur & Medien','w:Bank, Post & Behörden','w:Wichtige Verben B1','w:Gedanken verknüpfen','w:Nachrichten & Gesellschaft','w:Umwelt & Klima',
+  'w:Wichtige Verben B2','w:Argumentieren & Abwägen','w:Gefühle & Zwischentöne','w:Verantwortung im Beruf'];
 const PATH_LES=12;
 const PATH=(()=>{                                   // {les:[{deck,part,parts,lv,keys}], at:Map key→{pos,les}}
   const id=d=>d.kind+':'+d.name, rank=d=>{const i=PATH_ORDER.indexOf(id(d)); return i<0?PATH_ORDER.length:i;};
@@ -778,17 +786,17 @@ const PATH=(()=>{                                   // {les:[{deck,part,parts,lv
     for(let p=0;p<parts;p++){
       const ks=keys.slice(Math.round(p*size),Math.round((p+1)*size));
       ks.forEach(k=>at.set(k,{pos:pos++,les:les.length}));
-      les.push({deck:d.name,kind:d.kind,part:p+1,parts,lv:d.lv||'basis',keys:ks});
+      les.push({deck:d.name,kind:d.kind,part:p+1,parts,lv:d.lv||'a1',keys:ks});
     }
   });
   return {les,at};
 })();
 const pathPos=c=>{const p=PATH.at.get(c.key); return p?p.pos:1e9;};
-/* Reihenfolge pro Profil: path = Lernpfad · mix = zufällig innerhalb der Stufe (Grundlagen vor Aufbau) */
+/* Reihenfolge pro Profil: path = Lernpfad · mix = zufällig innerhalb der Stufe (A1 vor A2 vor B1 vor B2) */
 let orderMode=loadJ('q.order','path'); if(!['path','mix'].includes(orderMode)) orderMode='path';
 const ORDER_HINT={
-  path:'Neue Karten kommen Lektion für Lektion: erst die Wörter eines Themas, dann die Sätze dazu, vom Grundwortschatz zu den Situationen. Begonnene Karten bleiben, wie sie sind.',
-  mix:'Neue Karten kommen zufällig aus allen Stapeln der gewählten Stufe, Grundlagen vor Aufbau.'};
+  path:'Neue Karten kommen Lektion für Lektion: erst die Wörter eines Themas, dann die Sätze dazu, von A1 bis B2. Begonnene Karten bleiben, wie sie sind.',
+  mix:'Neue Karten kommen zufällig aus allen Stapeln der gewählten Stufe, leichtere Stufen zuerst.'};
 const orderNew=list=>orderMode==='path'
   ? list.slice().sort((a,b)=>pathPos(a)-pathPos(b))
   : shuffle(list.slice()).sort((a,b)=>a.lvl-b.lvl);
@@ -802,7 +810,7 @@ function pathNow(cards){
   return {done:false,no:k+1,n:L.length,deck:l.deck,kind:l.kind,part:l.part,parts:l.parts,
           begun:l.keys.filter(x=>!fresh.has(x)).length,size:l.keys.length};
 }
-const cardsRaw=d=>d.items.map(it=>({it,key:d.kind+':'+it[1],deck:d.name,lvl:d.lvl||1,lv:d.lv||'basis'}));
+const cardsRaw=d=>d.items.map(it=>({it,key:d.kind+':'+it[1],deck:d.name,lvl:d.lvl||1,lv:d.lv||'a1'}));
 /* „Brauche ich nicht": Karte mit x=1 im Lernstand. Sie fällt aus allen Kartenlisten heraus — keine Abfrage,
    keine Fälligkeit, zählt nirgends mit. Ihr Lernstand bleibt erhalten; Zurückholen in den Einstellungen. */
 const isSkipped=key=>!!(SRS.c[key]&&SRS.c[key].x);
@@ -818,7 +826,7 @@ function buildRound(cards,mode){
   const P=plan(cards);
   if(mode==='extra')                                     // freiwillig über das Budget hinaus: riskanteste Wiederholungen
     return P.due.slice(0,roundSize);
-  const fresh=orderNew(P.fresh);                         // Lernpfad oder zufällig (Grundlagen vor Aufbau)
+  const fresh=orderNew(P.fresh);                         // Lernpfad oder zufällig (leichtere Stufen zuerst)
   if(mode==='more') return fresh.slice(0,roundSize);
   // Tagesplan: Wiederholungen zuerst; Neues nur, wenn der Plan es zulässt — dann ein Drittel der Runde eingestreut
   let nNew=Math.min(P.newOk, P.reviews?Math.ceil(roundSize*.3):roundSize);
@@ -853,11 +861,12 @@ function deckRow(name,getCards,opts={}){
 }
 const scopeCards=()=>allCards().filter(c=>level==='alle'||c.lv===level);
 const levelName=()=>level==='alle'?'Alle Stufen':LEVELS.find(l=>l.id===level).name;
-function deckGroups(){                       // Stapelgruppen je gewählter Stufe
-  const W=lv=>WORD_DECKS.filter(d=>d.lv===lv);
-  if(level==='basis') return [{k:'s',name:'Sätze',decks:SENT_DECKS},{k:'w',name:'Wörter',decks:W('basis')}];
-  if(level!=='alle')  return [{k:level,name:'Kapitel',decks:W(level)}];
-  return [{k:'s',name:'Sätze',decks:SENT_DECKS},...LEVELS.map(L=>({k:L.id==='basis'?'w':L.id,name:L.name,decks:W(L.id)}))];
+function lvHead(id){                          // Zwischentitel „A1 Einstieg“; auch in „Tipps üben“
+  const L=LEVELS.find(l=>l.id===id), h=document.createElement('h3'); h.className='th lvh'; h.innerHTML=L.name+' <small>'+L.sub+'</small>'; return h;
+}
+function deckGroups(){                       // Sätze und Wörter der gewählten Stufe; bei „Alle“ nach Stufe sortiert
+  const F=D=>D.filter(d=>level==='alle'||d.lv===level).sort((a,b)=>a.lvl-b.lvl);
+  return [{k:'s',name:'Sätze',decks:F(SENT_DECKS)},{k:'w',name:'Wörter',decks:F(WORD_DECKS)}].filter(g=>g.decks.length);
 }
 /* --- Lernende --- */
 const curProfile=()=>PROFILES.find(x=>x.id===CUR);
@@ -923,7 +932,7 @@ $('whoAdd').onclick=()=>{
   const id='p'+Date.now().toString(36);
   PROFILES.push({id,name}); saveProfiles();
   if(SYNC&&SYNC.token) raw.set(pfx(id)+'q.sync',JSON.stringify({token:SYNC.token}));   // Cloud-Zugang vormerken
-  raw.set(pfx(id)+'q.level',JSON.stringify(level));
+  raw.set(pfx(id)+'q.level',JSON.stringify('a1'));
   switchProfile(id);
 };
 $('whoRen').onclick=()=>{
@@ -1043,9 +1052,14 @@ function renderPick(){
     const c=tiles[cur].cards, begun=c.filter(x=>!isNew(x)).length, nx=tiles[cur+1].cards;
     const ready=begun/c.length>=.8 && nx.every(isNew);
     $('lvhint').hidden=!ready;
-    if(ready){ $('lvhintT').textContent=Math.round(begun/c.length*100)+' % der '+LEVELS[cur].name+' begonnen — bereit für '+nxt.name+'?';
+    if(ready){ $('lvhintT').textContent=Math.round(begun/c.length*100)+' % von '+LEVELS[cur].name+' begonnen — bereit für '+nxt.name+'?';
       $('lvhintB').textContent='Zu '+nxt.name; $('lvhintB').onclick=()=>setLevel(nxt.id); }
   } else $('lvhint').hidden=true;
+  if($('lvhint').hidden && level!=='alle'){                              // sonst bliebe Fälliges anderer Stufen unbemerkt liegen
+    const o=allCards().filter(isDue).length-due;
+    if(o>0){ $('lvhint').hidden=false; $('lvhintT').textContent='In anderen Stufen '+(o===1?'ist 1 Karte':'sind '+o+' Karten')+' fällig.';
+      $('lvhintB').textContent='Alle zeigen'; $('lvhintB').onclick=()=>setLevel('alle'); }
+  }
   // Kopfkarte (für die gewählte Stufe)
   $('kDue').textContent=due; $('kNew').textContent=plan(all).newOk;
   $('kStreak').textContent=sk; $('kStreakL').textContent=sk===1?'Tag in Folge':'Tage in Folge';
@@ -1092,14 +1106,17 @@ function renderPick(){
   if(nw) W.appendChild(deckRow('Wackelkandidaten',weakGet,{hi:true,meta:nw+(nw===1?' Karte':' Karten')+' · Fehler in der Lernphase oder Problemkarte'}));
   // Stapelgruppen
   const G=deckGroups();
-  if(!G.some(g=>g.k===deckKind)) deckKind=G[0].k;
+  const dkNow=G.some(g=>g.k===deckKind)?deckKind:G[0].k;                 // Stufen ohne Sätze zeigen Wörter, die Wahl bleibt gemerkt
   const dueIn=list=>{const seen=new Set();return list.flatMap(cardsOf).filter(c=>!seen.has(c.key)&&seen.add(c.key)&&isDue(c)).length};
   const K=$('kindseg'); K.innerHTML=''; K.hidden=G.length<2;
   G.forEach(g=>{const b=document.createElement('button');const n=dueIn(g.decks);
-    b.innerHTML=g.name+(n?' <em>· '+n+'</em>':''); b.setAttribute('aria-pressed',g.k===deckKind); b.dataset.k=g.k;
+    b.innerHTML=g.name+(n?' <em>· '+n+'</em>':''); b.setAttribute('aria-pressed',g.k===dkNow); b.dataset.k=g.k;
     b.onclick=()=>{deckKind=g.k;store.set('q.kind',JSON.stringify(deckKind));renderPick()}; K.appendChild(b)});
   const L=$('decklist'); L.innerHTML='';
-  G.find(g=>g.k===deckKind).decks.forEach(dk=>L.appendChild(deckRow(dk.name,()=>cardsOf(dk))));
+  let lvNow='';
+  G.find(g=>g.k===dkNow).decks.forEach(dk=>{
+    if(level==='alle' && dk.lv!==lvNow){ lvNow=dk.lv; L.appendChild(lvHead(lvNow)); }
+    L.appendChild(deckRow(dk.name,()=>cardsOf(dk))); });
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===roundSize));
   document.querySelectorAll('#segnew button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===newPerDay));
   document.querySelectorAll('#segmin button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===minutes));
@@ -1900,7 +1917,7 @@ $('bkFile').onchange=async e=>{
     SRS.gen=gen;                                             // neue Generation: gilt auf allen Geräten
     saveQ(); scheduleSync(true);
     LOG=null; RET=loadJ('q.ret',0.9);
-    roundSize=loadJ('q.size',10); newPerDay=loadJ('q.newcap',10); minutes=loadJ('q.minutes',10); deckKind=loadJ('q.kind','s'); autoSpeak=loadJ('q.auto',false); level=loadJ('q.level','basis'); dirMode=loadJ('q.dir','auto'); exMode=loadJ('q.exmode','word'); orderMode=loadJ('q.order','path'); tipMode=loadTip();
+    roundSize=loadJ('q.size',10); newPerDay=loadJ('q.newcap',10); minutes=loadJ('q.minutes',10); deckKind=loadJ('q.kind','s'); autoSpeak=loadJ('q.auto',false); level=normLevel(loadJ('q.level','basis')); dirMode=loadJ('q.dir','auto'); exMode=loadJ('q.exmode','word'); orderMode=loadJ('q.order','path'); tipMode=loadTip();
     renderPick(); bkStatus(); bkMsg('Lernstand vom '+when+' geladen ('+n+' Karten).');
   }catch(err){ bkMsg('Datei konnte nicht gelesen werden: '+err.message,true); }
 };

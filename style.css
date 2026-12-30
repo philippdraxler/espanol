@@ -720,6 +720,8 @@ details.settings .toggle input[type=number]{width:64px;height:auto;padding:6px 8
 .noscroll{overflow:hidden}
 .th{font:500 20px/1.1 var(--lit);margin:24px 0 4px}
 .th.al{color:var(--alert)}
+.lvhint{border:0;background:var(--card);border-radius:16px;padding:10px 10px 10px 16px}
+.lvh small{font:400 14px/1.1 var(--font);color:var(--soft);margin-left:4px}
 .trip{list-style:none;margin:0;padding:0}
 .trip li{display:flex;align-items:stretch;border-bottom:1px solid var(--rule)}
 .trow{flex:1;min-width:0;text-align:left;border:0;background:none;padding:12px 2px;font:inherit;color:var(--ink);cursor:pointer}
