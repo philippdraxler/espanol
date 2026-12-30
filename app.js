@@ -29,16 +29,16 @@ document.getElementById('theme').onclick=()=>{
 
 /* ===================== Aufbau ===================== */
 const ref=document.getElementById('ref');
-/* Bereich eines Kapitels: die drei Tipps-Gruppen bilden zusammen einen, im Wortschatz steht die Stufe getrennt vom Namen */
-const TT='Tipps & Tricks';
-const secOf=g=>g.startsWith(TT)?TT:g;
+/* Bereich eines Kapitels: Gruppen „Bereich: Zwischentitel“ (tipps.js) bilden zusammen einen Bereich, im Wortschatz steht die Stufe getrennt vom Namen */
+const TT='Tipps & Tricks', FS='Frei sprechen', MULTI=[TT,FS];
+const secOf=g=>MULTI.find(m=>g.startsWith(m+': '))||g;
 function build(list,cls){
   let group=null;
   list.forEach(s=>{
     if(s.g!==group){
       group=s.g;
       const h=document.createElement('div');
-      h.className='parthead'; h.textContent=group.replace(TT+': ',''); h.dataset.head=cls; h.dataset.sec=secOf(group);
+      h.className='parthead'; h.textContent=group.replace(secOf(group)+': ',''); h.dataset.head=cls; h.dataset.sec=secOf(group);
       ref.appendChild(h);
     }
     const d=document.createElement('details');
@@ -143,7 +143,7 @@ ref.addEventListener('click',e=>{
    Alle Kapitel stehen immer als <details> in #ref; applyFilter blendet ein, was zur Ebene gehört. Bei der Suche gilt die Ebene nicht. */
 const VIEW={gram:{sec:null,chap:null,y:[0,0]},voc:{sec:null,chap:null,y:[0,0]}};
 const TABNAME={gram:'Grammatik',voc:'Wortschatz'};
-const SECSUB={'Grundlagen':'Aussprache, Personalpronomen','Verben':'Präsens, Vergangenheit, Imperativ','Substantive & Adjektive':'Artikel, Plural, Steigerung','Satzbau':'Objektpronomen, gustar, por/para',[TT]:'Faustregeln, Redewendungen, falsche Freunde',
+const SECSUB={'Grundlagen':'Aussprache, Personalpronomen','Verben':'Präsens, Vergangenheit, Imperativ','Substantive & Adjektive':'Artikel, Plural, Steigerung','Satzbau':'Objektpronomen, gustar, por/para',[TT]:'Faustregeln, Redewendungen, falsche Freunde',[FS]:'Umschreiben, nachfragen, Akzent, Alltag',
   'A1 · Grundwortschatz':'Begrüßung, Ort, Zeit, Farben','A1 · Zahlen, Datum, Uhrzeit':'Auch Jahreszeiten und Wetter','A1–A2 · Situationen':'Restaurant, Unterkunft, Notfall','A2 · Ausdrucksweise':'Redewendungen, Tico-Spanisch',
   'Aufbau A2 · Menschen & Alltag':'Gefühle, Beruf, Wohnen, Küche','Aufbau B1 · Reise & Gespräch':'Mietwagen, Tiere, Probleme lösen',
   'Aufbau B1 · Alltag & Welt':'Kleidung, Studium, Nachrichten, Kultur'};
@@ -242,7 +242,7 @@ function applyFilter(){
     if(match){d.open=true;hits++; d.querySelectorAll('details').forEach(x=>x.open=norm(x.textContent).includes(term));}
   });
   document.querySelectorAll('.parthead').forEach(h=>{
-    const multi=V && !V.chap && h.dataset.sec===V.sec && h.dataset.sec===TT;      // Zwischentitel nur im Bereich Tipps & Tricks
+    const multi=V && !V.chap && h.dataset.sec===V.sec && MULTI.includes(V.sec);      // Zwischentitel nur in den Bereichen aus tipps.js
     h.style.display=(h.dataset.head===tab && !term && (!V || multi))?'':'none';
   });
   if(!empty){empty=document.createElement('div');empty.className='empty';ref.appendChild(empty)}
@@ -1701,7 +1701,7 @@ async function finishConnect(){
   await syncNow();
 }
 $('syNow').onclick=()=>syncNow();
-const APP_VERSION='2026-12-28 · 53';
+const APP_VERSION='2026-12-30 · 54';
 function relDay(d){ if(d<0) return 'noch nie gelernt'; const n=today()-d; return n===0?'heute gelernt':n===1?'gestern gelernt':'zuletzt vor '+n+' Tagen'; }
 function renderDiag(){
   $('verInfo').textContent='App '+APP_VERSION;

@@ -1,6 +1,6 @@
 /* ===================== Zusätzliche Übungen: Daten =====================
    DIALOGE  Szenen zum Durchspielen. z: ['t',es,de] = der andere spricht · ['u',Auftrag,Musterlösung,[weitere richtige]] = du bist dran
-   TIPQ     Fragen zu den Kapiteln in tipps.js. t = Kapiteltitel (muss genau stimmen), q: [Satz mit ___, Deutsch, [richtig, falsch …], Begründung]
+   TIPQ     Fragen zu den Kapiteln in tipps.js, gleiche Reihenfolge wie dort. t = Kapiteltitel (muss genau stimmen), q: [Satz mit ___, Deutsch, [richtig, falsch …], Begründung]
    REISE    Sätze für unterwegs, Notfall zuerst
    TIPLINK  Merkhilfen für Problemkarten: [Muster auf das Kartenwort, Hilfe, Kapiteltitel oder '']; der erste Treffer gilt
    Anzeige und Logik: extras.js. Durchgehend usted. */
@@ -291,7 +291,120 @@ const TIPQ=[
 ['¿Dónde podemos ___ el bus?','Wo können wir den Bus nehmen?',['tomar','coger','agarrarse'],'<i>coger</i> ist in weiten Teilen Lateinamerikas vulgär.'],
 ['Un ___ de piña, por favor.','Einen Ananassaft, bitte. (Costa Rica)',['jugo','zumo','salsa'],'<i>zumo</i> sagt man in Spanien.'],
 ['No tengo señal en el ___.','Ich habe kein Netz auf dem Handy. (Costa Rica)',['celular','móvil','handy'],'<i>móvil</i> ist Spanien, <i>handy</i> versteht niemand.'],
-['¿___ quieren café? (zu mehreren)','Möchtet ihr Kaffee?',['Ustedes','Vosotros','Vos'],'„ihr“ ist in Costa Rica immer <i>ustedes</i>.']]}
+['¿___ quieren café? (zu mehreren)','Möchtet ihr Kaffee?',['Ustedes','Vosotros','Vos'],'„ihr“ ist in Costa Rica immer <i>ustedes</i>.']]},
+{t:'Satzbau: deutsche Gewohnheiten ablegen',q:[
+['Creo que ___.','Ich glaube, dass er heute kommt.',['viene hoy','hoy él viene a','hoy que viene'],'Das Verb wandert nie ans Ende, es bleibt vorn beim Subjekt.'],
+['Ya ___ la cuenta.','Wir haben die Rechnung schon bezahlt.',['hemos pagado','hemos la pagado','pagado hemos'],'Zwischen <i>haber</i> und Partizip passt kein Wort.'],
+['___ tarde.','Es ist spät.',['Es','Ello es','Lo es'],'Für das deutsche „es“ als Platzhalter gibt es kein Wort.'],
+['¿Dónde está la ___?','Wo ist die Bushaltestelle?',['parada de bus','bus parada','bus de parada'],'Zusammengesetzte Wörter von hinten nach vorn, mit <i>de</i>.'],
+['Hoy ___.','Heute arbeite ich nicht.',['no trabajo','trabajo no','no hoy trabajo'],'<i>no</i> steht direkt vor dem Verb.']]},
+{t:'wenn, als, ob, aber: ein Wort reicht nicht',q:[
+['No es té, ___ café.','Das ist kein Tee, sondern Kaffee.',['sino','pero','si no'],'Nach einer Verneinung, die du berichtigst → <b>sino</b>.'],
+['No sé ___ está abierto.','Ich weiß nicht, ob geöffnet ist.',['si','cuando','que'],'„ob“ = <b>si</b>, ohne Akzent.'],
+['___ llegamos, llovía.','Als wir ankamen, regnete es.',['Cuando','Como','Si'],'„als“ für einen Zeitpunkt früher = <b>cuando</b>.'],
+['___ llueve, no salimos.','Weil es regnet, gehen wir nicht raus.',['Como','Porque','Por qué'],'„weil“ am Satzanfang = <b>como</b>. <i>porque</i> steht in der Mitte.'],
+['___ son las ocho.','Es ist erst acht Uhr.',['Apenas','Primero','Hasta'],'„erst“ = nicht mehr als → <b>apenas</b>.'],
+['No es ___ caro.','Es ist nicht so teuer.',['tan','así','tanto'],'„so“ vor einem Adjektiv = <b>tan</b>, <i>así</i> = auf diese Weise.'],
+['Lo necesito ___ el lunes.','Ich brauche es bis (spätestens) Montag.',['para','hasta','desde'],'Frist → <b>para</b>, Zeitraum → <i>hasta</i>.']]},
+{t:'Zehn Fehler, die Deutsche verraten',q:[
+['Mi hermana es ___.','Meine Schwester ist Ärztin.',['médica','una médica','la médica'],'Beruf nach <i>ser</i> ohne Artikel.'],
+['¿Usted conoce ___ María?','Kennen Sie María?',['a','la','con'],'Vor Menschen als Objekt steht das persönliche <b>a</b>.'],
+['Mañana voy ___.','Morgen gehe ich schwimmen.',['a nadar','nadar','nadando'],'<i>ir</i> + <b>a</b> + Infinitiv.'],
+['Él es un amigo ___.','Er ist ein Freund von mir.',['mío','de mí','de mi'],'„von mir“ nach einem Substantiv = <b>mío</b>.'],
+['Me lavo ___ manos.','Ich wasche mir die Hände.',['las','mis','a mis'],'Körperteile mit Artikel, <i>me</i> sagt schon, wessen.'],
+['___ de Alemania.','Ich komme aus Deutschland.',['Soy','Estoy','Voy'],'Herkunft immer mit <i>ser</i>.']]},
+{t:'Falsche Freunde aus dem Englischen',q:[
+['«Está embarazada» heißt …','Über eine Frau gesagt',['Sie ist schwanger.','Ihr ist etwas peinlich.','Sie ist verärgert.'],'Peinlich berührt: <i>Me da vergüenza</i>, in Costa Rica auch <i>¡Qué pena!</i>'],
+['Busco una ___ para comprar un libro.','Ich suche eine Buchhandlung.',['librería','biblioteca','carpeta'],'In der <i>biblioteca</i> leiht man nur aus.'],
+['«Actualmente vivo aquí» heißt …','Was sagt die Person?',['Zurzeit wohne ich hier.','Eigentlich wohne ich hier.','Ich habe früher hier gewohnt.'],'„eigentlich“ wäre <i>en realidad</i>.'],
+['Le ___ a mi esposa.','Darf ich Ihnen meine Frau vorstellen?',['presento','introduzco','pretendo'],'<i>introducir</i> heißt hineinstecken.'],
+['En el baño no hay ___.','Im Bad ist keine Seife.',['jabón','sopa','ropa'],'<i>la sopa</i> ist Suppe, <i>la ropa</i> Kleidung.'],
+['«No lo soporto» heißt …','Über einen Nachbarn gesagt',['Ich kann ihn nicht ausstehen.','Ich unterstütze ihn nicht.','Ich verstehe ihn nicht.'],'<i>soportar</i> = ertragen, unterstützen = <i>apoyar</i>.']]},
+{t:'Wortfamilien: eins lernen, drei bekommen',q:[
+['¿Dónde está la ___?','Wo ist der Ausgang?',['salida','salido','salidad'],'Das weibliche Partizip von <i>salir</i> ist das Substantiv.'],
+['vender → el ___','der Verkäufer',['vendedor','vendero','ventor'],'<b>-dor</b> ist die Person, die es tut.'],
+['viajar → el ___','die Reise',['viaje','viajo','viajero'],'<i>el viajero</i> ist der Reisende.'],
+['¿Y la ___?','Und das Getränk?',['bebida','bebido','bebedor'],'<i>beber → la bebida</i>, wie <i>comer → la comida</i>.'],
+['posible → ___','unmöglich',['imposible','desposible','inposible'],'<i>in-</i> wird vor <i>p</i> zu <b>im-</b>.']]},
+{t:'Dir fehlt ein Wort? Umschreib es',q:[
+['Es una cosa ___ abrir botellas.','Das ist ein Ding zum Flaschenöffnen.',['para','por','de'],'Zweck → <b>para</b> + Infinitiv.'],
+['Es ___ una chaqueta, pero sin mangas.','Es ist wie eine Jacke, nur ohne Ärmel.',['como','que','cuando'],'Vergleichen, dann mit <i>pero</i> einschränken.'],
+['Es lo ___ de barato.','Es ist das Gegenteil von billig.',['contrario','contra','diferente'],'<i>lo contrario de</i> = das Gegenteil von.'],
+['Es una persona ___ arregla carros.','Das ist jemand, der Autos repariert.',['que','quien','la que'],'Der Relativsatz beginnt hier mit <b>que</b>.'],
+['¿Cómo ___ dice eso?','Wie sagt man das?',['se','lo','le'],'Die Frage nach dem fehlenden Wort: <i>¿Cómo se dice eso?</i>']]},
+{t:'Form vergessen? Weich auf den Infinitiv aus',q:[
+['Acabo ___ llegar.','Ich bin gerade angekommen.',['de','a','que'],'<i>acabar <b>de</b></i> + Infinitiv = gerade eben.'],
+['Mañana ___ a pagar.','Morgen werde ich zahlen.',['voy','tengo','acabo'],'<i>ir a</i> + Infinitiv ersetzt das Futur.'],
+['Hay ___ pagar antes.','Man muss vorher zahlen.',['que','de','a'],'<i>hay <b>que</b></i> + Infinitiv = man muss.'],
+['Volvió ___ llover.','Es hat wieder geregnet.',['a','de','que'],'<i>volver a</i> + Infinitiv = wieder.'],
+['Se me olvidó ___.','Ich habe vergessen zu zahlen.',['pagar','pagado','pagué'],'Danach steht die Grundform.']]},
+{t:'Zeit gewinnen: Füllwörter statt „äh“',q:[
+['Busco ___ … ¿cómo se dice?','Ich suche äh … wie sagt man?',['este','es que','digamos que'],'<i>este …</i> ist das spanische „äh“.'],
+['___ no tenemos efectivo.','Wir haben nämlich kein Bargeld.',['Es que','A ver','Este'],'<i>es que</i> leitet eine Begründung ein.'],
+['___, déjeme pensar.','Mal sehen, lassen Sie mich überlegen.',['A ver','Haber','O sea'],'<i>a ver</i>: „mal <b>sehen</b>“. Klingt wie <i>haber</i>, schreibt sich anders.'],
+['Llega el martes, ___, mañana.','Er kommt am Dienstag, das heißt morgen.',['o sea','es que','bueno que'],'<i>o sea</i> formuliert neu oder erklärt.']]},
+{t:'Nicht verstanden? Gezielt nachfragen',q:[
+['¿Qué ___ «hueco»?','Was bedeutet „hueco“?',['significa','dice que','llama'],'Nach einem Wort fragen: <i>¿Qué significa …?</i>'],
+['¿Me lo ___, por favor?','Können Sie das bitte wiederholen?',['repite','responde','regresa'],'<i>repetir</i> → <i>repite</i>.'],
+['Du willst sicher wissen, wo es langgeht. Welche Frage?','Die Antwort soll nicht nur „sí“ sein.',['¿Por dónde es?','¿Es por aquí?','¿Está cerca?'],'Offene Fragen erzwingen eine echte Auskunft.'],
+['Entendí ___ «la iglesia». ¿Y después?','Bis „la iglesia“ habe ich es verstanden. Und dann?',['hasta','para','desde'],'So wiederholt der andere nur den Rest.']]},
+{t:'Beim Zuhören mitreden: kurze Reaktionen',q:[
+['—Me gusta el mar. —___','Mir auch.',['A mí también.','Yo también.','A mí tampoco.'],'Auf <i>me gusta</i> antwortest du mit <b>a mí</b>.'],
+['—No tengo hambre. —___','Ich auch nicht.',['Yo tampoco.','Yo también no.','A mí tampoco.'],'Verneint + normales Verb → <b>yo tampoco</b>.'],
+['¡___ playa más bonita!','Was für ein schöner Strand!',['Qué','Qué una','Cuál'],'Nach <i>¡Qué …!</i> nie <i>un, una</i>.'],
+['—Hay mucho tráfico por el partido. —¡Ah, ___!','Ach, kein Wunder!',['con razón','qué dicha','para nada'],'<i>con razón</i> = jetzt ist es klar.'],
+['—Me robaron el celular. —___','Passende Reaktion',['¡Qué mala suerte!','¡Qué dicha!','Con razón.'],'<i>dicha</i> ist Glück, das wäre hier böse.']]},
+{t:'Ein Gespräch in Gang halten',q:[
+['¿Le puedo ___ una pregunta?','Darf ich Sie etwas fragen?',['hacer','preguntar','pedir'],'Eine Frage stellt man mit <b>hacer</b>.'],
+['Soy de Alemania. ¿Y ___?','Ich bin aus Deutschland. Und Sie?',['usted','a usted','le'],'Rückfrage auf <i>soy</i> → <b>usted</b>. Nach <i>me gusta</i> wäre es <i>¿Y a usted?</i>'],
+['«Bueno, no le quito más tiempo» heißt …','Was will dein Gegenüber?',['Das Gespräch beenden.','Mehr Zeit mit dir verbringen.','Dass du dich beeilst.'],'<i>Bueno, …</i> kündigt den Abschied an.'],
+['___ gusto hablar con usted.','Es war schön, mit Ihnen zu reden.',['Fue un','Fui un','Me'],'Feste Wendung beim Abschied.']]},
+{t:'Etwas erzählen: das Gerüst',q:[
+['___ íbamos a la playa …','Also, das war so: Wir waren unterwegs zum Strand …',['Resulta que','Al final','Total, que'],'<i>Resulta que</i> eröffnet, <i>total, que</i> schließt ab.'],
+['___ llegó un señor.','Plötzlich kam ein Mann.',['De repente','Entonces que','Por último'],'<i>de repente</i> → danach Indefinido.'],
+['Después ___ cena fuimos al hotel.','Nach dem Abendessen gingen wir ins Hotel.',['de la','la','que la'],'<i>después <b>de</b></i> vor Substantiv und Infinitiv.'],
+['Íbamos en carro y ___ a llover.','Wir waren im Auto unterwegs, da fing es an zu regnen.',['empezó','empezaba','empieza'],'Das neue Ereignis steht im Indefinido.']]},
+{t:'Zustimmen, widersprechen, ausweichen',q:[
+['Usted ___ razón.','Sie haben recht.',['tiene','es','está'],'Recht <b>haben</b> → <i>tener razón</i>.'],
+['___ de acuerdo.','Ich bin einverstanden.',['Estoy','Soy','Tengo'],'<i>estar de acuerdo</i>, nie mit <i>ser</i>.'],
+['Me ___, pero hoy no puedo.','Sehr gern, aber heute kann ich nicht.',['encantaría','encanto','encantaba'],'Die freundlichste Absage: erst der Wunsch, dann das <i>pero</i>.'],
+['«Puede ser, pero …» bedeutet meist …','Was meint die Person?',['Ich bin eher anderer Meinung.','Ich stimme voll zu.','Ich habe es nicht verstanden.'],'Erst ein Stück zustimmen, dann widersprechen.']]},
+{t:'Bitten: von direkt bis sehr höflich',q:[
+['¿Me ___ ayudar?','Könnten Sie mir helfen?',['podría','podía usted a','pudo'],'Konditional = „könnten Sie“.'],
+['___ un café, por favor.','Ich hätte gern einen Kaffee.',['Quisiera','Quise','Querido'],'<i>quisiera</i> ist die höfliche Form von <i>quiero</i>.'],
+['Welche Bitte klingt am förmlichsten?','Zum Beispiel in einer E-Mail',['¿Sería tan amable de ayudarme?','¿Me ayuda?','Ayúdeme, por favor.'],'Der Konditional und <i>tan amable</i> machen sie förmlich.'],
+['¿Será que hay ___?','Ob wohl noch Platz ist? (Costa Rica)',['campo','plaza','lugar de'],'In Costa Rica heißt freier Platz oft <i>campo</i>.']]},
+{t:'Den deutschen Akzent ablegen',q:[
+['Wie klingt «seis»?','sechs',['se-is, mit e','wie „Eis“ mit s davor','sies'],'Beide Vokale einzeln sprechen: <b>e-i</b>.'],
+['Wie beginnt «Europa»?','auf Spanisch',['e-u','oi','ju'],'<i>eu</i> ist nie „oi“.'],
+['Das s in «casa» ist …','Haus',['scharf, wie in „Tasse“','summend, wie in „Hase“','wie „sch“'],'Vor Vokalen ist das <i>s</i> immer scharf.'],
+['Wie sprichst du p, t, k?','papa, taco, casa',['ohne Luftstoß','mit kräftigem Hauch','wie b, d, g'],'Probe: Hand vor den Mund.'],
+['Tengo un ___.','Ich habe einen Hund.',['perro','pero','pelo'],'<i>perro</i> mit rr, <i>pero</i> heißt aber.']]},
+{t:'Warum alles wie ein einziges Wort klingt',q:[
+['Du hörst „lo-samigos“. Gemeint ist …','Endkonsonant wandert',['los amigos','lo amigo','lo sé, amigos'],'Das <i>s</i> rutscht zum nächsten Vokal.'],
+['Du hörst „vablar“. Gemeint ist …','Gleiche Vokale verschmelzen',['va a hablar','va hablando','habla'],'<i>va + a + hablar</i>, das <i>h</i> ist stumm.'],
+['Du hörst „ta bien“. Gemeint ist …','Alltagssprache',['está bien','tan bien','también no'],'<i>está</i> verliert oft die erste Silbe.'],
+['Du hörst „pa mí“. Gemeint ist …','Alltagssprache',['para mí','papá y mí','por mí'],'<i>para</i> wird zu <i>pa</i>. Verstehen ja, schreiben nein.']]},
+{t:'Zahlen, Preise und Uhrzeiten heraushören',q:[
+['sesenta','Welche Zahl?',['60','70','16'],'<b>s</b> wie <i>seis</i>.'],
+['quinientos','Welche Zahl?',['500','50','15'],'50 ist <i>cincuenta</i>, 15 <i>quince</i>.'],
+['catorce','Welche Zahl?',['14','40','400'],'<b>-ce</b> reicht von 11 bis 15.'],
+['a las ocho y media','Wann?',['halb neun','halb acht','Viertel nach acht'],'Acht <b>und</b> halb. Hier irren sich Deutsche ständig.'],
+['un cuarto para las seis','Wann?',['5:45','6:15','6:45'],'„ein Viertel <b>bis</b> sechs“, so sagt man es in Lateinamerika.']]},
+{t:'vos verstehen: Costa Rica bis Argentinien',q:[
+['¿De dónde ___? (vos)','Woher kommst du?',['sos','eres','es'],'<i>vos <b>sos</b></i>, eine der drei Ausnahmen.'],
+['¿Vos qué ___?','Was willst du?',['querés','quieres','queréis'],'Infinitiv <i>querer</i>, <i>-r</i> → <b>-s</b>, Stamm bleibt.'],
+['¿Vos ___ tiempo?','Hast du Zeit?',['tenés','tienes','tenéis'],'<i>tenéis</i> gehört zu <i>vosotros</i>.'],
+['¡___ aquí! (vos)','Komm her!',['Vení','Ven','Venís'],'Befehlsform: Infinitiv ohne <i>-r</i>, hinten betont.']]},
+{t:'Spanisch anderswo: was sich ändert',q:[
+['«Tomamos el camión» sagt jemand in Mexiko.','Womit fahren sie?',['mit dem Bus','mit dem Lastwagen','mit dem Taxi'],'In Mexiko ist <i>el camión</i> der Bus, fast überall sonst ein Lastwagen.'],
+['¿___ sois de aquí? (Spanien)','Seid ihr von hier?',['Vosotros','Ustedes','Vos'],'In Spanien duzt man mehrere mit <i>vosotros</i>.'],
+['Du bestellst in Spanien «una tortilla».','Was kommt?',['ein Kartoffelomelett','ein Maisfladen','eine Torte'],'Der Maisfladen ist Mexiko und Mittelamerika.'],
+['Hoy ___ paella. (typisch Spanien)','Heute habe ich Paella gegessen.',['he comido','comía','como'],'Spanien nimmt für heute das Perfekt, Costa Rica <i>comí</i>.']]},
+{t:'Von A1 bis B2: wo du stehst, was als Nächstes kommt',q:[
+['Si ___ tiempo, viajaría más.','Wenn ich Zeit hätte, würde ich mehr reisen.',['tuviera','tendría','tengo'],'Nach <i>si</i> („falls“) nie der Konditional → Subjuntivo Imperfecto.'],
+['Si fuera más barato, lo ___.','Wenn es billiger wäre, würde ich es kaufen.',['compraría','comprara','compro'],'Der Teil ohne <i>si</i> steht im Konditional.'],
+['hicieron → si yo ___','wenn ich … machte',['hiciera','haría','hacía'],'<i>-ron</i> weg, <b>-ra</b> dran.']]}
 ];
 
 const REISE=[
@@ -315,7 +428,9 @@ const REISE=[
 
 const TL={mag:'Mögen, lieben, wollen: welches Verb?',zwei:'Zwei Verben, eine Regel',klein:'Kleine Wörter: immer oder nie',form:'Verbformen: was worauf folgt',zahl:'Zahlen und Zeit ohne Nachdenken',
 seest:'ser und estar: wenn das Adjektiv kippt',irse:'Mit „se“ ein anderes Verb: ir oder irse?',se:'Das kleine „se“ und seine fünf Jobs',rede:'Redewendungen wörtlich genommen',tico:'Was Ticos wirklich meinen',verben:'Fünf Verben, aus denen Wendungen entstehen',
-bitte:'Einmal „bitte“, vier Übersetzungen',zeit:'Zeitdauer: „seit“, „vor“ und „schon“',adj:'Adjektiv davor oder dahinter?',klang:'el agua fría und andere Klangregeln',akz:'Akzente, die das Wort ändern',por:'por oder para: zwei Pfeile',prep:'Verben mit fester Präposition',falsch:'Falsche Freunde für Deutsche',endung:'Wörter erraten: Endungen umbauen',cr:'Lehrbuch-Spanisch und Costa Rica',past:'Indefinido oder Imperfecto: Foto oder Film?',subj:'Subjuntivo in einer Frage'};
+bitte:'Einmal „bitte“, vier Übersetzungen',zeit:'Zeitdauer: „seit“, „vor“ und „schon“',adj:'Adjektiv davor oder dahinter?',klang:'el agua fría und andere Klangregeln',akz:'Akzente, die das Wort ändern',por:'por oder para: zwei Pfeile',prep:'Verben mit fester Präposition',falsch:'Falsche Freunde für Deutsche',endung:'Wörter erraten: Endungen umbauen',cr:'Lehrbuch-Spanisch und Costa Rica',past:'Indefinido oder Imperfecto: Foto oder Film?',subj:'Subjuntivo in einer Frage',
+  wenn:'wenn, als, ob, aber: ein Wort reicht nicht',fam:'Wortfamilien: eins lernen, drei bekommen',engl:'Falsche Freunde aus dem Englischen',inf:'Form vergessen? Weich auf den Infinitiv aus',fuell:'Zeit gewinnen: Füllwörter statt „äh“',
+  reakt:'Beim Zuhören mitreden: kurze Reaktionen',story:'Etwas erzählen: das Gerüst',mein:'Zustimmen, widersprechen, ausweichen',hoer:'Zahlen, Preise und Uhrzeiten heraushören'};
 const TIPLINK=[
 [/darse cuenta/,'Wörtlich „sich Rechnung geben <b>von</b>“, deshalb immer mit <i>de</i>.',TL.rede],
 [/tener ganas|Tengo ganas/,'Wörtlich „Lüste haben <b>von</b>“: <i>ganas</i> steht im Plural und verlangt <i>de</i>.',TL.rede],
@@ -362,8 +477,8 @@ const TIPLINK=[
 [/ción$|sión$|dad$/,'Endungen <b>-ción</b> und <b>-dad</b> sind immer weiblich, deutsch -tion und -tät.',TL.endung],
 [/^(el carro|manejar|parquear|el parqueo|el celular|la computadora|el jugo|el salonero|el tiquete|los anteojos|el apartamento|la gasolinera|la bomba|la presa)$/,'Costa-Rica-Wort, im Lehrbuch steht oft das spanische.',TL.cr],
 [/^(muy|mucho)$/,'<b>muy</b> + Adjektiv (<i>muy caro</i>), <b>mucho</b> + Substantiv oder Verb (<i>mucho calor, llueve mucho</i>).',''],
-[/^(también|tampoco)$/,'<i>también</i> auch, <b>tampoco</b> auch <b>nicht</b>: Die Verneinung steckt schon drin.',''],
-[/^(pero|sin embargo|aunque)$/,'<i>pero</i> aber · <i>sin embargo</i> jedoch (förmlicher) · <i>aunque</i> obwohl, leitet einen Nebensatz ein.',''],
+[/^(también|tampoco)$/,'<i>también</i> auch, <b>tampoco</b> auch <b>nicht</b>: Die Verneinung steckt schon drin.',TL.reakt],
+[/^(pero|sin embargo|aunque)$/,'<i>pero</i> aber · <i>sin embargo</i> jedoch (förmlicher) · <i>aunque</i> obwohl, leitet einen Nebensatz ein.',TL.wenn],
 [/^(derecho|seguir recto|a la derecha)$/,'<b>derecho</b> geradeaus, <b>derecha</b> rechts: Nur der letzte Buchstabe trennt sie.',''],
 [/^que tenga|^que le /i,'Wunschformel mit <i>que</i> + Subjuntivo.',TL.subj],
 [/^me duelen? /i,'Gebaut wie <i>gustar</i>: Der Kopf „schmerzt mir“. Plural: <i>me duele<b>n</b></i>.',''],
@@ -404,5 +519,23 @@ const TIPLINK=[
 [/^(la cabeza|el estómago|la espalda|la garganta|la rodilla|el pie|el brazo|la pierna|el diente|la oreja)$/,'Körperteile mit Artikel statt „mein“: <i>Me duele <b>la</b> cabeza.</i>',''],
 [/^necesitar$/,'In Costa Rica hörst du dafür oft <i>ocupar</i>: <i>¿Ocupa algo?</i> = Brauchen Sie etwas?',''],
 [/^(ayudar|llamar)$/,'Die Person ist direktes Objekt, mit <i>a</i>: <i>Llamo <b>a</b> mi esposa.</i>',''],
-[/^(claro|por supuesto)$/,'Als Antwort oft mit <i>que</i>: <i>¡Claro que sí!</i> Damit sagst du auch „doch!“.','']
+[/^(claro|por supuesto)$/,'Als Antwort oft mit <i>que</i>: <i>¡Claro que sí!</i> Damit sagst du auch „doch!“.',''],
+[/^sino$/,'Nur nach einer Verneinung, die du berichtigst: <i>No es té, <b>sino</b> café.</i>',TL.wenn],
+[/^(porque|ya que)$/,'In der Satzmitte <i>porque</i>, am Satzanfang <b>como</b>: <i>Como llueve, no salimos.</i>',TL.wenn],
+[/^solo$/,'<i>solo</i> nur. „erst“ (nicht mehr als) ist <b>apenas</b>: <i>Apenas son las ocho.</i>',TL.wenn],
+[/^demasiado$/,'Vor Adjektiven unverändert: <i>demasiado caro</i>. Vor Substantiven angeglichen: <i>demasiad<b>a</b> gente</i>.',TL.wenn],
+[/^(entonces|luego, después)$/,'<b>luego</b> der Reihe nach, <b>entonces</b> als Folge. „nach der …“ ist <i>después <b>de</b> la …</i>',TL.story],
+[/^(al final|en primer lugar)$/,'Gerüst für jede Geschichte: <i>primero – luego – de repente – entonces – al final</i>.',TL.story],
+[/^(pues|o sea|es decir|la verdad es que)$/,'Auch gute Füllwörter: Sie verschaffen dir Zeit zum Nachdenken.',TL.fuell],
+[/^depende$/,'Mit Grund: <i>Depende <b>de</b> …</i>, mit <i>el</i> wird es <b>del</b>.',TL.mein],
+[/^volver a$/,'Rettet dich vor einer Vokabel: <i>volver a</i> + Infinitiv = etwas <b>wieder</b> tun.',TL.inf],
+[/^(dejar de|tratar de)$/,'Immer mit <b>de</b> und Infinitiv.',TL.prep],
+[/^casarse$/,'Man heiratet spanisch <b>mit</b> jemandem: <i>casarse <b>con</b></i>.',TL.prep],
+[/^enamorarse$/,'Immer mit <b>de</b>: <i>Me enamoré <b>de</b> Costa Rica.</i>',TL.prep],
+[/^(la salida|la entrada|la bebida|la parada|la llamada)$/,'Das weibliche Partizip ist das Substantiv: <i>salir → la <b>salida</b></i>.',TL.fam],
+[/^(viajar|trabajar|cocinar|pescar)$/,'Familie mitlernen: <i>viajar – el viaje – el viajero</i>.',TL.fam],
+[/^la ropa$/,'Nicht englisch „rope“: Ein Seil ist <i>la cuerda</i>.',TL.engl],
+[/^la biblioteca$/,'Nicht mit <i>la librería</i> verwechseln, das ist die Buchhandlung.',TL.engl],
+[/^la firma$/,'Falscher Freund: Unterschrift. Die Firma ist <i>la empresa</i>.',TL.falsch],
+[/^el colegio$/,'Weiterführende Schule. <i>el gimnasio</i> ist das Fitnessstudio.',TL.falsch]
 ];

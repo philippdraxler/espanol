@@ -1,11 +1,16 @@
 /* ===================== Tipps & Tricks =====================
    Erklärkapitel im Tab „Grammatik“: warum etwas so heißt, wie man es sich merkt, wo Deutsche hängen bleiben.
+   Zwei Bereiche: „Tipps & Tricks“ (Grammatik und Wörter) und „Frei sprechen“ (Gespräch, Aussprache, nach der Reise).
    Gleiche Form wie GRAM in content.js ({g,t,h}); app.js hängt die Liste hinter GRAM. Reine Daten plus drei kleine Bauhelfer. */
 const TIPPS=(()=>{
 /* Tabelle: erste Spalte Spanisch (antippbar), Rest Erklärung. Ein note(…) zwischen den Zeilen (auch in ph) steht direkt unter der Zeile, zu der es gehört. */
 const tab=(head,rows)=>'<table>'+(head?'<tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>':'')+rows.map(r=>typeof r==='string'?'<tr class="nr"><td colspan="'+rows[0].length+'">'+r+'</td></tr>':'<tr>'+r.map((x,i)=>'<td class="'+(i?'de':'mono')+'">'+x+'</td>').join('')+'</tr>').join('')+'</table>';
 const ph=rows=>'<ul class="phr">'+rows.map(r=>typeof r==='string'?'<li class="nr">'+r+'</li>':'<li><span class="es">'+r[0]+'</span> <span class="gloss">'+r[1]+'</span></li>').join('')+'</ul>';
 const note=(tag,x)=>'<div class="note'+(tag==='Falle'?'':' t')+'"><span class="tag">'+tag+'</span>'+x+'</div>';
+/* wie tab, aber die erste Spalte ist Deutsch (nicht antippbar); Spanisch darin mit E(…) auszeichnen */
+const dtab=(head,rows)=>tab(head,rows).replace(/<td class="mono">/g,'<td class="de">');
+const E=x=>'<span class="es">'+x+'</span>';
+const S='Frei sprechen: Im Gespräch', A='Frei sprechen: Aussprache & Hören', N='Frei sprechen: Nach der Reise';
 const F='Tipps & Tricks: Faustregeln', R='Tipps & Tricks: Redewendungen', G='Tipps & Tricks: Grammatik', W='Tipps & Tricks: Deutsch → Spanisch';
 return [
 
@@ -398,6 +403,377 @@ note('Falle','<b>coger</b> ist in Spanien ein harmloses „nehmen“, in weiten 
 ['el jugo','el zumo','Saft'],['la papa','la patata','Kartoffel'],['la pajilla','la pajita','Strohhalm'],
 ['el salonero','el camarero','Kellner'],['el tiquete','el billete','Fahrschein'],['los anteojos','las gafas','Brille'],
 ['el apartamento','el piso','Wohnung'],['ustedes','vosotros','ihr'],['Está bien.','Vale.','Okay.']])},
+
+{g:W,t:'Satzbau: deutsche Gewohnheiten ablegen',h:
+'<p>Spanisch bleibt fast immer bei <b>Wer – tut – was – wo – wann</b>. Das meiste, was Deutsch mit der Wortstellung macht, fällt einfach weg.</p>'+
+dtab(['Deutsch macht','Spanisch macht'],[
+['Verb ans Ende: „…, dass er heute <b>kommt</b>“','Verb bleibt vorn: '+E('Creo que viene hoy.')],
+['Umstellen: „Heute <b>gehe ich</b> …“','nichts umstellen: '+E('Hoy voy a la playa.')],
+['Klammer: „Wir <b>haben</b> schon <b>bezahlt</b>“','<i>haber</i> und Partizip bleiben zusammen: '+E('Ya hemos pagado.')],
+note('Falle','Zwischen <i>hemos</i> und <i>pagado</i> passt kein einziges Wort. <i>ya, no, siempre</i> stehen davor: <span class="es">No hemos pagado.</span>'),
+['„nicht“ irgendwo hinten','<i>no</i> direkt vor dem Verb: '+E('No trabajo hoy.')],
+['„es“ als Platzhalter','kein Wort dafür: '+E('Llueve. Es tarde. Es difícil.')],
+['Besitz mit -s: „Anas Haus“','mit <i>de</i>: '+E('la casa de Ana')],
+['Relativsatz mit Komma, „der, die, das“','meist nur <i>que</i>: '+E('el señor que vive aquí')]])+
+'<p><b>Zusammengesetzte Wörter liest du von hinten nach vorn</b> und verbindest sie mit <i>de</i>:</p>'+
+ph([['la llave del cuarto','Zimmerschlüssel → Schlüssel des Zimmers'],['el jugo de naranja','Orangensaft → Saft von Orange'],['la parada de bus','Bushaltestelle → Haltestelle von Bus'],['los anteojos de sol','Sonnenbrille → Brille von Sonne'],
+note('Merke','Beschreibt das hintere Wort nur die <b>Art</b>, steht es ohne Artikel: <span class="es">jugo de naranja</span>. Meint es etwas <b>Bestimmtes</b>, kommt der Artikel dazu: <span class="es">la llave del cuarto</span>, der Schlüssel zu unserem Zimmer.')])},
+
+{g:W,t:'wenn, als, ob, aber: ein Wort reicht nicht',h:
+'<p>Kleine deutsche Wörter mit mehreren Übersetzungen. Entscheidend ist, was du meinst.</p>'+
+dtab(['Deutsch','Spanisch','Beispiel'],[
+['wenn = falls','<b>si</b>',E('Si llueve, nos quedamos.')],
+['wenn = sobald, immer wenn','<b>cuando</b>',E('Cuando llueve, leo.')],
+['als = damals','<b>cuando</b>',E('Cuando llegamos, llovía.')],
+['als im Vergleich','<b>que</b>',E('Es más caro que ayer.')],
+['als = in der Rolle','<b>como</b>',E('Trabajo como guía.')],
+['ob','<b>si</b>',E('No sé si está abierto.')],
+['aber','<b>pero</b>',E('Es caro, pero bueno.')],
+['sondern','<b>sino</b>',E('No es té, sino café.')],
+note('Falle','<i>sino</i> steht nur nach einer Verneinung, die du berichtigst. Folgt ein gebeugtes Verb, heißt es <i>sino que</i>: <span class="es">No llovió, sino que hizo sol.</span>'),
+['weil, mitten im Satz','<b>porque</b>',E('No salimos porque llueve.')],
+['weil, am Satzanfang','<b>como</b>',E('Como llueve, no salimos.')],
+note('Merke','<i>por qué</i> warum? · <i>porque</i> weil · <i>por</i> + Substantiv wegen: <span class="es">por la lluvia</span>'),
+['erst = nicht früher','<b>no … hasta</b>',E('No abren hasta las diez.')],
+['erst = nicht mehr als','<b>apenas</b>',E('Apenas son las ocho.')],
+['noch = weiterhin','<b>todavía</b>',E('Todavía llueve.')],
+['noch = zusätzlich','<b>más</b>, <b>otro</b>',E('¿Algo más? Otro café, por favor.')],
+['bis = Zeitraum','<b>hasta</b>',E('Nos quedamos hasta el lunes.')],
+['bis = Frist','<b>para</b>',E('Lo necesito para el lunes.')],
+['so = auf diese Weise','<b>así</b>',E('Se hace así.')],
+['so = dermaßen','<b>tan</b>',E('No es tan caro.')],
+['zu = übertrieben','<b>demasiado</b>',E('Es demasiado caro.')]])},
+
+{g:W,t:'Zehn Fehler, die Deutsche verraten',h:
+'<p>Verstanden wirst du trotzdem. Aber wer diese zehn vermeidet, klingt sofort eine Stufe besser.</p>'+
+dtab(['statt','sagst du','weil'],[
+['<s>Estoy de Alemania.</s>',E('Soy de Alemania.'),'Herkunft ist ein Etikett → <i>ser</i>'],
+['<s>Soy un médico.</s>',E('Soy médico.'),'Beruf ohne Artikel'],
+note('Merke','Mit Adjektiv kommt der Artikel zurück: <span class="es">Es un médico muy bueno.</span>'),
+['<s>Soy frío.</s>',E('Tengo frío.'),'Empfindungen mit <i>tener</i>'],
+['<s>Conozco María.</s>',E('Conozco a María.'),'persönliches <i>a</i> vor Menschen'],
+['<s>Voy nadar.</s>',E('Voy a nadar.'),'<i>ir</i> braucht das <i>a</i>'],
+['<s>Quiero a nadar.</s>',E('Quiero nadar.'),'<i>querer</i> braucht es nicht'],
+['<s>un amigo de mí</s>',E('un amigo mío'),'„ein Freund von mir“ hat eine eigene Form'],
+note('Merke','<i>mío, tuyo, suyo, nuestro, vuestro, suyo</i>, angeglichen an die Sache: <span class="es">unas amigas nuestras</span>'),
+['<s>Me lavo mis manos.</s>',E('Me lavo las manos.'),'Körperteile und Kleidung mit Artikel, das <i>me</i> sagt schon, wessen'],
+['<s>Yo gusto el café.</s>',E('Me gusta el café.'),'der Kaffee ist das Subjekt'],
+['<s>Es buen tiempo.</s>',E('Hace buen tiempo.'),'Wetter mit <i>hacer</i>']])},
+
+{g:W,t:'Falsche Freunde aus dem Englischen',h:
+'<p>Fehlt ein Wort, greift man gern zum Englischen und hängt ein <i>-o</i> dran. Oft klappt das. Hier nicht:</p>'+
+tab(['Spanisch','heißt','und das englische Wort?'],[
+['embarazada','schwanger','<i>embarrassed</i>: '+E('Me da vergüenza.')],
+note('Tico','In Costa Rica reicht dafür <span class="es">¡Qué pena!</span>'),
+['actualmente','zurzeit','<i>actually</i>: '+E('en realidad')],
+['la ropa','Kleidung','<i>rope</i>: '+E('la cuerda')],
+['la sopa','Suppe','<i>soap</i>: '+E('el jabón')],
+['la librería','Buchhandlung','<i>library</i>: '+E('la biblioteca')],
+['sensible','empfindlich, sensibel','<i>sensible</i>: '+E('sensato')],
+['asistir a','teilnehmen an','<i>to assist</i>: '+E('ayudar')],
+['realizar','durchführen','<i>to realize</i>: '+E('darse cuenta de')],
+['soportar','ertragen','<i>to support</i>: '+E('apoyar')],
+note('Falle','<span class="es">No lo soporto</span> heißt „Ich kann ihn nicht ausstehen“, nicht „Ich unterstütze ihn nicht“.'),
+['molestar','stören','<i>to molest</i>: '+E('acosar')],
+['pretender','beabsichtigen','<i>to pretend</i>: '+E('fingir')],
+['la carpeta','Mappe, Ordner','<i>carpet</i>: '+E('la alfombra')],
+['presentar','jemanden vorstellen','<i>to introduce</i> ist hier nicht <i>introducir</i> (hineinstecken)']])+
+ph([['Le presento a mi esposa.','Darf ich Ihnen meine Frau vorstellen?']])},
+
+{g:W,t:'Wortfamilien: eins lernen, drei bekommen',h:
+'<p>Kennst du das Verb, kannst du Sache und Person oft selbst bauen.</p>'+
+tab(['Verb','die Sache','die Person'],[
+['viajar <span class="gloss">reisen</span>',E('el viaje'),E('el viajero')],
+['trabajar <span class="gloss">arbeiten</span>',E('el trabajo'),E('el trabajador')],
+['vender <span class="gloss">verkaufen</span>',E('la venta'),E('el vendedor')],
+['comprar <span class="gloss">kaufen</span>',E('la compra'),E('el comprador')],
+['cocinar <span class="gloss">kochen</span>',E('la cocina'),E('el cocinero')],
+['jugar <span class="gloss">spielen</span>',E('el juego'),E('el jugador')],
+['pescar <span class="gloss">fischen</span>',E('la pesca'),E('el pescador')]])+
+'<p><b>Der beste Trick:</b> Das weibliche Partizip ist oft schon das Substantiv.</p>'+
+tab(['Verb','Substantiv','Deutsch'],[
+['entrar',E('la entrada'),'Eingang, Eintrittskarte, Vorspeise'],
+['salir',E('la salida'),'Ausgang, Abfahrt'],
+['llegar',E('la llegada'),'Ankunft'],
+['parar',E('la parada'),'Haltestelle'],
+['comer',E('la comida'),'Essen'],
+['beber',E('la bebida'),'Getränk'],
+['mirar',E('la mirada'),'Blick']])+
+'<p><b>Vorsilben</b> drehen die Bedeutung um oder wiederholen sie:</p>'+
+tab(null,[
+['desaparecer','<i>des-</i> Gegenteil: verschwinden (<i>aparecer</i> auftauchen)'],
+['imposible','<i>in-, im-</i> nicht: unmöglich'],
+note('Merke','Vor <i>r</i> und <i>l</i> verschmilzt es: <span class="es">irregular, ilegal</span>.'),
+['rellenar','<i>re-</i> wieder: nachfüllen, ausfüllen (<i>llenar</i> füllen)']])},
+
+{g:S,t:'Dir fehlt ein Wort? Umschreib es',h:
+'<p>Das ist die nützlichste Fähigkeit beim Sprechen überhaupt. Nicht stocken, sondern bauen: <b>Oberbegriff + wozu es dient oder wie es aussieht</b>.</p>'+
+tab(['Baustein','Deutsch','Beispiel'],[
+['Es una cosa para …','ein Ding zum …',E('Es una cosa para abrir botellas.')],
+['Es como …, pero …','wie …, nur …',E('Es como una chaqueta, pero sin mangas.')],
+['Es un tipo de …','eine Art …',E('Es un tipo de fruta.')],
+['Es lo contrario de …','das Gegenteil von …',E('Es lo contrario de barato.')],
+['Es una persona que …','jemand, der …',E('Es una persona que arregla carros.')],
+['Es un lugar donde …','ein Ort, wo …',E('Es un lugar donde venden pan.')],
+['Se usa para …','man benutzt es zum …',E('Se usa para cocinar.')],
+note('Merke','Häng immer die Frage nach dem Wort an: <span class="es">¿Cómo se dice eso?</span> Ein Wort, das du gerade gebraucht hast, vergisst du kaum wieder.')])+
+'<p><b>So klingt das im Laden:</b></p>'+
+ph([['Disculpe, busco una cosa para la lluvia.','Entschuldigung, ich suche etwas gegen Regen.'],['Es como un techo pequeño. Se lleva en la mano.','Wie ein kleines Dach. Man trägt es in der Hand.'],['—¡Ah, un paraguas! —¡Eso, un paraguas!','Ach, einen Regenschirm! Genau, einen Regenschirm!']])},
+
+{g:S,t:'Form vergessen? Weich auf den Infinitiv aus',h:
+'<p>Fällt dir mitten im Satz die Endung nicht ein, nimm einen dieser Anfänge. Danach steht das Verb immer in der Grundform, hier <i>pagar</i>.</p>'+
+tab(['Satz','Deutsch','gut für'],[
+['Voy a pagar.','ich werde zahlen','Zukunft'],
+['Acabo de pagar.','ich habe gerade gezahlt','eben erst Passiertes'],
+note('Falle','<i>acabo de</i> gilt nur für „gerade eben“. Für gestern brauchst du das Indefinido: <span class="es">Ayer pagué.</span>'),
+['Tengo que pagar.','ich muss zahlen','Pflicht'],
+['¿Puedo pagar?','kann ich zahlen?','Erlaubnis'],
+['¿Se puede pagar aquí?','kann man hier zahlen?','„kann man“'],
+['Hay que pagar.','man muss zahlen','„man muss“'],
+['Me gustaría pagar.','ich würde gern zahlen','Wünsche'],
+['Se me olvidó pagar.','ich habe vergessen zu zahlen','Missgeschicke'],
+['Volví a pagar.','ich habe noch einmal gezahlt','„wieder“'],
+['Falta pagar.','es muss noch bezahlt werden','Offenes'],
+note('Falle','Der Trick klappt nur, solange beide Verben <b>dieselbe Person</b> meinen. „Soll ich zahlen?“ sind zwei: <span class="es">¿Quiere que pague?</span>')])+
+tab(['ir a + Infinitiv','Deutsch'],[['yo voy a pagar','ich werde zahlen'],['tú vas a pagar','du wirst zahlen'],['él, usted va a pagar','er wird, Sie werden zahlen'],['nosotros vamos a pagar','wir werden zahlen'],['vosotros vais a pagar','ihr werdet zahlen'],['ellos, ustedes van a pagar','sie werden, ihr werdet zahlen']])},
+
+{g:S,t:'Zeit gewinnen: Füllwörter statt „äh“',h:
+'<p>Pausen machen alle. Mit einem spanischen Füllwort klingt die Pause nach Spanisch, und niemand springt dir auf Englisch bei.</p>'+
+tab(['Füllwort','Deutsch','wofür'],[
+['este …','äh …','du suchst ein Wort'],
+['bueno, …','also, na gut','Einstieg, Themenwechsel, Abschied'],
+['pues, …','na ja, tja','vor einer Antwort'],
+['a ver, …','mal sehen','du denkst kurz nach'],
+note('Merke','<i>a ver</i> klingt genau wie <i>haber</i>. Beim Schreiben hilft die Bedeutung: „mal <b>sehen</b>“ → <i>ver</i>.'),
+['es que …','es ist nämlich so','Begründung, höfliche Ausrede'],
+['o sea, …','das heißt, ich meine','du formulierst neu'],
+['digamos','sagen wir','ungefähre Angaben'],
+['¿cómo le digo?','wie soll ich sagen?','es wird komplizierter'],
+note('Tico','In Costa Rica hörst du statt <i>pues</i> oft <span class="es">diay</span>.')])+
+ph([['Es que no tenemos efectivo.','Wir haben nämlich kein Bargeld.'],['A ver, déjeme pensar.','Moment, lassen Sie mich überlegen.'],['Busco este … ¿cómo se dice?','Ich suche äh … wie sagt man?'],
+note('Merke','Zwei reichen für den Anfang: <b>este</b> zum Suchen, <b>es que</b> zum Begründen.')])},
+
+{g:S,t:'Nicht verstanden? Gezielt nachfragen',h:
+'<p><i>No entiendo</i> hilft dem anderen nicht weiter, er weiß ja nicht, was fehlt. Frag nach <b>genau dem Teil</b>, der dir entgangen ist.</p>'+
+dtab(['Was fehlt','Was du sagst'],[
+['alles, akustisch',E('¿Cómo? ¿Me lo repite, por favor?')],
+['ein Wort',E('¿Qué significa «hueco»?')],
+['eine Zahl, Uhrzeit',E('Perdón, ¿a qué hora?')],
+['der Ort',E('Perdón, ¿dónde?')],
+['die zweite Hälfte',E('Entendí hasta «la iglesia». ¿Y después?')],
+['es geht zu schnell',E('¿Puede hablar más despacio?')],
+['du bist nicht sicher',E('O sea, ¿mañana está cerrado?')],
+note('Merke','<b>Der Echo-Trick:</b> Wiederhol das Letzte, was du verstanden hast, mit Frageton. Der andere macht von selbst dort weiter: <span class="es">¿Doscientos metros …?</span>')])+
+'<p><b>Fragen, die eine brauchbare Antwort erzwingen:</b> Auf Ja-Nein-Fragen kommt aus Höflichkeit schnell ein <i>sí</i>. Offene Fragen sind sicherer.</p>'+
+dtab(['lieber nicht','besser'],[
+['<i>¿Es por aquí?</i>',E('¿Por dónde es?')],
+['<i>¿Está lejos?</i>',E('¿Cuánto se tarda en carro?')],
+['<i>¿Sale a las ocho?</i>',E('¿A qué hora sale?')],
+note('Falle','Nick nie nur aus Höflichkeit. Fass lieber zusammen, was angekommen ist: <span class="es">Entonces, a la derecha y después recto, ¿verdad?</span>')])},
+
+{g:S,t:'Beim Zuhören mitreden: kurze Reaktionen',h:
+'<p>Schweigend zuhören wirkt schnell desinteressiert. Ein Wort alle paar Sätze genügt.</p>'+
+tab(['Reaktion','Deutsch','bei'],[
+['¿En serio?','echt?','Überraschung'],
+['¡No me diga!','was Sie nicht sagen!','Überraschung'],
+['¡Qué bueno!','wie schön!','guter Nachricht'],
+['¡Qué dicha!','was für ein Glück!','guter Nachricht, Costa Rica'],
+['¡Qué mala suerte!','so ein Pech!','schlechter Nachricht'],
+['Ya veo.','ach so, verstehe','Erklärungen'],
+['Me imagino.','kann ich mir vorstellen','Mitgefühl'],
+['Con razón.','kein Wunder, jetzt ist es klar','wenn der Groschen fällt'],
+['¿Y entonces?','und dann?','spannender Stelle']])+
+'<p><b>Selbst gebaut:</b> <i>¡Qué …!</i> passt vor jedes Adjektiv und jedes Substantiv.</p>'+
+ph([['¡Qué bonito!','Wie schön!'],['¡Qué calor!','So eine Hitze!'],['¡Qué playa más bonita!','Was für ein schöner Strand!'],
+note('Falle','„Was für <b>ein</b> …“ steht im Spanischen nie mit <i>un, una</i>. Das Adjektiv kommt mit <i>más</i> oder <i>tan</i> hinterher: <span class="es">¡Qué casa tan grande!</span>')])+
+'<p><b>„Ich auch“ hat vier Formen.</b> Antworte in der Bauart des Satzes, den du gehört hast:</p>'+
+tab(['Du hörst','Du sagst','Deutsch'],[
+['Estoy cansado.',E('Yo también.'),'ich auch'],
+['No tengo hambre.',E('Yo tampoco.'),'ich auch nicht'],
+['Me gusta el mar.',E('A mí también.'),'mir auch'],
+['No me gusta el frío.',E('A mí tampoco.'),'mir auch nicht'],
+note('Falle','Nach <i>me gusta, me encanta, me duele</i> nie mit <i>yo</i> antworten, immer mit <i>a mí</i>.')])},
+
+{g:S,t:'Ein Gespräch in Gang halten',h:
+'<p>Wer nur antwortet, wird abgefragt. Die Formel für ein echtes Gespräch: <b>Antwort + ein Detail + Rückfrage</b>.</p>'+
+ph([['Soy de Alemania. Es mi primera vez aquí. ¿Y usted, es de esta zona?','Ich bin aus Deutschland. Ich bin zum ersten Mal hier. Und Sie, sind Sie aus der Gegend?']])+
+'<p><b>Anfangen</b></p>'+
+ph([['Disculpe, ¿le puedo hacer una pregunta?','Entschuldigung, darf ich Sie etwas fragen?'],
+note('Falle','Eine Frage „stellt“ man mit <i>hacer</i>: <span class="es">hacer una pregunta</span>, nie <i>preguntar una pregunta</i>.'),
+['¿Qué tal el día?','Wie läuft der Tag?'],['¡Qué rico huele! ¿Qué es?','Das riecht aber gut! Was ist das?']])+
+'<p><b>Weiterführen</b></p>'+
+ph([['¿Y a usted qué le gusta hacer?','Und was machen Sie gern?'],['¿Desde cuándo trabaja aquí?','Seit wann arbeiten Sie hier?'],['¿Y cómo es vivir aquí?','Und wie lebt es sich hier?'],['Cuénteme más.','Erzählen Sie mir mehr.'],['Hablando de comida, ¿qué me recomienda?','Apropos Essen, was empfehlen Sie mir?']])+
+'<p><b>Freundlich beenden</b></p>'+
+ph([['Bueno, me tengo que ir.','So, ich muss los.'],
+note('Merke','<i>Bueno, …</i> kündigt den Abschied an. Hörst du es, will dein Gegenüber zum Ende kommen.'),
+['Fue un gusto hablar con usted.','Es war schön, mit Ihnen zu reden.'],['No le quito más tiempo.','Ich will Sie nicht länger aufhalten.']])},
+
+{g:S,t:'Etwas erzählen: das Gerüst',h:
+'<p>Mit sieben Wörtern bekommt jede Geschichte Hand und Fuß, auch wenn die Sätze dazwischen einfach sind.</p>'+
+tab(['Wort','Deutsch','Beispiel'],[
+['Resulta que …','also, das war so: …',E('Resulta que íbamos a la playa.')],
+['Primero …','zuerst',E('Primero empezó a llover.')],
+['Luego …','dann, danach',E('Luego se nos ponchó una llanta.')],
+note('Merke','„dann“ hat zwei Gesichter: <b>luego</b> der Reihe nach, <b>entonces</b> als Folge („da, also“).'),
+['De repente …','plötzlich',E('De repente llegó un señor.')],
+['Entonces …','da, also',E('Entonces nos ayudó.')],
+['Al final …','am Ende',E('Al final tomamos café en su casa.')],
+['Total, que …','kurz und gut',E('Total, que no vimos la playa.')]])+
+note('Merke','Zeiten: Was gerade lief, steht im Imperfecto (<i>íbamos</i>). Was dann passierte, steht im Indefinido (<i>empezó, llegó, ayudó</i>).')+
+'<p><b>nach, danach, nachdem</b></p>'+
+tab(null,[['después','danach: <i>Después fuimos al hotel.</i>'],['después de + Substantiv','nach: <i>después de la cena</i>'],['después de + Infinitiv','nachdem, gleiche Person: <i>después de comer</i>'],
+note('Falle','<i>después la cena</i> ohne <i>de</i> geht nicht. Dasselbe bei <span class="es">antes de la cena</span>.')])},
+
+{g:S,t:'Zustimmen, widersprechen, ausweichen',h:
+dtab(['Du meinst','Du sagst'],[
+['ja, genau',E('Exacto.')+' · '+E('Así es.')],
+['da haben Sie recht',E('Tiene razón.')],
+note('Falle','Recht <b>haben</b> ist wörtlich: <i>tener razón</i>, nie mit <i>ser</i> oder <i>estar</i>.'),
+['sehe ich auch so',E('Estoy de acuerdo.')],
+['kommt darauf an',E('Depende.')],
+['kann sein, aber …',E('Puede ser, pero …')],
+['ich sehe das anders',E('Yo lo veo diferente.')],
+['überhaupt nicht',E('Para nada.')],
+['keine Ahnung',E('Ni idea.')+' · '+E('No tengo idea.')],
+note('Merke','Erst ein Stück zustimmen, dann widersprechen: <span class="es">Sí, entiendo, pero …</span> Ein blankes <i>No, eso es falso</i> wirkt viel härter als im Deutschen.')])+
+'<p><b>Absagen, ohne jemanden zu verletzen</b></p>'+
+ph([['Me encantaría, pero hoy no puedo.','Sehr gern, aber heute kann ich nicht.'],['Otro día, con mucho gusto.','Ein andermal sehr gern.'],['Muchas gracias, pero ya comimos.','Vielen Dank, aber wir haben schon gegessen.'],['No, gracias, así está bien.','Nein danke, passt so.']])},
+
+{g:S,t:'Bitten: von direkt bis sehr höflich',h:
+tab(['Satz','klingt','passt'],[
+['Un café, por favor.','neutral','beim Bestellen'],
+['¿Me da un café?','freundlich','überall im Alltag'],
+note('Merke','Deutsch braucht „könnten Sie“, Spanisch reicht die einfache Frage: <span class="es">¿Me trae la cuenta?</span> ist nicht unhöflich.'),
+['Quisiera un café.','höflich','Restaurant, Hotel'],
+['¿Me podría ayudar?','sehr höflich','Fremde, Ämter'],
+['¿Sería tan amable de ayudarme?','förmlich','E-Mail, Telefon'],
+note('Falle','<i>Quiero un café</i> ohne <i>por favor</i> klingt fordernd. <i>quisiera</i> kostet dich eine Silbe mehr.')])+
+tab(['„könnte“','Deutsch'],[['yo podría','ich könnte'],['tú podrías','du könntest'],['él, usted podría','er könnte, Sie könnten'],['nosotros podríamos','wir könnten'],['vosotros podríais','ihr könntet'],['ellos, ustedes podrían','sie könnten, ihr könntet']])+
+'<p><b>Weichmacher</b>, die in jeden Satz passen:</p>'+
+ph([['una preguntita','eine kurze Frage'],['si no es molestia','wenn es keine Umstände macht'],['cuando pueda','wenn Sie Zeit haben'],['¿Será que hay campo?','Ob wohl noch Platz ist?'],
+note('Tico','<i>¿Será que …?</i> ist in Costa Rica eine sehr übliche, vorsichtige Art zu fragen. <i>campo</i> heißt hier Platz.')])},
+
+{g:A,t:'Den deutschen Akzent ablegen',h:
+'<p>Welcher Buchstabe wie klingt, steht im Kapitel „Aussprache“. Hier geht es um Gewohnheiten, die man uns anhört.</p>'+
+dtab(['Laut','so geht es','üben mit'],[
+['p, t, k','ohne Hauch. Hand vor den Mund: Du darfst keinen Luftstoß spüren.',E('papa, taco, casa')],
+['s','vor Vokalen immer scharf, nie summend wie in „Sonne“',E('sopa, siete, casa')],
+['Endungen','-e bleibt ein klares e, -er wird nicht zu „a“',E('noche, comer, leche')],
+['ei, eu','beide Vokale einzeln: e-i, e-u',E('seis, veinte, Europa')],
+note('Falle','<i>seis</i> reimt sich nicht auf „Eis“, und <i>euro</i> beginnt nicht mit „oi“.'),
+['b, v','zwischen Vokalen ganz weich, die Lippen berühren sich kaum',E('nuevo, trabajo')],
+['d','zwischen Vokalen wie englisch <i>th</i> in „the“',E('nada, cada, todo')],
+['r','ein einziger Zungenschlag, fast wie ein sehr schnelles d',E('pero, cara, para')],
+['rr, r am Anfang','mehrere Schläge',E('perro, río, arroz')],
+note('Tico','In Costa Rica rollen viele das <i>rr</i> gar nicht, es klingt eher wie ein weiches englisches r. Du musst es also nicht perfekt können. Wichtig ist nur, dass <i>pero</i> und <i>perro</i> verschieden klingen.'),
+['sp, st','nie „schp, scht“',E('España, estar, esposa')]])},
+
+{g:A,t:'Warum alles wie ein einziges Wort klingt',h:
+'<p>Im Deutschen setzt die Stimme vor einem Vokal kurz ab: „be|achten“. Spanisch kennt das nicht. Wörter laufen ineinander, und genau deshalb erkennst du oft selbst bekannte nicht.</p>'+
+tab(['geschrieben','du hörst','Regel'],[
+['los amigos','lo-samigos','Endkonsonant wandert zum nächsten Wort'],
+['un hotel','u-notel','ebenso, das h ist stumm'],
+['va a hablar','vablar','gleiche Vokale verschmelzen'],
+['la amiga','lamiga','ebenso'],
+['¿Cómo está usted?','comoestausté','verschiedene Vokale gleiten zusammen'],
+note('Merke','Sprich selbst so. Wer die Wörter beim Reden verbindet, erkennt sie auch beim Hören leichter.')])+
+'<p><b>Was im Alltag verschluckt wird</b> (verstehen, nicht schreiben):</p>'+
+tab(['du hörst','gemeint','Deutsch'],[['pa','para','für, um zu'],['ta bien','está bien','ist gut'],['cansao','cansado','müde'],['verdá','verdad','stimmt’s'],['pos','pues','tja, also']])+
+'<p><b>Wenn es zu schnell geht:</b> Übersetz nicht mit. Fang das betonte Wort jedes Satzteils auf, meist Verb und Substantiv, und bau dir den Rest zusammen.</p>'+
+note('Merke','Dafür gibt es in den Einstellungen den Hörmodus: Er verdeckt bei den Karten den spanischen Text.')},
+
+{g:A,t:'Zahlen, Preise und Uhrzeiten heraushören',h:
+'<p>Zahlen kommen schnell und ohne Zusammenhang, da rettet dich kein Kontext. Diese Paare werden am häufigsten verwechselt:</p>'+
+tab(['Paar','Zahlen','Unterschied'],[
+['sesenta · setenta','60 · 70','<b>s</b> wie <i>seis</i>, <b>t</b> wie <i>siete</i>'],
+['dos · doce','2 · 12','<i>doce</i> hat zwei Silben'],
+['tres · trece','3 · 13','ebenso'],
+['cincuenta · quinientos','50 · 500','<i>cin-</i> klingt „sin“, <i>quin-</i> klingt „kin“'],
+['cuarenta · catorce','40 · 14','<i>-enta</i> sind immer Zehner'],
+note('Merke','Endung <b>-ce</b>: 11 bis 15. Endung <b>-enta</b>: 40 bis 90. Endung <b>-cientos</b>: Hunderter, außer <i>quinientos</i>.')])+
+'<p><b>Absichern:</b></p>'+
+ph([['¿Seis cero o siete cero?','Sechs null oder sieben null?'],['¿Me lo puede escribir?','Können Sie es mir aufschreiben?'],['Entonces son tres mil quinientos, ¿verdad?','Also dreitausendfünfhundert, richtig?']])+
+'<p><b>Uhrzeit</b></p>'+
+tab(null,[['las ocho y media','halb <b>neun</b>'],
+note('Falle','Spanisch zählt ab der vollen Stunde weiter. „halb neun“ ist acht <b>und</b> halb.'),
+['las ocho y cuarto','Viertel nach acht'],['un cuarto para las ocho','Viertel vor acht, Lateinamerika'],['las ocho menos cuarto','Viertel vor acht, Spanien'],['las ocho en punto','Punkt acht']])},
+
+{g:N,t:'vos verstehen: Costa Rica bis Argentinien',h:
+'<p><i>vos</i> heißt „du“. Du hörst es in Costa Rica unter Freunden, in weiten Teilen Mittelamerikas und fast überall in Argentinien und Uruguay. Es ist <b>leichter als <i>tú</i></b>: Nimm den Infinitiv, tausch <i>-r</i> gegen <i>-s</i>, beton die letzte Silbe. Der Stamm ändert sich nie.</p>'+
+tab(['vos','tú','Deutsch'],[
+['hablás','hablas','du sprichst'],['comés','comes','du isst'],['vivís','vives','du lebst'],['tenés','tienes','du hast'],['querés','quieres','du willst'],['podés','puedes','du kannst'],
+note('Merke','Nur drei tanzen aus der Reihe: <span class="es">vos sos</span> du bist · <span class="es">vos vas</span> du gehst · <span class="es">vos has</span> du hast (Perfekt).')])+
+'<p><b>Befehlsform:</b> Infinitiv ohne <i>-r</i>, wieder hinten betont.</p>'+
+tab(['vos','tú','Deutsch'],[['hablá','habla','sprich'],['comé','come','iss'],['vení','ven','komm'],['decí','di','sag'],['mirá','mira','schau'],
+note('Falle','Von <i>ir</i> gibt es keine eigene Form, man sagt <span class="es">andá</span>.')])+
+'<p><b>So sieht die ganze Reihe aus</b>, wo <i>vos</i> gilt:</p>'+
+tab(['tener','Deutsch'],[['yo tengo','ich habe'],['vos tenés','du hast (sonst: tú tienes)'],['él, usted tiene','er hat, Sie haben'],['nosotros tenemos','wir haben'],['vosotros tenéis','ihr habt (nur Spanien)'],['ellos, ustedes tienen','sie haben, ihr habt']])+
+ph([['¿De dónde sos?','Woher kommst du?'],['¿Vos qué querés?','Was willst du?'],['¿Te gusta?','Gefällt es dir? (te bleibt gleich)'],['Voy con vos.','Ich gehe mit dir. (nicht contigo)']])},
+
+{g:N,t:'Spanisch anderswo: was sich ändert',h:
+'<p>Dein Spanisch funktioniert in allen Ländern. Es wechseln vor allem Alltagswörter und die Anrede.</p>'+
+tab(['Costa Rica','Deutsch','anderswo'],[
+['el bus','Bus','Mexiko <i>el camión</i> · Argentinien <i>el colectivo</i> · Spanien <i>el autobús</i>'],
+note('Falle','<i>el camión</i> ist fast überall sonst ein Lastwagen.'),
+['el carro','Auto','Argentinien <i>el auto</i> · Spanien <i>el coche</i>'],
+['la pajilla','Strohhalm','Mexiko <i>el popote</i> · Spanien <i>la pajita</i>'],
+['los frijoles','Bohnen','Argentinien <i>los porotos</i> · Spanien <i>las judías</i>'],
+['el aguacate','Avocado','Argentinien, Chile, Peru <i>la palta</i>'],
+['la tortilla','Maisfladen','Spanien: Kartoffelomelett'],
+['tuanis','cool','Mexiko <i>chido, padre</i> · Kolumbien <i>chévere</i> · Argentinien <i>copado</i> · Spanien <i>guay</i>'],
+['mae','Kumpel, Alter','Mexiko <i>güey</i> · Kolumbien <i>parce</i> · Argentinien <i>che</i> · Spanien <i>tío</i>'],
+note('Merke','Slang ist immer Heimatspanisch. <i>pura vida</i> versteht man auch in Madrid, aber dort klingt es nach Urlaub in Costa Rica.')])+
+'<p><b>Wen duzt man wie?</b></p>'+
+dtab(['Land','du','ihr'],[
+['Costa Rica','<i>usted</i> oder <i>vos</i>','<i>ustedes</i>'],['Mexiko, Peru','<i>tú</i>','<i>ustedes</i>'],['Kolumbien','je nach Region <i>tú, usted, vos</i>','<i>ustedes</i>'],['Argentinien, Uruguay','<i>vos</i>','<i>ustedes</i>'],['Spanien','<i>tú</i>','<i>vosotros</i>']])+
+'<p><b>Für Spanien umstellen</b></p>'+
+ph([['¿Vosotros sois de aquí?','Seid ihr von hier? — „ihr“ unter Freunden ist vosotros, ustedes klingt förmlich'],['Hoy he comido paella.','Heute habe ich Paella gegessen. — Perfekt für alles, was heute war; in Costa Rica: Hoy comí …'],['gracias, cinco, zapato','c vor e, i und z in weiten Teilen Spaniens gelispelt wie englisch „think“'],['¿Me pone un café?','Einen Kaffee, bitte. — ¿Me regala …? würde man dort wörtlich nehmen']])},
+
+{g:N,t:'Von A1 bis B2: wo du stehst, was als Nächstes kommt',h:
+'<p>Such die Zeile, bei der du noch bejahen kannst. Die nächste ist dein Ziel.</p>'+
+dtab(['Stufe','kannst du …','übe dafür'],[
+['<b>A1</b>','dich vorstellen, bestellen, nach Preis und Weg fragen','Präsens, <i>ser/estar</i>, Zahlen'],
+['<b>A2</b>','von gestern erzählen, Pläne machen, kleine Probleme lösen','Indefinido, <i>ir a</i>, Pronomen <i>lo, la, le</i>'],
+['<b>B1</b>','eine Geschichte mit Hintergrund erzählen, deine Meinung begründen','Imperfecto gegen Indefinido, Subjuntivo nach <i>quiero que, cuando</i>, Verknüpfungen'],
+['<b>B2</b>','diskutieren, Nachrichten und Serien ohne Untertitel folgen','<i>si</i>-Sätze mit „wäre, hätte“, Subjuntivo der Vergangenheit'],
+note('Merke','Ab A2 fühlt es sich an, als ginge nichts mehr voran. Das ist normal: Die häufigsten Wörter kennst du schon, jedes neue taucht seltener auf. Ab hier bringen Hören und Sprechen mehr als weitere Tabellen.')])+
+'<p><b>Kostprobe B2:</b> „Wenn ich Zeit hätte …“. Im <i>si</i>-Teil steht der Subjuntivo Imperfecto, im anderen der Konditional.</p>'+
+tab(['tener','was dann','Deutsch'],[
+['si yo tuviera tiempo','viajaría más','wenn ich Zeit hätte, würde ich mehr reisen'],['si tú tuvieras tiempo','viajarías más','wenn du'],['si él, usted tuviera tiempo','viajaría más','wenn er, wenn Sie'],['si nosotros tuviéramos tiempo','viajaríamos más','wenn wir'],['si vosotros tuvierais tiempo','viajaríais más','wenn ihr'],['si ellos, ustedes tuvieran tiempo','viajarían más','wenn sie, wenn ihr'],
+note('Merke','Die Form kommt immer aus der <i>ellos</i>-Form des Indefinido: <i>tuvie<b>ron</b></i> → <i>tuvie<b>ra</b></i>, <i>fue<b>ron</b></i> → <i>fue<b>ra</b></i>, <i>hicie<b>ron</b></i> → <i>hicie<b>ra</b></i>.'),
+note('Falle','Nach <i>si</i> („falls“) steht nie der Konditional, genau wie nie das Futur: nicht <i>si tendría</i>.')])+
+ph([['Si fuera más barato, lo compraría.','Wenn es billiger wäre, würde ich es kaufen.'],['Yo que usted, iría en bus.','An Ihrer Stelle würde ich den Bus nehmen.']])},
+
+{g:N,t:'Spanisch im Alltag, ohne zu verreisen',h:
+'<p>Lieber jeden Tag fünf Minuten als einmal pro Woche eine Stunde. Häng es an etwas, das du ohnehin tust.</p>'+
+dtab(['Wann','Was','so klingt es'],[
+['beim Kochen','laut sagen, was du tust',E('Estoy cortando la cebolla.')],
+['auf dem Weg','benennen, was du siehst, dann ein Adjektiv dazu',E('Una bicicleta roja. Una calle tranquila.')],
+['beim Zähneputzen','den Tag in drei Sätzen: gestern, heute, morgen',E('Ayer trabajé mucho. Hoy estoy cansado. Mañana voy a descansar.')],
+['beim Einkaufen','den Zettel auf Spanisch schreiben',E('huevos, pan, leche, cebolla')],
+['beim Hören','Schattensprechen: einen Satz abspielen und fast gleichzeitig mitreden','trainiert Tempo und Melodie auf einmal'],
+note('Merke','Fehlt dir beim Selbstgespräch ein Wort, umschreib es erst und schlag es danach nach. So findest du genau die Lücken, die du wirklich hast.')])+
+'<p><b>Zu zweit:</b></p>'+
+ph([['Hoy solo español hasta la cena.','Heute bis zum Abendessen nur Spanisch.'],['¿Qué fue lo mejor de su día?','Was war das Beste an Ihrem Tag?'],['Adivine: es una cosa para …','Raten Sie: Es ist ein Ding zum … (Umschreiben als Spiel)'],
+note('Falle','Verbessert euch nicht mitten im Satz. Lieber hinterher <b>einen</b> Fehler ansprechen, sonst redet bald keiner mehr.')])+
+'<p><b>Hören und Sehen nach Stufe</b></p>'+
+dtab(['Stufe','womit'],[
+['A1–A2','<b>Dreaming Spanish</b>: Podcast und Videos, langsam und fast nur auf Spanisch'],
+['ab A2','Serien mit spanischem Ton <b>und spanischen</b> Untertiteln. Deutsche Untertitel liest du nur, dann hörst du nicht mehr hin.'],
+['ab B1–B2','<b>Radio Ambulante</b>: Reportagen aus ganz Lateinamerika, viele verschiedene Akzente'],
+note('Merke','Richtig gewählt ist es, wenn du grob folgen kannst, ohne anzuhalten. Hör eine gute Folge ruhig zweimal: Beim zweiten Mal hörst du, was beim ersten durchgerutscht ist.')])},
+
+{g:N,t:'Vokabeln, die hängen bleiben',h:
+'<p>Fünf Kniffe, die beim Behalten helfen:</p>'+
+dtab(['Kniff','so geht es'],[
+['<b>Erst raten, dann aufdecken</b>','Auch ein falscher Versuch hilft mehr als sofort nachzusehen.'],
+['<b>Immer mit Artikel</b>','Lern '+E('la mano')+', nicht <i>mano</i>. Das Geschlecht später nachzulernen ist mühsamer.'],
+['<b>Laut sprechen</b>','Mund und Ohr merken mit. Wer nur liest, erkennt das Wort später, sagt es aber nicht.'],
+['<b>Eigener Satz</b>','Bau das Wort in etwas ein, das bei dir stimmt: '+E('Mi vecino tiene un perro muy viejo.')],
+['<b>Ähnliches trennen</b>','Lern '+E('derecho')+' und '+E('derecha')+' nicht am selben Tag. Sitzt das erste, kommt das zweite.'],
+note('Falle','Beim Abfragen ehrlich sein: „Hatte ich auf der Zunge“ ist <i>Knapp</i>, nicht <i>Saß</i>. Sonst kommt die Karte zu spät wieder.')])+
+'<p><b>Ganze Stücke statt Einzelwörter.</b> Diese Brocken sitzen als Block, ohne Nachdenken über Grammatik:</p>'+
+ph([['¿Me puede ayudar con esto?','Können Sie mir hiermit helfen?'],['Que yo sepa, no.','Soweit ich weiß, nicht.'],['No me acuerdo.','Ich erinnere mich nicht.'],['Tiene sentido.','Das ergibt Sinn.'],['Vale la pena.','Es lohnt sich.'],['Ya me acostumbré.','Ich habe mich schon daran gewöhnt.']])},
 
 ];
 })();
